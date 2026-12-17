@@ -1,0 +1,2 @@
+ALTER TABLE leads ADD COLUMN landing TEXT;
+ALTER TABLE leads ADD COLUMN market TEXT;

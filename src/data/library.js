@@ -24,3 +24,8 @@ export const guides=lines('editorial.csv').slice(1).map((line,i)=>{
  return {url,service,industry,problem,question,index,topic,idea:ideas[index][topic],method:methods[topic]}
 })
 if(guides.length!==300||new Set(guides.map(g=>g.idea)).size!==300||guides.some(g=>!g.idea))throw Error('Check guide inventory')
+const scenarios=lines('src/data/scenarios.txt').map(line=>line.split('|'))
+export const industries=guides.slice(0,20).map(({industry,index,url})=>{
+ const [buyer,demo,goal,risk]=scenarios[index]
+ return {industry,buyer,demo,goal,risk,slug:url.split('/')[2],items:guides.filter(g=>g.index===index)}
+})

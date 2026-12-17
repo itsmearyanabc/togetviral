@@ -24,13 +24,16 @@ export default {async fetch(req,env){
  }else{
  const [name,email,brief]=['name','email','brief'].map(k=>String(f.get(k)||'').trim())
  if(f.get('website')||!name||name.length>100||!/^\S+@\S+\.\S+$/.test(email)||email.length>254||!brief||brief.length>1500)return error(400,'Check your name, email and brief. Go back to edit.')
- await sql('INSERT INTO leads(name,email,brief) VALUES(?,?,?)').bind(name,email,brief).run()
+ const market=String(f.get('market')||'').trim().slice(0,80)
+ const entry=String(f.get('landing')||'')
+ const landing=entry.length<180&&/^\/(?:(?:guides|services|about|packages|privacy)\/(?:[a-z0-9-]+\/){0,2})?$/.test(entry)?entry:null
+ await sql('INSERT INTO leads(name,email,brief,market,landing) VALUES(?,?,?,?,?)').bind(name,email,brief,market||null,landing).run()
  }
  return Response.redirect(url.origin+(admin?url.pathname+url.search:'/?sent=1#brief'),303)
  }
  if(!admin)return error(405,'POST required')
  const q=(url.searchParams.get('q')||'').slice(0,100),stage=url.searchParams.get('stage')||'',page=Math.max(1,parseInt(url.searchParams.get('page'))||1)
- const {results}=await sql("SELECT * FROM leads WHERE (name LIKE ? OR email LIKE ?) AND (?='' OR stage=?) ORDER BY id DESC LIMIT 51 OFFSET ?").bind('%'+q+'%','%'+q+'%',stage,stage,(page-1)*50).all()
+ const {results}=await sql("SELECT * FROM leads WHERE (name LIKE ? OR email LIKE ? OR market LIKE ? OR landing LIKE ?) AND (?='' OR stage=?) ORDER BY id DESC LIMIT 51 OFFSET ?").bind(...Array(4).fill('%'+q+'%'),stage,stage,(page-1)*50).all()
  const counts=(await sql('SELECT stage,count(*) n FROM leads GROUP BY stage').all()).results
  const options=s=>stages.map(v=>'<option '+(v===s?'selected':'')+'>'+v+'</option>').join('')
  const link=p=>' ?'+new URLSearchParams({q,stage,page:p})
@@ -39,7 +42,7 @@ export default {async fetch(req,env){
 <style>body{background:#f7f5eb;font:17px Arial;margin:5% auto;width:min(92%,980px)}h1{font-size:clamp(40px,7vw,84px);letter-spacing:-.07em;margin:30px 0}nav,form{display:flex;gap:8px;flex-wrap:wrap}nav a{flex:1;background:#d4fb51;padding:16px;text-decoration:none;color:black;border-radius:12px}b{display:block;font-size:34px}article{background:white;border-radius:16px;padding:24px;margin:16px 0;overflow-wrap:anywhere}input,button,select{font:inherit;padding:12px;border:1px solid;border-radius:9px}button{background:#191919;color:white;cursor:pointer}p{white-space:pre-wrap}form{margin-top:24px}</style>
 <a href="/">To Get Viral ↗</a><h1>Lead inbox</h1>
 <nav>${stages.map(s=>'<a href="?stage='+s+'">'+s+'<b>'+(counts.find(c=>c.stage===s)?.n||0)+'</b></a>').join('')}</nav>
-<form><input name=q placeholder="Name or email" value="${escape(q)}"><select name=stage aria-label="Filter"><option value="">All stages</option>${options(stage)}</select><button>Search</button></form>
-${results.slice(0,50).map(r=>`<article><small>#${r.id} · ${r.created} UTC</small><h2>${escape(r.name)}</h2>${escape(r.email)}<p>${escape(r.brief)}</p><form method=post><input type=hidden name=id value="${r.id}"><select aria-label="Stage" name=stage>${options(r.stage)}</select><button>Update</button></form></article>`).join('')||'<p>No matching enquiries.</p>'}
+<form><input name=q placeholder="Name, email, city or path" value="${escape(q)}"><select name=stage aria-label="Filter"><option value="">All stages</option>${options(stage)}</select><button>Search</button></form>
+${results.slice(0,50).map(r=>`<article><small>#${r.id} · ${r.created} UTC</small><h2>${escape(r.name)}</h2>${escape(r.email)}<p>Market · ${escape(r.market||"Unspecified")}<br>Entry · ${escape(r.landing||"Unspecified")}</p><p>${escape(r.brief)}</p><form method=post><input type=hidden name=id value="${r.id}"><select aria-label="Stage" name=stage>${options(r.stage)}</select><button>Update</button></form></article>`).join('')||'<p>No matching enquiries.</p>'}
 ${page>1?'<a href="'+link(page-1)+'">Newer </a>':''}${results.length>50?'<a href="'+link(page+1)+'">Older</a>':''}</html>`,{headers})
 }}

@@ -24,3 +24,10 @@ const titles=new Set()
 for(let i=0;i<paths.length;i+=10)await Promise.all(paths.slice(i,i+10).map(async p=>titles.add((await check(p)).match(/<title>(.*?)<\/title>/)[1])))
 assert.equal(titles.size,paths.length)
 console.log(titles.size,'unique page titles')
+assert.equal(paths.filter(p=>p.startsWith('/guides/')).length,321)
+const lookup='/admin/?q=DemoMarket'
+if(!(await check(lookup,200,null,true)).includes('campaign@example.invalid')){
+ await check('/api/contact/',303,{name:'Demo • Campaign',email:'campaign@example.invalid',brief:'Local attribution test',market:'DemoMarket',landing:'/guides/coffee-roasters/'})
+}
+assert((await check(lookup,200,null,true)).includes('Entry · /guides/coffee-roasters/'))
+console.log('Entry and market search OK')

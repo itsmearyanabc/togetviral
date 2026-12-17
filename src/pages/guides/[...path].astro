@@ -1,13 +1,18 @@
 ---
 import Shell from '../../layouts/Shell.astro'
-import {guides} from '../../data/library'
+import {guides,industries} from '../../data/library'
 export function getStaticPaths(){return guides.map(g=>({params:{path:g.url.slice(8,-1)},props:g}))}
 const {service,industry,problem,idea,method,index,topic}=Astro.props
+const {buyer,demo,goal,risk,slug}=industries[index]
+const steps=[0,4,12,14].filter(t=>t!==topic).map(t=>guides[20*t+index])
 const next=n=>guides[((topic+n)%15)*20+index]
 ---
 <Shell title={industry+' • '+method[0]} description={idea}>
-<section><a href={'/guides/?industry='+index}>← {industry} / {method[0]}</a><h1 style="font-size:clamp(42px,6vw,94px);margin-top:40px">{idea}</h1>
+<section><a href={'/guides/'+slug+'/'}>← {industry} / {method[0]}</a><h1 style="font-size:clamp(42px,6vw,94px);margin-top:40px">{idea}</h1>
 <p>Campaign brief for {industry.toLowerCase()} · Help someone with {problem}.</p></section>
 <div class="grid"><div><small>01 / TRY THIS</small><p>{method[1]}</p><p>{method[2]}</p></div>
 <aside style="padding:32px;background:#d4fb51"><small>02 / CHECK THE RESULT</small><p>{method[3]}</p><a class="btn" href={'/services/'+service+'/'}>Explore {service.replaceAll('-',' ')} ↗</a></aside></div>
+<section><small>03 / WORKED EXAMPLE · SAMPLE CAMPAIGN</small><p><strong>“{buyer}”</strong></p><p>{demo}</p>
+<p>Track {goal} alongside {risk}. Use the same follow-up window for both campaign versions.</p>
+<details><summary style="cursor:pointer">Open the campaign checklist</summary>{steps.map(g=><p><label><input style="width:auto" type="checkbox"/> {g.idea}</label></p>)}<button onclick="window.print()">Print brief</button></details></section>
 <section><h2>Build on this idea</h2>{[1,5].map(n=><a class="row" style="font-size:clamp(22px,3vw,38px)" href={next(n).url}>{next(n).idea}<b>↗</b></a>)}</section></Shell>

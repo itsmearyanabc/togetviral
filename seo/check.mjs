@@ -1,0 +1,21 @@
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+const xml=readFileSync('dist/sitemap-0.xml','utf8')
+const urls=new Set([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]))
+const seen=new Set(),queue=[new URL('/',[...urls][0]).href]
+const titles=new Set()
+while(queue.length){
+ const url=queue.pop()
+ if(seen.has(url))continue
+ seen.add(url)
+ assert(urls.has(url),url)
+ const html=readFileSync('dist'+new URL(url).pathname+'index.html','utf8')
+ assert(html.includes('rel="canonical" href="'+url+'"'),url)
+ assert.equal((html.match(/<h1[ >]/g)||[]).length,1,url)
+ const title=html.match(/<title>(.*?)<\/title>/)?.[1]
+ assert(title&&!titles.has(title),url)
+ titles.add(title)
+ for(const [,path] of html.matchAll(/<a [^>]*href="(\/[^"?#]*)/g))queue.push(new URL(path,url).href)
+}
+assert.deepEqual(seen,urls)
+console.log(seen.size,'reachable pages with matching canonicals, unique titles and one H1')
