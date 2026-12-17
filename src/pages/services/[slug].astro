@@ -1,7 +1,15 @@
 ---
 import Shell from '../../layouts/Shell.astro'
+import {buyers} from '../../data/buyers'
+import {guides} from '../../data/library'
 import services from '../../data/services'
 export function getStaticPaths(){return services.map(([slug,...data])=>({params:{slug},props:{data}}))}
 const [title,question,method,example,output]=Astro.props.data
+const [heading,faq]=buyers[Astro.params.slug]
+const examples=guides.filter(g=>g.service===Astro.params.slug)
 ---
-<Shell title={title} description={output}><section><p>{title}</p><h1>{question}</h1><p>{method}</p></section><div class="grid"><div><small>SAMPLE BRIEF</small><p>{example}</p></div><div><small>WHAT YOU GET</small><p>{output}</p></div></div><section><a href="/#brief" class="btn">Discuss {title.toLowerCase()} ↗</a></section></Shell>
+<Shell title={heading} description={output}><section><h1 style="font-size:clamp(42px,6vw,90px)">{heading}</h1><p><strong>{question}</strong></p><p>{method}</p></section><div class="grid"><div><small>SAMPLE BRIEF</small><p>{example}</p></div><div><small>WHAT YOU GET</small><p>{output}</p></div></div><section><a href="/packages/" class="btn">Compare agency quotes ↗</a></section><section><h2>Before you book</h2>{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</section>
+<h2>Sample campaigns</h2>{[examples[0],examples[21],examples[42]].map(g=><a class="row" style="font-size:24px" href={g.url}>{g.industry} · {g.method[0]} ↗</a>)}
+<section><a href="/#brief"  class="btn">Discuss {title.toLowerCase()} ↗</a></section></Shell>
+
+<style>details{border-bottom:1px solid;padding:24px 0}summary{font-size:clamp(21px,2vw,32px);cursor:pointer;font-weight:bold}</style>
