@@ -1,0 +1,5 @@
+{
+ "name":"togetviral","main":"worker.js","compatibility_date":"2026-04-01",
+ "assets":{"directory":"./dist-live","binding":"ASSETS","html_handling":"force-trailing-slash"},
+ "d1_databases":[{"binding":"DB","database_name":"togetviral","database_id":"10a7feb8-2cf8-4cb7-84b9-94022b3205f9"}]
+}
