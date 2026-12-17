@@ -1,0 +1,18 @@
+{
+  "name": "togetviral",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "start": "wrangler dev --ip 127.0.0.1 --port 8787",
+    "dev": "npm run build && npm start",
+    "setup": "wrangler d1 execute DB --local --file schema.sql"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "astro": "^7.4.4"
+  },
+  "devDependencies": {
+    "wrangler": "^4.175.0"
+  }
+}

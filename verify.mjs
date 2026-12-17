@@ -1,0 +1,26 @@
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+const host='http://127.0.0.1:8787'
+const auth='Basic '+Buffer.from('admin:'+JSON.parse(readFileSync('.dev.vars','utf8').trim().split('=')[1])).toString('base64')
+async function check(path,status=200,data,login=false){
+ const res=await fetch(host+path,{headers:{Origin:host,...(login?{Authorization:auth}:{})},redirect:'manual',method:data?'POST':'GET',body:data?new URLSearchParams(data):undefined})
+ assert.equal(res.status,status,path+' '+res.status)
+ return res.text()
+}
+await check('/admin/',401)
+let inbox=await check('/admin/',200,null,true)
+if(!inbox.includes('demo@example.invalid')){
+ await check('/api/contact/',303,{name:'Demo • Coffee studio',email:'demo@example.invalid',brief:'Local test only. We are launching a new filter coffee blend and need a short video.'})
+ inbox=await check('/admin/',200,null,true)
+ assert(inbox.includes('demo@example.invalid'))
+ const id=inbox.match(/name=id value="(\d+)"/)[1]
+ await check('/admin/',303,{id,stage:'Contacted'},true)
+ assert((await check('/admin/?stage=Contacted',200,null,true)).includes('demo@example.invalid'))
+}
+console.log('Inbox OK')
+const paths=[...(await check('/sitemap-0.xml')).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
+assert(paths.length>=306)
+const titles=new Set()
+for(let i=0;i<paths.length;i+=10)await Promise.all(paths.slice(i,i+10).map(async p=>titles.add((await check(p)).match(/<title>(.*?)<\/title>/)[1])))
+assert.equal(titles.size,paths.length)
+console.log(titles.size,'unique page titles')

@@ -1,0 +1,7 @@
+---
+import Shell from '../../layouts/Shell.astro'
+import services from '../../data/services'
+export function getStaticPaths(){return services.map(([slug,...data])=>({params:{slug},props:{data}}))}
+const [title,question,method,example,output]=Astro.props.data
+---
+<Shell title={title} description={output}><section><p>{title}</p><h1>{question}</h1><p>{method}</p></section><div class="grid"><div><small>SAMPLE BRIEF</small><p>{example}</p></div><div><small>WHAT YOU GET</small><p>{output}</p></div></div><section><a href="/#brief" class="btn">Discuss {title.toLowerCase()} ↗</a></section></Shell>
