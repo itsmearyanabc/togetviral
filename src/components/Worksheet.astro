@@ -11,11 +11,11 @@ const {name,prompt,starter,tasks,goal}=Astro.props
 {tasks.map(task=><label class="task"><input type="checkbox"/>{task}</label>)}
 <button type="button" id="savePlan">Download plan ↓</button> <button type="button" class="light" id="printPlan">Print</button></div></div>
 <pre></pre></section>
-<section class="benchmark"><div class="duo"><div><small>TEST BENCH　 /　 EXAMPLE DATA</small><h2>Compare two versions.</h2>
+{!Astro.props.custom&&<section class="benchmark"><div class="duo"><div><small>TEST BENCH　 /　 EXAMPLE DATA</small><h2>Compare two versions.</h2>
 <p>Count {goal} for each version over the same period. Change the sample numbers to compare outcomes per 100 visits.</p>
 <details><summary>How should I read the result?</summary><p>Divide outcomes by visits and multiply by 100. A higher rate can reflect a different audience. Repeat the test under similar conditions before committing more budget.</p></details></div>
 <div class="chart">{['A','B'].map((v,i)=><fieldset><legend>Version {v}</legend><label>Visits<input type="number" min="1" value={i?650:500}/></label><label>Outcomes<input type="number" min="0" value={i?26:15}/></label><div class="bar"></div></fieldset>)}
-<output aria-live="polite"></output></div></div></section>
+<output aria-live="polite"></output></div></div></section>}
 <script>
 const sheet=document.querySelector<HTMLElement>('.worksheet')!
 const tasks=Array.from(sheet.querySelectorAll<HTMLInputElement>('input'))
@@ -25,6 +25,8 @@ function refresh(){
  const done=tasks.filter(t=>t.checked).length
  sheet.querySelector('progress')!.value=done
  sheet.querySelector('output')!.textContent=done+' of '+tasks.length+' complete'
+ sheet.querySelector('pre')!.textContent=draft.value
+ if(!chart)return
  const fields=Array.from(chart.querySelectorAll('fieldset'))
  const rates=fields.map(f=>{
  const [visits,count]=Array.from(f.querySelectorAll('input'),el=>el.valueAsNumber)
@@ -36,11 +38,11 @@ function refresh(){
  sheet.querySelector('pre')!.textContent=draft.value
 }
 sheet.addEventListener('input',refresh)
-chart.addEventListener('input',refresh)
+chart?.addEventListener('input',refresh)
 refresh()
 sheet.querySelector('#printPlan')!.addEventListener('click',()=>window.print())
 sheet.querySelector('#savePlan')!.addEventListener('click',()=>{
- const body=[document.title,location.pathname,draft.value,...tasks.map(t=>(t.checked?'[x] ':'[ ] ')+t.parentElement!.textContent),chart.querySelector('output')!.textContent].join('\n\n')
+ const body=[document.title,location.pathname,draft.value,...tasks.map(t=>(t.checked?'[x] ':'[ ] ')+t.parentElement!.textContent),chart?.querySelector('output')?.textContent||document.querySelector('.tool output')?.textContent].join('\n\n')
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}))
  a.download=location.pathname.split('/').filter(Boolean).join('-')+'.txt'

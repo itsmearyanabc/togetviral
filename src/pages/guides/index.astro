@@ -12,10 +12,38 @@ import services from '../../data/services'
 <button id="clear" type="button">Reset filters</button> <output aria-live="polite">300 ideas</output></section>
 <div class="cards">{guides.map(g=><a data-i={g.index} data-s={g.service} href={g.url}><small>{g.industry} / {g.method[0]}</small><p>{g.idea}</p>↗</a>)}</div>
 <style>select{padding:12px;font:inherit;margin:6px;background:transparent;max-width:100%}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}.cards a{padding:24px;background:white;border-radius:12px;content-visibility:auto;contain-intrinsic-size:auto 210px}.cards a:hover{background:#d4fb51}</style>
+<nav class="pages" aria-label="Results"><button id="prev">← Previous</button><output id="position"></output><button id="next">Next →</button></nav>
+<style>.pages{display:flex;gap:12px;justify-content:center;align-items:baseline}.pages button:disabled{opacity:.4}.pages button{padding:12px}</style>
 <script is:inline>
 const industry=document.querySelector('#industry'),service=document.querySelector('#service'),search=document.querySelector('input')
-industry.value=new URLSearchParams(location.search).get('industry')||''
-document.querySelector('#clear').onclick=()=>{industry.value=service.value=search.value='';filter()}
-function filter(){let n=0;for(const a of document.querySelectorAll('.cards a')){a.hidden=!!((industry.value&&industry.value!==a.dataset.i)||(service.value&&service.value!==a.dataset.s)||!(a.textContent+' '+a.dataset.s).toLowerCase().includes(search.value.toLowerCase()));if(!a.hidden)n++}document.querySelector('output').textContent=n?n+' ideas':'No matches. Try a shorter phrase or reset filters.'}
-document.addEventListener('input',filter);filter()
+const params=new URLSearchParams(location.search)
+industry.value=params.get('industry')||''
+service.value=params.get('service')||''
+search.value=params.get('q')||''
+let page=Number(params.get('page'))||1
+const prev=document.querySelector('#prev'),next=document.querySelector('#next')
+function filter(){
+ const cards=[...document.querySelectorAll('.cards a')]
+ const list=cards.filter(a=>(!industry.value||industry.value===a.dataset.i)&&(!service.value||service.value===a.dataset.s)&&(a.textContent+' '+a.dataset.s).toLowerCase().includes(search.value.trim().toLowerCase()))
+ const max=Math.max(1,Math.ceil(list.length/12))
+ page=Math.min(max,Math.max(1,Math.floor(page)))
+ cards.forEach(a=>a.hidden=true)
+ list.slice((page-1)*12,page*12).forEach(a=>a.hidden=false)
+ document.querySelector('output').textContent=list.length?list.length+' ideas':'No matches. Try another search.'
+ document.querySelector('#position').textContent=page+' / '+max
+ prev.disabled=page===1
+ next.disabled=page===max
+ const query=new URLSearchParams()
+ if(industry.value)query.set('industry',industry.value)
+ if(service.value)query.set('service',service.value)
+ if(page>1)query.set('page',String(page))
+ history.replaceState(null,'',location.pathname+(query.size?'?'+query:''))
+}
+function reset(){page=1;filter()}
+document.querySelector('#clear').onclick=()=>{industry.value=service.value=search.value='';reset()}
+document.addEventListener('input',reset)
+function move(n){page+=n;filter();document.querySelector('.cards a:not([hidden])')?.focus()}
+prev.onclick=()=>move(-1)
+next.onclick=()=>move(1)
+filter()
 </script></Shell>

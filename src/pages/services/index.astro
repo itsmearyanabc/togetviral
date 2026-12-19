@@ -1,0 +1,15 @@
+---
+import Belt from '../../components/Belt.astro'
+import Shell from '../../layouts/Shell.astro'
+import {catalogue,groups} from '../../data/catalogue'
+---
+<Shell title="Marketing and automation services in India" description="Choose from 25 services for paid acquisition, branding, content, websites, CRM and automation. See the work involved and how to measure it.">
+<section><small>25 SERVICES / INDIA</small><h1>Where do you<br/>need <span>help?</span></h1>
+<p>Choose a business problem. Start with a single pilot or bring us the steps between your first click and the sale.</p>
+<div class="paths">{[['Get discovered','seo'],['Win enquiries','google-ads'],['Follow up faster','lead-follow-up']].map(([goal,slug])=><a href={'/services/'+slug+'/'}>{goal} ↗</a>)}</div></section>
+<Belt/>
+<nav aria-label="Service categories">{groups.map(g=><a class="btn" href={'#'+g.split(' ')[0]}>{g} ↓</a>)}</nav>
+{groups.map(g=><section id={g.split(' ')[0]}><h2>{g}</h2>{catalogue.filter(c=>c.group===g).map(c=><a class="row" href={c.url}><div>{c.name}<p>{c.question}</p></div><b>↗</b></a>)}</section>)}
+<a class="btn" href="/services/workflow-automation/">See how workflows connect ↗</a>
+</Shell>
+<style>.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}.paths a{background:#d4fb51;padding:28px;border-radius:16px;font-size:24px;font-weight:bold}.paths a:nth-child(2){background:#ff794e}.paths a:hover{transform:translateY(-4px)}nav{display:flex;flex-wrap:wrap;gap:8px}.row{font-size:clamp(24px,3vw,42px)}.row p{font:18px/1.35 Arial;letter-spacing:0;margin:10px 0 0}section+section{padding-top:0}</style>

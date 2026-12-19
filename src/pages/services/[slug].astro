@@ -1,4 +1,6 @@
 ---
+import {catalogue} from '../../data/catalogue'
+import OfferPage from '../../components/OfferPage.astro'
 import Shell from '../../layouts/Shell.astro'
 import {buyers} from '../../data/buyers'
 import Inner from '../../components/Inner.astro'
@@ -6,15 +8,16 @@ import Worksheet from '../../components/Worksheet.astro'
 import offers from '../../data/offers'
 import {industries,guides,fieldNote} from '../../data/library'
 import services from '../../data/services'
-export function getStaticPaths(){return services.map(([slug,...data])=>({params:{slug},props:{data}}))}
-const [title,question,method,example,output]=Astro.props.data
-const [heading,faq]=buyers[Astro.params.slug]
+export function getStaticPaths(){return catalogue.map(offer=>({params:{slug:offer.slug},props:{offer}}))}
+const {offer}=Astro.props
+const [,title,question,method,example,output]=services.find(s=>s[0]===offer.slug)||[]
+const [heading,faq]=buyers[Astro.params.slug]||[]
 const examples=guides.filter(g=>g.service===Astro.params.slug)
 const id=services.findIndex(s=>s[0]===Astro.params.slug)
-const [prompt,pain,first,second,third,name,goal,a,b,c,fit,extra]=offers[id]
+const [prompt,pain,first,second,third,name,goal,a,b,c,fit,extra]=offers[id]||[]
 const starter=[prompt,example,output,'Measure: '+goal,'Launch date: ','Budget range: '].join('\n\n')
 ---
-<Shell title={heading} description={output}>
+{id<0?<OfferPage offer={offer}/>:<Shell title={heading} description={output}>
 <Inner label={'SERVICE / '+title} title={heading} sub={question+' '+method} id={id+1}/>
 <section class="duo"><div><small>01 / WHEN TO USE THIS SERVICE</small><h2>{pain}?</h2><p>{fit}</p></div><div class="panel orange"><small>THE DELIVERABLES</small><p><strong>{output}</strong></p><p>{extra}</p><a href="/#brief">Discuss your project ↗</a></div></section>
 <section class="panel ink"><small>02 / OUR PROCESS</small><h2>{prompt}</h2>{[first,second,third].map((text,i)=><details open={i===0}><summary>0{i+1}　{['Discovery','Production','Review'][i]}</summary><p>{text}</p></details>)}</section>
@@ -27,11 +30,25 @@ return <div hidden={i>0} class="example"><h3>{g.buyer}</h3><p>{pick[0].idea} {fi
 })}</div></section>
 <div id="workspace"></div><Worksheet {name} {prompt} tasks={[a,b,c]} {starter} {goal}/>
 <section class="panel ink"><small>FAQ / {title}</small><h2>Before you book</h2>{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}<a class="btn" href="/#brief">Discuss {title.toLowerCase()} ↗</a></section>
-<section><h2>Related services</h2>{services.filter((_,i)=>i!==id).map(([slug,name])=><a class="row" href={'/services/'+slug+'/'}>{name}<b>↗</b></a>)}</section></Shell>
+<section><h2>Related services</h2>{services.filter((_,i)=>i!==id).map(([slug,name])=><a class="row" href={'/services/'+slug+'/'}>{name}<b>↗</b></a>)}</section></Shell>}
 <script>
 const select=document.querySelector<HTMLSelectElement>('#industry')!
-function pick(){document.querySelectorAll<HTMLElement>('.example').forEach((el,i)=>el.hidden=i!==select.selectedIndex)}
+const draft=document.querySelector<HTMLTextAreaElement>('#draft')
+const saved=new Map<number,string>()
+let current=-1
+function pick(){
+if(!select||!draft)return
+if(current>=0)saved.set(current,draft.value)
+current=select.selectedIndex
+const sample=document.querySelectorAll('.example')[current]
+draft.value=saved.get(current)??[select.value,sample.querySelector('h3')?.textContent,sample.querySelector('p')?.textContent,'Owner: ','Review date: '].join('\n\n')
+draft.dispatchEvent(new Event('input',{bubbles:true}))
+document.querySelectorAll<HTMLElement>('.example').forEach((el,i)=>el.hidden=i!==select.selectedIndex)}
+if(select){
+const initial=Number(new URLSearchParams(location.search).get('industry'))
+if(Number.isInteger(initial)&&initial>=0&&initial<select.options.length)select.selectedIndex=initial
 select.onchange=pick
+}
 pick()
 </script>
 <style>select{display:block;font:inherit;padding:14px;border-radius:32px;margin:12px 0 26px;background:#f7f5eb;max-width:100%}.example{border:1px solid;padding:4%;border-radius:20px}.example .row{font-size:22px}</style>

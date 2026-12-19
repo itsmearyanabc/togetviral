@@ -1,0 +1,15 @@
+---
+import Belt from '../../components/Belt.astro'
+import Shell from '../../layouts/Shell.astro'
+import founders from '../../data/founders.json'
+const profiles=founders as {name:string,title:string,bio:string,photo?:string,link?:string}[]
+import Proof from '../../components/Proof.astro'
+---
+<Shell title="Founding team" description="The founding story of To Get Viral, an Indian marketing and workflow automation agency established on 10 January 2024.">
+<section><small>OUR FOUNDING TEAM　 /　 INDIA</small><h1>Why we built<br/>To Get Viral.</h1>
+<p>For our team, a campaign has two audiences. One is the person deciding whether to get in touch. The other is the person who answers them. We design for both.</p></section>
+<Proof/>
+{profiles.map((f,i)=><section class="grid"><div><small>0{i+1} / {f.title}</small><h2>{f.name}</h2><p>{f.bio}</p>{f.link&&<a class="btn" href={f.link}>View profile ↗</a>}</div>{f.photo&&<img src={f.photo} alt={f.name} style="width:100%;border-radius:24px"/>}</section>)}
+<Belt/>
+<section class="grid"><h2>Two questions guide our work.</h2><div><p>What does the buyer need to see before they trust a business enough to reach out?</p><p>Once they do, who takes responsibility for the next step?</p><a href="/work/" class="btn">See the handoff ↗</a></div></section>
+</Shell>

@@ -1,0 +1,59 @@
+---
+const {topic,idea,buyer,note,demo,goal,risk}=Astro.props
+const forms=[
+ ['Interview log','Ask for a specific recent incident. Keep identifying information out of the log.', ['Opening prompt','Last obstacle','Exact words','Follow-up question'],[buyer,idea,'',note]],
+ ['Pinned post preview','Give each post a single job. Read all three titles as a stranger would see them.', ['Discover','Understand','Act'],[buyer,demo,idea]],
+ ['Slide planner','Write one line per slide and use both options at the same scale.', ['Opening question','First option','Second option','Decision rule'],[buyer,idea,note,'']],
+ ['Reply builder','Keep personal information out of public replies.', ['Concern','What we can confirm','What we need privately','Who handles the exception'],[buyer,idea,note,'']],
+ ['Opening shot test','Compare the first second of each version before changing the rest.', ['Problem first','Result first','Unexpected detail','Shared final frame'],[idea,demo,note,'']],
+ ['Storyboard','Review the sequence without narration and check whether the action remains clear.', ['Context','Action','Change','Payoff'],[buyer,idea,note,demo]],
+ ['Call sheet','Choose a start time. Change the minutes for each block to calculate the wrap time.', ['Set preparation','Main action','Inserts','Backups'],['10','20','10','5']],
+ ['Retention check','Enter viewer counts at each point. Check the largest drop against the timeline.', ['Opening viewers','Explanation viewers','Payoff viewers'],['100','80','48']],
+ ['Creator scorecard','Score the evidence from zero to two in each category. A low total means you need more evidence.', ['Relevant audience','Clarity','Consistency'],['1','2','1']],
+ ['Creator handover','Agree what must be shown and what the creator can interpret.', ['Question','Scene','Required detail','Disclosure and approvals'],[buyer,demo,note,'']],
+ ['Usage rights register','Keep the signed terms alongside this record. The review date is seven days before expiry.', ['Asset','Permitted channels','Territory','Expiry date'],[idea,'','','']],
+ ['Test allocation','Enter total test units and the percentage to hold back. The balance is split evenly.', ['Available units','Reserve percentage'],['100','20']],
+ ['Phone screen preview','Write only what a visitor needs to take one next action.', ['Headline','Supporting evidence','Button label'],[buyer,demo,'Ask us']],
+ ['Handoff decision','Mark only confirmed details. Missing fields become the next questions for sales.', ['Need confirmed','Timing confirmed','Eligibility checked'],['','','']],
+ ['Pause decision','Enter the agreed ceiling per outcome, spend and accepted outcomes in consistent units. Allow for sales delay.', ['Ceiling','Spent','Accepted outcomes'],['10','30','0']]
+]
+const [label,description,fields,values]=forms[topic]
+---
+<section class="tool" data-topic={topic}><small>PLANNING TOOL　/　EDITABLE EXAMPLE</small><h2>{label}</h2><p>{description}</p>
+<div class="duo"><div>
+{topic===6&&<label>Start time<input type="time" value="09:00" id="start"/></label>}
+{fields.map((f,i)=><label>{f}{[6,7,8,11,14].includes(topic)?<input type="number" min="0" step="1" value={values[i]}/>:topic===13?<input type="checkbox"/>:topic===10&&i===3?<input type="date"/>:<input maxlength="350" value={values[i]}/>}</label>)}
+</div><div class="preview"><small>YOUR PLAN</small><output aria-live="polite"></output><hr/>Track {goal}. Watch for {risk}.</div></div>
+</section>
+<script>
+const tool=document.querySelector<HTMLElement>('.tool')!
+const topic=Number(tool.dataset.topic)
+const inputs=[...tool.querySelectorAll('input')]
+function updatePlan(){
+ const values=inputs.map(x=>x.valueAsNumber)
+ const [a,b,c]=values
+ let result=inputs.map(x=>x.parentElement!.textContent+' — '+(x.value||'To confirm')).join('\n\n')
+ const invalid=values.some(n=>!Number.isSafeInteger(n)||n<0||n>1e9)
+ if(topic===6){
+ let mins=a/60000
+ result=invalid?'Enter a start time and whole minutes.':inputs.slice(1).map(x=>{
+ const t=String(Math.floor(mins/60)%24).padStart(2,'0')+':'+String(mins%60).padStart(2,'0')
+ mins+=x.valueAsNumber
+ return t+' · '+x.parentElement!.textContent+' ('+x.value+' min)'
+ }).join('\n')+'\nWrap · '+new Date(mins*60000).toISOString().slice(11,16)+(mins>=1440?' +'+Math.floor(mins/1440)+' day(s)':'')
+ }
+ if(topic===7)result=invalid||!a||a<b||b<c?'Use decreasing or equal counts with a positive starting audience.':'Overall retention '+(100*c/a).toFixed(1)+'%\nLost before explanation · '+(a-b)+'\nLost before payoff · '+(b-c)
+ if(topic===8)result=invalid||Math.max(...values)>2?'Enter 0, 1 or 2 for each score.':(a+b+c)+' / 6 · '+(Math.min(...values)===0?'Review the missing evidence.':'Compare sponsored examples before commissioning.')
+ if(topic===10&&inputs[3].value)result+='\nReview by '+new Date(values[3]-604800000).toISOString().slice(0,10)
+ if(topic===11)result=invalid||b>100?'Use a percentage from 0 to 100 and whole units.':'Each variant · '+(a*(100-b)/200).toFixed(2)+' units\nReserve · '+(a*b/100).toFixed(2)+' units'
+ if(topic===13){
+ const missing=inputs.filter(x=>!x.checked)
+ result=missing.length?'Clarify before routing\n'+missing.map(x=>x.parentElement!.textContent).join('\n'):'Ready for a sales review.'
+ }
+ if(topic===14)result=invalid||a===0?'Enter a positive ceiling and valid whole numbers.':c?(b/c).toFixed(2)+' per outcome · '+(b/c>a?'Over target. Review before increasing spend.':'Within target. Check quality before scaling.'):b>=3*a?'Pause for review. Check fulfilment and tracking.':'No accepted outcomes yet. Check the review window.'
+ tool.querySelector('output')!.textContent=result
+}
+tool.addEventListener('input',updatePlan)
+updatePlan()
+</script>
+<style>.preview{padding:28px;border-radius:20px;background:#171715;color:#fffbee;overflow-wrap:anywhere}.preview output{display:block;white-space:pre-wrap;color:#d4fb51;margin:24px 0;line-height:1.4}input[type=checkbox]{width:24px;height:24px;display:block;accent-color:black}.tool{padding:5% 0}</style>

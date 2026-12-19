@@ -1,0 +1,27 @@
+---
+import Belt from '../../components/Belt.astro'
+import Shell from '../../layouts/Shell.astro'
+const paths=[
+['New lead','A visitor requests a site visit.','Create one opportunity and assign a sales owner.','Ask the owner to confirm a time.'],
+['Duplicate','The same form arrives twice.','Match the submission reference before creating another record.','Keep one opportunity and one follow-up.'],
+['After hours','The request arrives at 11 pm.','Save it now and queue a task for the next working period.','Offer a slot after the team confirms availability.'],
+['Rep unavailable','The assigned rep is away.','Move the task to a backup queue and flag the handoff.','The backup owner sees the original request.'],
+['Integration down','The calendar does not respond.','Retain the request and mark the booking as pending.','Retry using the same reference before confirming.']
+]
+---
+<Shell title="Our work and lead automation demo" description="Explore the enquiry system built for To Get Viral and try five fictional sales scenarios without submitting your information.">
+<section><small>OUR WORK / INTERNAL PROJECT</small><h1>After the click.</h1><p>We built our own enquiry system to keep customer details in a private inbox. Here’s how it works, and how a similar workflow could handle a busy sales day.</p></section>
+<Belt/>
+<div class="grid"><div><h2>Inside To Get Viral</h2><p>Our form checks the submission and writes it to Cloudflare D1. The team can search the inbox, review the brief and change its stage. Optional Telegram alerts use a record number instead of the visitor’s message.</p></div><aside><small>DELIVERY CHECK</small><p>We tested a fictional enquiry on the live site, opened it with an authenticated account, changed the stage and verified the update. The temporary record was removed.</p><small>INTERNAL TEST · NO CLIENT RESULTS CLAIMED</small></aside></div>
+<section id="demo"><small>SIMULATOR / FICTIONAL INTERIORS STUDIO</small><h2>What if something changes?</h2><p>Choose a scenario. This illustration sends no messages and creates no records.</p>
+{paths.map(([name],i)=><button aria-pressed={i===0}>{name}</button>)}
+<div aria-live="polite">{paths.map(([, ...steps],i)=><div class="chain" hidden={!!i}>{steps.map((step,j)=><article><small>0{j+1}　{['EVENT','RULE','NEXT ACTION'][j]}</small><p>{step}</p></article>)}</div>)}</div>
+<a class="btn" href="/services/lead-follow-up/">Plan your follow-up ↗</a></section></Shell>
+<script>
+const buttons=document.querySelectorAll<HTMLButtonElement>('#demo button')
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)))
+ document.querySelectorAll<HTMLElement>('.chain').forEach((x,j)=>x.hidden=j!==i)
+})
+</script>
+<style>aside,article{padding:30px;border-radius:20px;background:#d4fb51}.chain:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin:30px 0}article:nth-child(2){background:#ff794e;animation-delay:.12s}article:last-child{background:#191919;color:white;animation-delay:.24s}button{margin:8px 6px 0 0}button[aria-pressed=true]{background:#d4fb51;color:black}@media(prefers-reduced-motion:no-preference){article{animation:show .38s backwards}@keyframes show{from{transform:translateY(18px);opacity:0}}}</style>

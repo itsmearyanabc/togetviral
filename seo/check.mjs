@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const xml=readFileSync('dist/sitemap-0.xml','utf8')
+const root=process.argv[2]||'dist'
+const xml=readFileSync(root+'/sitemap-0.xml','utf8')
 const urls=new Set([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]))
 const seen=new Set(),queue=[new URL('/',[...urls][0]).href]
 const titles=new Set()
@@ -9,7 +10,7 @@ while(queue.length){
  if(seen.has(url))continue
  seen.add(url)
  assert(urls.has(url),url)
- const html=readFileSync('dist'+new URL(url).pathname+'index.html','utf8')
+ const html=readFileSync(root+new URL(url).pathname+'index.html','utf8')
  assert(html.includes('rel="canonical" href="'+url+'"'),url)
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,url)
  const title=html.match(/<title>(.*?)<\/title>/)?.[1]

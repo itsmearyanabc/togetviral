@@ -1,0 +1,17 @@
+---
+const links=[['/services/','Services'],['/work/','Our work'],['/services/workflow-automation/','Automation'],['/about/','About'],['/founders/','Founders'],['/guides/','Library']]
+---
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="/">To Get Viral<span>✳</span></a>
+<nav aria-label="Main">{links.map(([href,label])=><a href={href} aria-current={Astro.url.pathname===href?'page':undefined}>{label}</a>)}</nav>
+<a class="btn" href="/#brief">Start a project ↗</a>
+<details id="menu"><summary>Menu</summary><nav aria-label="Mobile">{links.map(([href,label])=><a href={href}>{label} ↗</a>)}<a href="/#brief">Contact ↗</a></nav></details></header>
+<script>
+const menu=document.querySelector<HTMLDetailsElement>('#menu')!
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary')!.focus()}})
+document.addEventListener('click',e=>{if(!(e.target as Element).closest('#menu summary'))menu.open=false})
+</script>
+<style>
+.skip{position:absolute;top:-200px;background:white;padding:10px;z-index:50}.skip:focus{top:0}header{position:relative;z-index:20}header nav{display:flex;gap:1.8vw;align-items:center}header nav a{display:block;font-size:16px;font-weight:500;letter-spacing:0;padding:12px 0;margin:0}header nav a:hover,header nav a[aria-current]{color:#bd310e}details{display:none}summary{cursor:pointer;padding:12px 5px;font-weight:bold}details nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#181818;color:white;padding:18px 26px;border-radius:18px;gap:0}details nav a{border-bottom:1px solid #555;font-size:20px}details nav a:hover{color:#d4fb51}
+@media(max-width:1080px){header>nav{display:none}details{display:block}header{gap:12px}header details a[href="/guides/"]{display:block}}@media(max-width:360px){header{gap:6px}header .btn{font-size:12px;padding:10px}}
+</style>

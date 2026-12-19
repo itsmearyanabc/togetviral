@@ -1,0 +1,14 @@
+---
+import Shell from '../layouts/Shell.astro'
+import Inner from './Inner.astro'
+import {catalogue} from '../data/catalogue'
+const {offer:c}=Astro.props
+---
+<Shell title={c.name+' in India'} description={c.method}>
+<Inner id={c.id} label={c.group+' / INDIA'} title={c.name} sub={c.question} target="#scope" cta="Plan a pilot"/>
+<section class="duo"><div><a href="/services/">← All services</a><h2>Where we start</h2><p>{c.method}</p></div><aside class="panel orange"><small>SAMPLE TEST</small><p>{c.example}</p><a href={c.related}>Explore related work ↗</a></aside></section>
+<section class="panel ink"><small>PROJECT SCOPE</small><h2>{c.delivery}.</h2><p>What we measure — {c.metric.toLowerCase()}.</p><p>{c.warning}</p></section>
+<section class="duo" id="scope"><div><small>PROJECT PLANNER</small><h2>Build your brief.</h2><p>Choose a starting point. We’ll carry your answers into the enquiry form for review.</p></div>
+<form action="/#brief" method="get"><input type="hidden" name="interest" value={c.slug}/><label>Current situation<select name="situation"><option>First launch</option><option>Improve an existing setup</option><option>Review a problem</option></select></label><label>Timing<select name="timing"><option>Exploring options</option><option>This month</option><option>Next quarter</option></select></label><button>Review my brief ↗</button></form></section>
+<section><h2>Related services</h2>{catalogue.filter(x=>x.group===c.group&&x.slug!==c.slug).slice(0,3).map(x=><a class="row" href={x.url}>{x.name}<b>↗</b></a>)}</section></Shell>
+<style>select{display:block;padding:14px;width:100%;font:inherit;margin:8px 0 24px;border-radius:9px}</style>
