@@ -5,6 +5,9 @@ import {telegramPanel,configure,notify} from './telegram.js'
 const stages=['New','Contacted','Qualified','Booked','Attended','Proposal','Won','Closed']
 export default {async fetch(req,env,ctx){
  const url=new URL(req.url),admin=url.pathname.startsWith('/admin/')
+ if(['www.togetviral.com','togetviral.armedias007.workers.dev'].includes(url.hostname)||(url.hostname==='togetviral.com'&&url.protocol==='http:')){
+  return Response.redirect('https://togetviral.com'+url.pathname+url.search,308)
+ }
  if(url.pathname==='/api/site/')return publicSite(req,env,ctx)
  if(/^\/(packages|pricing)\/?$/.test(url.pathname))return Response.redirect(url.origin+'/#brief',301)
  if(url.pathname==='/admin')return new Response(null,{status:308,headers:{Location:'/admin/','Cache-Control':'no-store','X-Robots-Tag':'noindex'}})
