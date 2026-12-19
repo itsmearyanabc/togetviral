@@ -16,7 +16,7 @@ const starter=[prompt,example,output,'Measure: '+goal,'Launch date: ','Budget ra
 ---
 <Shell title={heading} description={output}>
 <Inner label={'SERVICE / '+title} title={heading} sub={question+' '+method} id={id+1}/>
-<section class="duo"><div><small>01 / WHEN TO USE THIS SERVICE</small><h2>{pain}?</h2><p>{fit}</p></div><div class="panel orange"><small>THE DELIVERABLES</small><p><strong>{output}</strong></p><p>{extra}</p><a href="/packages/">Compare costs ↗</a></div></section>
+<section class="duo"><div><small>01 / WHEN TO USE THIS SERVICE</small><h2>{pain}?</h2><p>{fit}</p></div><div class="panel orange"><small>THE DELIVERABLES</small><p><strong>{output}</strong></p><p>{extra}</p><a href="/#brief">Discuss your project ↗</a></div></section>
 <section class="panel ink"><small>02 / OUR PROCESS</small><h2>{prompt}</h2>{[first,second,third].map((text,i)=><details open={i===0}><summary>0{i+1}　{['Discovery','Production','Review'][i]}</summary><p>{text}</p></details>)}</section>
 <section><small>03 / SAMPLE PROJECT</small><h2>See the approach in action.</h2><p>{example}</p>
 <label for="industry">Explore a brief for your industry</label>

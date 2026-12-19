@@ -1,0 +1,30 @@
+---
+const cases=[
+['Retail','Jaipur','Will this saree arrive before the wedding?','Film the drape in daylight and show the finishing options in Hindi and English. Ask the shopper for a delivery PIN code and event date.','Check the dispatch window before promising delivery. Pass uncertain dates to a person and stop reminders once the order is confirmed.','Orders delivered before the occasion','/guides/sarees/'],
+['B2B software','Bengaluru','Can we move our spreadsheets without losing a single deal?','Show a duplicate row going through a test import. Keep the before and after totals on screen. Invite the viewer to book a migration walkthrough.','Route demo requests by team size and existing software. Create a task for the migration specialist and suppress duplicate reminders.','Teams completing a verified import','/guides/b2b-software/'],
+['Hospitality','Kochi','Can we book two quiet rooms for the same weekend?','Pair a room tour with a Malayalam or English explanation of the floor layout. Ask for dates and room preferences in the same enquiry.','Group requests by arrival date. Ask reception to confirm availability before sending room commitments to the guest.','Confirmed bookings with preferences fulfilled','/guides/boutique-hotels/'],
+['Local services','Pune','Can I try an evening class before joining?','Show the actual route from the entrance to a beginner class. Test Marathi and English captions with the same trial offer.','Check the class capacity, create a booking request and flag waitlisted enquiries. Only send reminders to people who opted in.','Trial bookings that become attended classes','/guides/fitness-studios/']
+]
+---
+<section id="markets" class="india"><small>05　/　MARKETING AND AUTOMATION IN INDIA</small>
+<h2>One customer question.<br/><em>Four local examples.</em></h2>
+<p>Explore how the message, language and follow-up can change with the market. These are sample plans.</p>
+<div class="choices">{cases.map(([sector],i)=><button type="button" aria-pressed={i===0}>{sector}</button>)}</div>
+<div aria-live="polite">{cases.map(([,city,q,message,flow,goal,path],i)=><article hidden={i!==0}>
+<div class="ticket"><small>INDIA　 /　{city.toUpperCase()}</small><h3>“{q}”</h3><a href={path}>Open industry plan ↗</a></div>
+<div><strong>01　Campaign</strong><p>{message}</p><strong>02　Workflow</strong><p>{flow}</p><strong>03　Measure</strong><p>{goal}</p></div></article>)}</div>
+</section>
+<script>
+const choices=document.querySelectorAll<HTMLButtonElement>('.choices button')
+choices.forEach((choice,i)=>choice.onclick=()=>{
+ choices.forEach((c,n)=>c.setAttribute('aria-pressed',String(n===i)))
+ document.querySelectorAll<HTMLElement>('.india article').forEach((a,n)=>a.hidden=n!==i)
+})
+</script>
+<style>
+h2{margin-top:28px}em{font-family:Georgia,serif;font-weight:400;color:#ce3715}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin:32px 0}button{border:1px solid #181818;background:transparent;color:#181818;margin:0}button[aria-pressed=true]{background:#171715;color:white}button:hover{background:#d4fb51;color:black}
+article:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}.ticket{background:#ff794e;padding:9%;border-radius:24px}.ticket h3{font-size:clamp(32px,3.6vw,56px);line-height:1.02;margin:40px 0;letter-spacing:-.05em}a{font-weight:bold}article p{font-size:19px;line-height:1.5;margin:8px 0 22px}
+@media(prefers-reduced-motion:no-preference){article:not([hidden]) .ticket{animation:slide .45s ease-out}article:not([hidden]) p{animation:slide .45s backwards}article p:nth-of-type(2){animation-delay:.12s}article p:nth-of-type(3){animation-delay:.24s}@keyframes slide{from{transform:translateY(14px);opacity:0}}}
+@media(max-width:740px){article:not([hidden]){grid-template-columns:1fr}button{font-size:14px;padding:10px 14px}}
+</style>

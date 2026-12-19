@@ -8,9 +8,10 @@ import services from '../data/services'
 <Shell title="Marketing and workflow automation agency in India" description="To Get Viral builds social campaigns that bring in leads and automates the follow-up, client onboarding and reporting that come next.">
 <section class="hero grid"><div><small>●　MARKETING + AUTOMATION　 /　 INDIA</small>
 <h1>Win the lead.<br/><em>Automate the<br/>follow-up.</em></h1>
-<p>We create campaigns that bring customers in and connect the tools that keep your business running.</p>
+<p>We’re a digital marketing and workflow automation agency in India. We turn social campaigns into enquiries and connect your forms, CRM and sales team.</p>
 <div class="actions"><a class="btn" href="#brief">Start a project ↗</a><a href="#workflow">See it in motion ↓</a></div></div>
 <div class="art"><Signal/><button id="motion" aria-pressed="false">Ⅱ Pause motion</button></div></section>
+<nav class="jump" aria-label="Homepage sections">{[['workflow','Automation'],['services','Services'],['markets','India examples'],['faq','FAQs'],['brief','Enquire']].map(([id,title])=><a href={'#'+id}>{title} ↓</a>)}</nav>
 <Flow/>
 <section id="services"><small>01　/　OUR SERVICES</small>
 <h2>How we can help.</h2>
@@ -20,8 +21,19 @@ import services from '../data/services'
 <a class="btn" href="/guides/">Explore the library ↗</a></section>
 <Studio/>
 <section class="grid" id="brief"><div><small>07　/　PROJECT ENQUIRIES</small><h2>What should work better?</h2><p>Tell us about a campaign you want to launch or a task your team repeats every day.</p></div>
-<form action="/api/contact/" method="post"><strong hidden id="thanks">Thanks, your brief is in our inbox.</strong><label>Your name<input name="name" required maxlength="100"></label><label>Email<input name="email" required type="email" maxlength="254"></label><input hidden name="website"><label>Target city or region (optional)<input name="market" maxlength="80"></label><label>Project brief<textarea name="brief" required rows="4" maxlength="1500"></textarea></label><label style="display:block;margin-bottom:14px"><input id="entry" style="width:auto;margin:0" type="checkbox" name="landing" value=""/> Include the first page I visited to help improve this site</label><small>We store these details to review and respond to your enquiry. <a style="text-decoration:underline" href="/privacy/">Privacy</a></small><br/><button>Send brief ↗</button></form></section>
+<form action="/api/contact/" method="post"><div class="meter"><small>PROJECT BRIEF</small><output id="completion">0 / 3 complete</output></div><div class="track"><div></div></div><strong hidden id="thanks">Thanks, your brief is in our inbox.</strong><label>Your name<input name="name" required maxlength="100"></label><label>Email<input name="email" required type="email" maxlength="254"></label><input hidden name="website"><label>Target city or region (optional)<input name="market" maxlength="80"></label><label>Project brief<textarea name="brief" required rows="4" maxlength="1500"></textarea></label><label style="display:block;margin-bottom:14px"><input id="entry" style="width:auto;margin:0" type="checkbox" name="landing" value=""/> Include the first page I visited to help improve this site</label><small>We store these details to review and respond to your enquiry. <a style="text-decoration:underline" href="/privacy/">Privacy</a></small><br/><button>Send brief ↗</button></form></section>
 <script>
+const form=document.querySelector<HTMLFormElement>('#brief form')!
+const required=[...form.querySelectorAll<HTMLInputElement|HTMLTextAreaElement>('[required]')]
+function progress(){
+ const complete=required.filter(el=>el.value.trim()&&el.validity.valid).length
+ form.querySelector('output')!.textContent=complete+' / 3 complete'
+ form.querySelector<HTMLElement>('.track div')!.style.width=complete*100/3+'%'
+}
+form.oninput=progress
+progress()
+form.onsubmit=()=>{form.querySelector('button')!.textContent='Sending…'}
+window.addEventListener('pageshow',()=>{form.querySelector('button')!.textContent='Send brief ↗'})
 const toggle=document.querySelector<HTMLButtonElement>('#motion')!
 toggle.onclick=()=>{
  const paused=document.body.classList.toggle('paused')
@@ -53,4 +65,8 @@ em{font:italic 1.03em Georgia,serif;color:#ce3715;letter-spacing:-.08em}
 @media(prefers-reduced-motion:no-preference){.hero h1,.hero p,.hero .actions{animation:rise .72s backwards}.hero p{animation-delay:.14s}.hero .actions{animation-delay:.25s}@keyframes rise{from{transform:translateY(18px);opacity:0}}}
 @media(prefers-reduced-motion:reduce){#motion{display:none}}
 @media(max-width:740px){.hero{grid-template-columns:1fr;gap:22px;padding:30px 0}.hero h1{margin:20px 0 12px}.actions{gap:16px;margin-top:20px}.art{width:min(100%,440px);margin:auto}}
+.jump,.meter{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.jump{padding:22px 0;font-weight:bold;font-size:clamp(14px,1.5vw,19px)}.jump a{position:relative}.jump a:after{content:"";position:absolute;bottom:-5px;left:0;height:3px;background:#ce3715;width:100%;transform-origin:left;transform:scaleX(0);transition:transform .22s}.jump a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+.meter{font:13px monospace}.track{background:#0002;margin:10px 0 24px;border-radius:10px;overflow:hidden}.track div{height:6px;background:#151515;transition:width .32s}
+form :is(input,textarea):focus{background:#fff9;outline:2px solid #171715}form :is(input,textarea){transition:background .22s}
+@media(prefers-reduced-motion:no-preference){.offerings a:hover{transform:translateY(-4px)}.cards a:hover{transform:translateY(-5px) rotate(-1deg)}#thanks:not([hidden]){animation:rise .45s}}
 </style>

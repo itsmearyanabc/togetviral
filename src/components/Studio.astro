@@ -1,10 +1,11 @@
 ---
+import India from './India.astro'
 import {industries} from '../data/library'
 const faq=[
 ['Can you automate our current sales workflow?', 'Yes. Start with one repeated task and tell us which tools you use. We check integration access, map exceptions and test a small workflow before expanding it.'],
 ['Can we hire you for automation alone?', 'Yes. Bring a manual routine such as assigning incoming leads, setting up project folders or compiling weekly reports. You can keep your existing marketing team.'],
 ['What can I hire To Get Viral for?', 'Hire us for workflow automation, social strategy, short video production, creator partnerships or paid social. If you already have a team, tell us which pieces they handle. We can scope the missing work separately.'],
-['How much should I budget?', 'Start with the number of original ideas and shoot days. Add editing, creator fees, usage rights and media spend. Our calculator compares two quotes and estimates how many extra orders would cover each one.'],
+['How do I get a proposal?', 'Tell us what you sell, which regions you serve and what happens after an enquiry. We will review your goals and discuss a private scope with your team.'],
 ['Can we start with one campaign?', 'Yes. Bring one product, one audience and a decision you want to make. A pilot could compare two openings for the same demonstration before you commit to a longer series.'],
 ['Can you work with our existing footage?', 'Share a list of available shots, the original format and what you have permission to reuse. We’ll identify missing moments before planning any new filming.'],
 ['Can a campaign run in multiple Indian languages?', 'Include your target cities and languages in the brief. We’ll confirm production and review capacity before quoting. Plan for a native speaker to review the script, captions and replies.'],
@@ -20,8 +21,7 @@ const faq=[
 <label for="sector">Choose your industry</label>
 <select id="sector">{industries.map((g,i)=><option value={i}>{g.industry}</option>)}</select>
 <div aria-live="polite">{industries.map((g,i)=><div class="sample" hidden={i!==0}><div><small>THE BUYER ASKS</small><blockquote>“{g.buyer}”</blockquote></div><div><small>THE SHOT</small><p>{g.demo}</p><small>WHAT TO COUNT</small><p>{g.goal}</p><a class="btn" href={'/guides/'+g.slug+'/'}>Open the full plan ↗</a></div></div>)}</div></section>
-<section class="grid price"><div><small>05　/　BUDGET PLANNING</small><h2>What would it take to break even?</h2><p>Compare two proposals including production, creator rights and media spend.</p><a class="btn" href="/packages/">Try the calculator ↗</a></div>
-<div class="receipt"><small>ILLUSTRATIVE EXAMPLE　 /　 INR</small><p>Agency fee <b>₹30,000</b></p><p>Shoot & editing <b>₹20,000</b></p><p>Ad spend <b>₹15,000</b></p><p>Total <b>₹65,000</b></p><strong>130 extra orders</strong><br/>at ₹500 contribution per order</div></section>
+<India/>
 <section id="faq"><small>06　/　FREQUENTLY ASKED QUESTIONS</small><h2>Before we start.</h2>{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
 <p><a href="/privacy/">Read our privacy policy ↗</a></p></section>
 <script>

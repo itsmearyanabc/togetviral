@@ -3,8 +3,8 @@ import Shell from '../layouts/Shell.astro'
 import services from '../data/services'
 import {industries} from '../data/library'
 ---
-<Shell title="Sitemap" description="Find our services, quote calculator and 300 campaign exercises by industry.">
-<section><h1>Sitemap</h1><p><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/packages/">Budget calculator</a> · <a href="/#faq">FAQs</a> · <a href="/privacy/">Privacy policy</a> · <a href="/#brief">Contact</a></p>
+<Shell title="Sitemap" description="Find our services, India examples and 300 campaign exercises by industry.">
+<section><h1>Sitemap</h1><p><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/#faq">FAQs</a> · <a href="/privacy/">Privacy policy</a> · <a href="/#brief">Contact</a></p>
 <h2>Services</h2><p><a href="/services/workflow-automation/">Workflow automation ↗</a></p>{services.map(([slug,name])=><p><a href={'/services/'+slug+'/'}>{name} ↗</a></p>)}
 <h2><a href="/guides/">Campaign library</a></h2><input type="search" aria-label="Search campaign links" placeholder="Find an industry or exercise"/>{industries.map(g=><details><summary>{g.industry}</summary><a href={'/guides/'+g.slug+'/'}>Industry plan ↗</a><ul>{g.items.map(item=><li><a href={item.url}>{item.method[0]}</a></li>)}</ul></details>)}</section></Shell>
 <script>

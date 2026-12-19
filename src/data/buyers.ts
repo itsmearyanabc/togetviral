@@ -11,12 +11,12 @@ export const buyers={
 ['What files should we request?','Specify the final aspect ratio, captioned export, clean master, thumbnail and subtitle languages. Agree in writing whether raw footage, project files and paid placement rights are included.']]],
 'creator-partnerships':['Influencer marketing agency for Indian brands',[
 ['How do we compare micro-influencers with larger creators?','Ask for recent audience locations and typical views on comparable sponsored posts. Divide the complete fee by expected views in your service area. Treat that as a shortlist filter, then read the comments for actual buying questions.'],
-['How should we budget for creator rights?','Separate production and posting from paid reuse. For example, a ₹15,000 extension needs 30 additional orders at ₹500 contribution per order before media costs. With ₹5,000 in extra spend the break-even point rises to 40.'],
+['How should we budget for creator rights?','Set a renewal date and compare expected contribution from extra orders with the cost of extending rights and promoting the edit.'],
 ['What belongs in a creator brief?','Name the audience, the one thing the product should demonstrate, approved facts, sponsorship disclosure, deadline and revision limit. For a one-burner dinner, require a continuous shot of the cooking surface. Leave the recipe and narration to the cook.'],
 ['How can we track sales without counting orders twice?','Use a separate link and code per creator. Match records by order ID and decide in advance which creator receives credit if a buyer clicks one link and redeems another code. Subtract cancellations before calculating cost per order.']]],
 'paid-social':['Meta ads and paid social management',[
-['What is a qualified lead worth?','If one in five qualified leads buys and each sale contributes ₹4,000 before marketing, the break-even spend is ₹800 per qualified lead. Allow for fees and a profit margin before setting the media target.'],
-['Why can cheaper leads cost more?','Consider two ₹10,000 tests. The first delivers 100 forms and five qualified leads. The second delivers 40 forms and ten qualified leads. The second costs ₹1,000 per qualified lead against ₹2,000 for the first.'],
+['What is a qualified lead worth?','Multiply contribution per sale by the proportion of qualified leads that buy. Reserve room for fees and profit before setting a target.'],
+['Why can cheaper leads cost more?','At equal spend, one campaign brings 100 forms and five qualified leads. Another brings 40 forms and ten qualified leads. The second halves the cost per qualified enquiry.'],
 ['What should a weekly report show?','List spend, valid enquiries, qualified leads, appointments and sales by creative. Show how many leads are still waiting for a call. Keep recent enquiries separate until both groups have had the same follow-up time.'],
 ['Should we send people to a form or WhatsApp?','Use a form when sales needs structured details such as dates and quantities. Test messaging when a buyer needs a quick clarification and staff can reply. Compare booked appointments after the same follow-up period.']]]
 }
