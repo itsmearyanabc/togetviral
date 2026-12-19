@@ -1,0 +1,14 @@
+---
+const {label,title,sub,id,cta='Open worksheet',target='#workspace'}=Astro.props
+---
+<section class="innerHero"><div><small>{label}</small><h1>{title}</h1><p>{sub}</p><a class="btn" href={target}>{cta} ↓</a></div>
+<svg viewBox="0 0 400 420" aria-hidden="true"><rect width="400" height="420" rx="20" fill={id%2?'#ff633d':'#d4fb51'}/>
+<g class="orbit">{Array.from({length:18},(_,i)=><rect width="220" height="220" x="90" y="100" rx={10+id%6*12} transform={'rotate('+i*(3+id%7)+' 200 210)'} stroke="#171715" stroke-width="3" fill="none"/>)}</g>
+<circle cx="200" cy="210" r="81" fill="#171715"/><text x="200" y="230" font-size="60" font-family="monospace" text-anchor="middle" fill="white">{String(id).padStart(3,'0')}</text><text x="20" y="32" font-family="monospace">TO GET VIRAL ✳</text></svg></section>
+<style is:global>
+.innerHero{display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:5vw;border-bottom:1px solid;padding:5vw 0}.innerHero svg{width:100%}.innerHero h1{font-size:clamp(39px,5vw,80px);letter-spacing:-.06em;line-height:1;margin:26px 0}.innerHero+section{padding-top:5vw}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw;align-items:start}.panel{padding:5%;border-radius:22px}.ink{background:#171715;color:#faf8ee}.ink a{color:#d4fb51}.ink .btn{border:1px solid}.orange{background:#ff794f}.innerHero~section h2,.innerHero~div h2{font-size:clamp(34px,4vw,64px);margin:22px 0;line-height:1}.innerHero~section h3{font-size:30px;letter-spacing:-.04em;margin:22px 0 12px}.innerHero~section details{border-top:1px solid #999;padding:20px 0}.innerHero~section summary{cursor:pointer;font-weight:bold;line-height:1.3}.innerHero~section .row{font-size:clamp(22px,2.4vw,38px);letter-spacing:-.035em}.innerHero~section small{line-height:1.5}
+@media(prefers-reduced-motion:no-preference){.orbit{transform-origin:200px 210px;animation:enterOrbit 1s ease-out;transition:transform .6s}.innerHero svg:hover .orbit{transform:rotate(30deg)}@keyframes enterOrbit{from{transform:scale(.6) rotate(-40deg)}}.innerHero~section .row{transition:padding .2s}.innerHero~section .row:hover{padding-left:12px}}
+@media(max-width:740px){.innerHero,.duo{grid-template-columns:1fr;gap:26px}.innerHero{padding:38px 0}.innerHero svg{max-width:290px;justify-self:center}.panel{padding:26px 18px}.innerHero~section{overflow-wrap:anywhere}}
+@media print{header,footer,.innerHero svg,.btn{display:none}.duo,.innerHero{display:block}}
+</style>

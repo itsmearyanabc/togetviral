@@ -1,0 +1,55 @@
+---
+const {name,prompt,starter,tasks,goal}=Astro.props
+---
+<section class="worksheet panel">
+<small>WORKSPACE　 /　 EDIT & DOWNLOAD</small><h2>{name}</h2>
+<div class="duo"><div><label for="draft">{prompt}</label>
+<textarea id="draft" rows="8" maxlength="4000">{starter}</textarea>
+<small>Edits stay in this tab until you leave. Download a copy to keep them.</small></div>
+<div><progress max={tasks.length} value="0" aria-label="Checklist completion"></progress>
+<output aria-live="polite">0 of {tasks.length} complete</output>
+{tasks.map(task=><label class="task"><input type="checkbox"/>{task}</label>)}
+<button type="button" id="savePlan">Download plan ↓</button> <button type="button" class="light" id="printPlan">Print</button></div></div>
+<pre></pre></section>
+<section class="benchmark"><div class="duo"><div><small>TEST BENCH　 /　 EXAMPLE DATA</small><h2>Compare two versions.</h2>
+<p>Count {goal} for each version over the same period. Change the sample numbers to compare outcomes per 100 visits.</p>
+<details><summary>How should I read the result?</summary><p>Divide outcomes by visits and multiply by 100. A higher rate can reflect a different audience. Repeat the test under similar conditions before committing more budget.</p></details></div>
+<div class="chart">{['A','B'].map((v,i)=><fieldset><legend>Version {v}</legend><label>Visits<input type="number" min="1" value={i?650:500}/></label><label>Outcomes<input type="number" min="0" value={i?26:15}/></label><div class="bar"></div></fieldset>)}
+<output aria-live="polite"></output></div></div></section>
+<script>
+const sheet=document.querySelector<HTMLElement>('.worksheet')!
+const tasks=Array.from(sheet.querySelectorAll<HTMLInputElement>('input'))
+const draft=sheet.querySelector('textarea')!
+const chart=document.querySelector<HTMLElement>('.chart')!
+function refresh(){
+ const done=tasks.filter(t=>t.checked).length
+ sheet.querySelector('progress')!.value=done
+ sheet.querySelector('output')!.textContent=done+' of '+tasks.length+' complete'
+ const fields=Array.from(chart.querySelectorAll('fieldset'))
+ const rates=fields.map(f=>{
+ const [visits,count]=Array.from(f.querySelectorAll('input'),el=>el.valueAsNumber)
+ return Number.isSafeInteger(visits)&&visits>0&&Number.isSafeInteger(count)&&count>=0?100*count/visits:NaN
+ })
+ const valid=rates.every(Number.isFinite)
+ fields.forEach((f,i)=>f.querySelector<HTMLElement>('.bar')!.style.width=valid?100*rates[i]/Math.max(...rates,0.001)+'%':'0')
+ chart.querySelector('output')!.textContent=valid?'Per 100 visits · A '+rates[0].toFixed(2)+' / B '+rates[1].toFixed(2):'Use whole numbers, with at least one visit per version.'
+ sheet.querySelector('pre')!.textContent=draft.value
+}
+sheet.addEventListener('input',refresh)
+chart.addEventListener('input',refresh)
+refresh()
+sheet.querySelector('#printPlan')!.addEventListener('click',()=>window.print())
+sheet.querySelector('#savePlan')!.addEventListener('click',()=>{
+ const body=[document.title,location.pathname,draft.value,...tasks.map(t=>(t.checked?'[x] ':'[ ] ')+t.parentElement!.textContent),chart.querySelector('output')!.textContent].join('\n\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}))
+ a.download=location.pathname.split('/').filter(Boolean).join('-')+'.txt'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+})
+</script>
+<style>
+.worksheet{background:#d4fb51}textarea{background:#ffffff80;line-height:1.5}progress{display:block;width:100%;accent-color:black;margin:0 0 8px}.task{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #0004;align-items:center;cursor:pointer}.task:has(:checked){text-decoration:line-through}.task input{width:21px;height:21px;flex:none;margin:0;accent-color:#171715}.light{background:transparent;color:black;border:1px solid}pre{display:none}
+.chart{border-radius:20px;padding:6%;background:#171715;color:white}fieldset{border:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0 24px;min-width:0}legend{font-weight:bold}input{margin-bottom:0;color:inherit;min-width:0}label{min-width:0}.bar{height:12px;border-radius:12px;background:#ff754c;grid-column:1/-1;transition:width .25s}fieldset+fieldset .bar{background:#d4fb51}
+@media print{textarea,button{display:none}pre{display:block;white-space:pre-wrap}}
+</style>

@@ -1,4 +1,5 @@
 ---
+import Explore from '../components/Explore.astro'
 import Shell from '../layouts/Shell.astro'
 ---
 <Shell title="Social media marketing packages in India | Quote calculator" description="Compare two agency proposals in rupees. Include production, ad spend and creator rights to estimate monthly cost and break-even orders.">
@@ -12,15 +13,22 @@ import Shell from '../layouts/Shell.astro'
 <h2>Before signing</h2><p>Ask which costs repeat, whether taxes are included, how many original concepts you receive and when usage rights expire. If a shoot covers three months, divide its fee by three for this comparison and keep the full payment in your cash plan.</p>
 <p>A lower break-even point helps only if the team can deliver the work you need. Ask both agencies for a sample report with spend, valid enquiries and sales on the same page.</p>
 <a href="/services/social-strategy/">Review a sample monthly plan ↗</a><p><a class="btn" href="/#brief">Request a scoped quote ↗</a></p></section>
+<p id="difference" aria-live="polite"></p><button type="button" id="resetQuotes">Restore sample quotes</button>
 <script>
 const margin=document.querySelector<HTMLInputElement>('#margin')!
 function update(){
+const totals:number[]=[]
 for(const box of document.querySelectorAll('fieldset')){
-const values=Array.from(box.querySelectorAll('input'),x=>x.valueAsNumber)
+const values=Array.from(box.querySelectorAll("input"),x=>x.valueAsNumber)
 const total=values.reduce((a,b)=>a+b,0)
+totals.push(values.every(v=>v>=0)?total:NaN)
 box.querySelector('output')!.textContent=margin.valueAsNumber>0&&values.every(v=>v>=0)?'₹'+total.toLocaleString('en-IN')+' per month · '+Math.ceil(total/margin.valueAsNumber)+' extra orders to break even':'Enter all costs and a positive contribution.'
-}}
+}
+const delta=totals[0]-totals[1]
+document.querySelector('#difference')!.textContent=!Number.isFinite(delta)?'':delta===0?'Both quotes cost the same. Compare usage rights and scope.':'Quote '+(delta>0?'B':'A')+' costs ₹'+Math.abs(delta).toLocaleString('en-IN')+' less per month.'
+}
+document.querySelector('#resetQuotes')!.addEventListener('click',()=>{document.querySelectorAll<HTMLInputElement>('main input').forEach(i=>i.value=i.defaultValue);update()})
 document.addEventListener('input',update);update()
 </script>
 <style>fieldset{min-width:0;padding:5%;border:1px solid}legend,output{font-size:24px;font-weight:bold}output{display:block;background:#d4fb51;padding:14px}</style>
-</Shell>
+<Explore/></Shell>

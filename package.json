@@ -7,7 +7,7 @@
     "start": "wrangler dev --ip 127.0.0.1 --port 8787",
     "dev": "npm run build && npm start",
     "setup": "wrangler d1 migrations apply DB --local",
-    "build:live": "SITE_URL=https://togetviral.armedias007.workers.dev astro build --outDir dist-live",
+    "build:live": "SITE_URL=${SITE_URL:-https://togetviral.armedias007.workers.dev} astro build --outDir dist-live",
     "deploy": "npm run build:live && wrangler deploy --config wrangler.production.jsonc"
   },
   "dependencies": {

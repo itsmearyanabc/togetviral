@@ -1,15 +1,37 @@
 ---
 import Shell from '../../layouts/Shell.astro'
 import {buyers} from '../../data/buyers'
-import {guides} from '../../data/library'
+import Inner from '../../components/Inner.astro'
+import Worksheet from '../../components/Worksheet.astro'
+import offers from '../../data/offers'
+import {industries,guides,fieldNote} from '../../data/library'
 import services from '../../data/services'
 export function getStaticPaths(){return services.map(([slug,...data])=>({params:{slug},props:{data}}))}
 const [title,question,method,example,output]=Astro.props.data
 const [heading,faq]=buyers[Astro.params.slug]
 const examples=guides.filter(g=>g.service===Astro.params.slug)
+const id=services.findIndex(s=>s[0]===Astro.params.slug)
+const [prompt,pain,first,second,third,name,goal,a,b,c,fit,extra]=offers[id]
+const starter=[prompt,example,output,'Measure: '+goal,'Launch date: ','Budget range: '].join('\n\n')
 ---
-<Shell title={heading} description={output}><section><h1 style="font-size:clamp(42px,6vw,90px)">{heading}</h1><p><strong>{question}</strong></p><p>{method}</p></section><div class="grid"><div><small>SAMPLE BRIEF</small><p>{example}</p></div><div><small>WHAT YOU GET</small><p>{output}</p></div></div><section><a href="/packages/" class="btn">Compare agency quotes ↗</a></section><section><h2>Before you book</h2>{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</section>
-<h2>Sample campaigns</h2>{[examples[0],examples[21],examples[42]].map(g=><a class="row" style="font-size:24px" href={g.url}>{g.industry} · {g.method[0]} ↗</a>)}
-<section><a href="/#brief"  class="btn">Discuss {title.toLowerCase()} ↗</a></section></Shell>
-
-<style>details{border-bottom:1px solid;padding:24px 0}summary{font-size:clamp(21px,2vw,32px);cursor:pointer;font-weight:bold}</style>
+<Shell title={heading} description={output}>
+<Inner label={'SERVICE / '+title} title={heading} sub={question+' '+method} id={id+1}/>
+<section class="duo"><div><small>01 / WHEN TO USE THIS SERVICE</small><h2>{pain}?</h2><p>{fit}</p></div><div class="panel orange"><small>THE DELIVERABLES</small><p><strong>{output}</strong></p><p>{extra}</p><a href="/packages/">Compare costs ↗</a></div></section>
+<section class="panel ink"><small>02 / OUR PROCESS</small><h2>{prompt}</h2>{[first,second,third].map((text,i)=><details open={i===0}><summary>0{i+1}　{['Discovery','Production','Review'][i]}</summary><p>{text}</p></details>)}</section>
+<section><small>03 / SAMPLE PROJECT</small><h2>See the approach in action.</h2><p>{example}</p>
+<label for="industry">Explore a brief for your industry</label>
+<select id="industry">{industries.map(g=><option>{g.industry}</option>)}</select>
+<div aria-live="polite">{industries.map((g,i)=>{
+const pick=examples.filter(e=>e.index===i)
+return <div hidden={i>0} class="example"><h3>{g.buyer}</h3><p>{pick[0].idea} {fieldNote(pick[0])}</p>{pick.map(e=><a class="row" href={e.url}>{e.method[0]} <b>↗</b></a>)}</div>
+})}</div></section>
+<div id="workspace"></div><Worksheet {name} {prompt} tasks={[a,b,c]} {starter} {goal}/>
+<section class="panel ink"><small>FAQ / {title}</small><h2>Before you book</h2>{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}<a class="btn" href="/#brief">Discuss {title.toLowerCase()} ↗</a></section>
+<section><h2>Related services</h2>{services.filter((_,i)=>i!==id).map(([slug,name])=><a class="row" href={'/services/'+slug+'/'}>{name}<b>↗</b></a>)}</section></Shell>
+<script>
+const select=document.querySelector<HTMLSelectElement>('#industry')!
+function pick(){document.querySelectorAll<HTMLElement>('.example').forEach((el,i)=>el.hidden=i!==select.selectedIndex)}
+select.onchange=pick
+pick()
+</script>
+<style>select{display:block;font:inherit;padding:14px;border-radius:32px;margin:12px 0 26px;background:#f7f5eb;max-width:100%}.example{border:1px solid;padding:4%;border-radius:20px}.example .row{font-size:22px}</style>

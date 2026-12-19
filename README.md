@@ -36,6 +36,6 @@ Use Node 24 and npm ci. Store ADMIN_PASSWORD as a quoted random hex string of at
 
 Production runs at https://togetviral.armedias007.workers.dev with wrangler.production.jsonc and a dedicated D1 database. Apply future migrations with `npx wrangler d1 migrations apply DB --remote --config wrangler.production.jsonc`. Run `npm run deploy` to rebuild dist-live with production canonicals and publish. Never upload .dev.vars files. Rotate the production secret with `npx wrangler secret put ADMIN_PASSWORD --config wrangler.production.jsonc`. The local config is for simulation only.
 
-Before moving to a custom domain, update build:live, verify redirects and canonicals, then submit sitemap-index.xml in Search Console. Review retention, admin MFA and rate limiting before scaling traffic.
+In Cloudflare Workers Builds connect the existing Worker to main. Use npm run build:live and npx wrangler deploy --config wrangler.production.jsonc at the repo root. Keep ADMIN_USERNAME and ADMIN_PASSWORD as runtime secrets. Set NODE_VERSION to 24 in build variables. When moving to a custom domain, set the SITE_URL build variable to the HTTPS origin, verify redirects and canonicals, then submit sitemap-index.xml in Search Console. Review retention, admin MFA and rate limiting before scaling traffic.
 
 Static pages are served as assets. The worker handles POST /api/contact/ and the authenticated inbox. Local D1 data and credentials stay out of Git. Reference integrations and attribution are not included.

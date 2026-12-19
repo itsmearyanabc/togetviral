@@ -3,12 +3,13 @@ const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replace
 const hash=s=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))
 export default {async fetch(req,env){
  const url=new URL(req.url),admin=url.pathname==='/admin/'
+ if(url.pathname==='/admin')return Response.redirect(url.origin+'/admin/',308)
  if(!admin&&url.pathname!=='/api/contact/')return env.ASSETS.fetch(req)
  const headers={'Cache-Control':'private, no-store','X-Robots-Tag':'noindex','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'"}
  const error=(status,msg)=>new Response(msg,{status,headers})
  if(admin){
  const key=env.ADMIN_PASSWORD
- if(!key||key.length<20||!crypto.subtle.timingSafeEqual(await hash(req.headers.get('authorization')||''),await hash('Basic '+btoa('admin:'+key)))){
+ if(!key||key.length<12||!crypto.subtle.timingSafeEqual(await hash(req.headers.get('authorization')||''),await hash('Basic '+btoa((env.ADMIN_USERNAME||'admin')+':'+key)))){
  headers['WWW-Authenticate']='Basic realm="To Get Viral"'
  return error(401,'Sign in to see enquiries.')
  }}

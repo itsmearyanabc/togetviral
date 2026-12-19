@@ -1,18 +1,26 @@
 ---
 import Shell from '../../layouts/Shell.astro'
-import {guides,industries} from '../../data/library'
+import Inner from '../../components/Inner.astro'
+import Worksheet from '../../components/Worksheet.astro'
+import {guides,industries,fieldNote,workshop} from '../../data/library'
 export function getStaticPaths(){return guides.map(g=>({params:{path:g.url.slice(8,-1)},props:g}))}
 const {service,industry,problem,idea,method,index,topic}=Astro.props
-const {buyer,demo,goal,risk,slug}=industries[index]
-const steps=[0,4,12,14].filter(t=>t!==topic).map(t=>guides[20*t+index])
-const next=n=>guides[((topic+n)%15)*20+index]
+const {buyer,demo,goal,risk,slug,items}=industries[index]
+const [name,prompt,tip,...tasks]=workshop[topic]
+const note=fieldNote(Astro.props)
+const starter=[buyer,idea,note,'Evidence to capture: '+demo,'Outcome: '+goal,'Watch for: '+risk,'Owner and review date: '].join('\n\n')
+const related=items.filter(g=>g.topic!==topic)
 ---
 <Shell title={industry+' • '+method[0]} description={idea}>
-<section><a href={'/guides/'+slug+'/'}>← {industry} / {method[0]}</a><h1 style="font-size:clamp(42px,6vw,94px);margin-top:40px">{idea}</h1>
-<p>Campaign brief for {industry.toLowerCase()} · Help someone with {problem}.</p></section>
-<div class="grid"><div><small>01 / TRY THIS</small><p>{method[1]}</p><p>{method[2]}</p></div>
-<aside style="padding:32px;background:#d4fb51"><small>02 / CHECK THE RESULT</small><p>{method[3]}</p><a class="btn" href={'/services/'+service+'/'}>Explore {service.replaceAll('-',' ')} ↗</a></aside></div>
-<section><small>03 / WORKED EXAMPLE · SAMPLE CAMPAIGN</small><p><strong>“{buyer}”</strong></p><p>{demo}</p>
-<p>Track {goal} alongside {risk}. Use the same follow-up window for both campaign versions.</p>
-<details><summary style="cursor:pointer">Open the campaign checklist</summary>{steps.map(g=><p><label><input style="width:auto" type="checkbox"/> {g.idea}</label></p>)}<button onclick="window.print()">Print brief</button></details></section>
-<section><h2>Build on this idea</h2>{[1,5].map(n=><a class="row" style="font-size:clamp(22px,3vw,38px)" href={next(n).url}>{next(n).idea}<b>↗</b></a>)}</section></Shell>
+<Inner label={industry+' / '+method[0]} title={idea} sub={'A practical exercise for '+industry.toLowerCase()+' teams helping buyers with '+problem+'.'} id={topic*20+index+1}/>
+<section class="duo"><div><a href={'/guides/'+slug+'/'}>← {industry} plan</a><h2>“{buyer}”</h2></div><div><small>01 / EXAMPLE DEMONSTRATION</small><p>{demo}</p><p><strong>{note}</strong></p></div></section>
+<section class="panel ink"><small>02 / FIELD GUIDE</small><h2>{prompt}</h2><div class="duo"><div><h3>Set up</h3><p>{method[1]}</p></div><div><h3>Run the exercise</h3><p>{method[2]}</p></div></div><hr/><p>{tip}</p></section>
+<section class="duo"><div><small>03 / REVIEW</small><h2>What to measure</h2><p>{method[3]}</p></div><div class="panel orange"><strong>Check the trade-off</strong><p>Compare {goal} with {risk}. If both rise, review individual cases before you scale the campaign.</p></div></section>
+<div id="workspace"></div>
+<Worksheet {name} {prompt} {starter} tasks={[...tasks,note]} {goal}/>
+<section class="panel ink"><small>REVIEW QUESTIONS</small><h2>Before the next run</h2>
+<details><summary>What should we show a reviewer?</summary><p>{note} Save the original version alongside the revision so the reviewer can isolate the change.</p></details>
+<details><summary>What if the numbers disagree?</summary><p>Check how long it takes to see {risk}. Compare groups of the same age and verify the outcome in the underlying records.</p></details>
+<details><summary>How can we adapt this for another audience?</summary><p>Collect the words buyers actually use when discussing {problem}. Test the new wording while keeping the original demonstration and offer fixed.</p></details>
+<a class="btn" href={'/services/'+service+'/'}>Explore {service.replaceAll('-',' ')} ↗</a></section>
+<section><h2>Keep building</h2>{[related[topic%14],related[(topic+5)%14],guides[topic*20+(index+1)%20]].map(g=><a class="row" href={g.url}><div><small>{g.industry} / {g.method[0]}</small><p>{g.idea}</p></div><b>↗</b></a>)}</section></Shell>

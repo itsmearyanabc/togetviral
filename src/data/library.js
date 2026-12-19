@@ -29,3 +29,23 @@ export const industries=guides.slice(0,20).map(({industry,index,url})=>{
  const [buyer,demo,goal,risk]=scenarios[index]
  return {industry,buyer,demo,goal,risk,slug:url.split('/')[2],items:guides.filter(g=>g.index===index)}
 })
+const notes=lines('src/data/fieldwork.txt').map(row=>row.split('|'))
+if(notes.length!==20||notes.some(row=>row.length!==15)||new Set(notes.flat()).size!==300)throw Error('Incomplete field notes')
+export const fieldNote=g=>notes[g.index][g.topic]
+export const workshop=[
+['Interview sheet','What happened the last time you tried this?','Ask about the last purchase before mentioning your offer. Save the exact words separately from your interpretation.','Get permission to take notes','Group similar obstacles','Choose one quote to paraphrase'],
+['Pinned post map','Where should a new visitor tap first?','Sketch three thumbnails at phone size. A visitor should recognise the question even if the platform crops the caption.','Name the first post','Link the demonstration','Check the enquiry route'],
+['Carousel outline','Which detail changes the decision?','Give the two options equal space. Swap their order for a second version to check whether the first slide is doing all the work.','Fix the comparison scale','Annotate one difference','Write a saveable conclusion'],
+['Reply playbook','What can the team promise without checking?','Set a boundary for the public reply. If resolving the question requires an order number, offer a private channel before asking for details.','Acknowledge the concern','Separate facts from estimates','Assign an escalation owner'],
+['Opening edit','What changes in the first second?','Scrub the first second one frame at a time. Remove the setup until the earliest frame still explains what is about to happen.','Choose a starting frame','Cut a second opening','Match both endings'],
+['Silent storyboard','What should someone understand with audio muted?','Cover the subtitles on the first pass. If the action makes no sense, revise the shot before adding more words.','Draw the four beats','Check text contrast','Replay at phone size'],
+['Production schedule','Which shot is impossible to repeat?','Mark anything that changes permanently during a take. Capture the untouched state first and reserve spare materials for a reset.','Confirm location access','List continuity photos','Back up the final takes'],
+['Retention experiment','Where does the viewer lose the thread?','Watch the three seconds before the largest exit. Mark the picture, spoken line and caption separately so the next cut changes just one.','Mark the exit time','Export a control cut','Compare equal viewing windows'],
+['Shortlist review','Which creator has earned trust on this question?','Score candidates independently before discussing follower counts. Keep a link to the post that justifies each rating.','Review sponsored examples','Check audience location','Agree on a pilot'],
+['Creator assignment','What must the creator demonstrate in one take?','Give the creator room to disagree. Ask for one limitation they discovered while using the product and check it before the edit.','Share approved facts','Confirm disclosure wording','Set a revision deadline'],
+['Rights register','When must the last placement stop?','Write down the asset ID and every place the edit will appear. Identify who can turn off each placement when rights expire.','Record approved channels','Confirm editing rights','Schedule an expiry check'],
+['Media test','What outcome is worth paying for?','Pick a single end event and agree how repeat submissions count. Keep a small reserve for checking whether the result holds on another day.','Set a spend cap','Tag both variants','Reconcile sales data'],
+['Landing page sketch','What should be visible before the first scroll?','Draw a rectangle the size of a phone. Give the decision, evidence and action one line each before choosing images.','Test the mobile headline','Check slow loading','Submit a test enquiry'],
+['Sales handoff','Which answer changes the next sales action?','Remove any field that does not affect routing. Agree how quickly an incomplete enquiry gets a follow-up and who owns it.','Choose eligibility fields','Write a clarification','Audit rejected enquiries'],
+['Pause policy','Which signal would make you stop spending today?','Separate a broken buying journey from weak creative. Run a test transaction before commissioning another edit.','Set a review window','Assign a pause owner','Write restart criteria']
+]

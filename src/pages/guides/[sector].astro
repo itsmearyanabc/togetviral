@@ -1,14 +1,22 @@
 ---
+import Worksheet from '../../components/Worksheet.astro'
+import Inner from '../../components/Inner.astro'
+import services from '../../data/services'
 import Shell from '../../layouts/Shell.astro'
 import {industries} from '../../data/library'
 export function getStaticPaths(){return industries.map(props=>({params:{sector:props.slug},props}))}
 const {industry,buyer,demo,goal,risk,items}=Astro.props
 ---
 <Shell title={industry+' marketing ideas and campaign plan'} description={demo}>
-<section><a href="/guides/">← All industries</a><p>{industry} / Campaign plan</p>
-<h1 style="font-size:clamp(40px,5vw,86px)">{buyer}</h1>
-<p>{demo}</p>
-<a class="btn" href="#plan">Explore 15 exercises ↓</a></section>
+<Inner id={items[0].index+1} label={industry+' / Campaign plan'} title={buyer} sub={demo} cta="Browse exercises" target="#plan"/>
+<section><a href="/guides/">← All industries</a></section>
 <div class="grid"><div><h2>Test the idea</h2><p>Compare the demonstration with a straightforward product introduction. Keep the offer, audience and destination fixed.</p></div>
 <aside style="background:#d4fb51;padding:32px"><small>CAMPAIGN SCORECARD</small><p>Count {goal} for every 100 visitors from each version. Check {risk} before moving budget to the winner.</p></aside></div>
-<section id="plan">{items.map(g=><a class="row" style="font-size:clamp(20px,2vw,32px);letter-spacing:-.025em" href={g.url}><small>{String(g.topic+1).padStart(2,'0')}</small><div>{g.method[0]}<p style="font-size:17px;letter-spacing:0;font-weight:400">{g.idea}</p></div><b>↗</b></a>)}</section></Shell>
+<section id="plan"><h2>Choose an exercise.</h2><select aria-label="Filter exercises"><option value="">All 15 exercises</option>{services.map(([slug,name])=><option value={slug}>{name}</option>)}</select>{items.map(g=><a data-service={g.service} class="row" style="font-size:clamp(20px,2vw,32px);letter-spacing:-.025em" href={g.url}><small>{String(g.topic+1).padStart(2,'0')}</small><div>{g.method[0]}<p style="font-size:17px;letter-spacing:0;font-weight:400">{g.idea}</p></div><b>↗</b></a>)}</section><Worksheet name={industry+' launch plan'} prompt={buyer} starter={[demo,items[4].idea,items[12].idea,'Monitor '+risk].join('\n\n')} tasks={[items[0].idea,items[6].idea,items[13].idea,items[14].idea]} {goal}/></Shell>
+<style>select{padding:12px;font:inherit;border-radius:20px;max-width:100%}a[hidden]{display:none}</style>
+<script>
+const filter=document.querySelector('select')!
+function refresh(){document.querySelectorAll<HTMLElement>('[data-service]').forEach(a=>a.hidden=!!filter.value&&filter.value!==a.dataset.service)}
+filter.onchange=refresh
+refresh()
+</script>
