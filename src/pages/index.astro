@@ -1,4 +1,5 @@
 ---
+import Studio from '../components/Studio.astro'
 import Shell from '../layouts/Shell.astro'
 import services from '../data/services'
 ---
@@ -12,12 +13,13 @@ import services from '../data/services'
 <g transform="rotate(-12 250 255)"><circle cx="250" cy="263" r="112" fill="black"/><circle cx="250" cy="255" r="112" fill="#d4fb51" stroke="black" stroke-width="5"/><path d="M180 257L329 186L273 335L244 281Z" stroke="#151515" stroke-width="7" stroke-linejoin="round" fill="#151515"/><path d="M244 281L305 211" stroke="#d4fb51" stroke-width="6"/></g>
 <path d="M25 481h70M25 473h70" stroke="#151515" stroke-width="3"/><text x="476" y="484" text-anchor="end" font-size="14" font-family="monospace">EST. 2024</text></svg></div></section>
 <section id="services"><small>01　/　OUR SERVICES</small>
-{services.map(([slug,name,question],i)=><a class="row" href={'/services/'+slug+'/'}><small>0{i+1}</small>{name}<i>{question}</i><b>↗</b></a>)}
-<p><a href="/packages/">Compare agency quotes with our calculator ↗</a></p></section>
+<h2>How we can help.</h2>
+<div class="offerings">{services.map(([slug,name,question,method,example,output],i)=><a href={'/services/'+slug+'/'}><small>0{i+1}　/　{question}</small><h3>{name}</h3><p>{output}</p><strong>Explore service ↗</strong></a>)}</div></section>
 <section class="shelf"><small>02　/　CAMPAIGN LIBRARY</small><h2>300 ideas for<br/>20 industries.</h2>
 <div class="cards">{[['Coffee roasters','How do I order coffee without a grinder?','coffee-roasters'],['Furniture','Will that sofa make it up the stairs?','furniture'],['Bakeries','How much cake feeds the whole party?','bakeries']].map(([sector,q,path],i)=><a href={'/guides/'+path+'/'}><small>0{i+1}　/　{sector}</small><p>{q}</p>View sample plan ↗</a>)}</div>
 <a class="btn" href="/guides/">Explore the library ↗</a></section>
-<section class="grid" id="brief"><div><small>03　/　PROJECT ENQUIRIES</small><h2>What are you launching?</h2><p>Tell us who you want to reach and what you want them to do next.</p></div>
+<Studio/>
+<section class="grid" id="brief"><div><small>07　/　PROJECT ENQUIRIES</small><h2>What are you launching?</h2><p>Tell us who you want to reach and what you want them to do next.</p></div>
 <form action="/api/contact/" method="post"><strong hidden id="thanks">Thanks, your brief is in our inbox.</strong><label>Your name<input name="name" required maxlength="100"></label><label>Email<input name="email" required type="email" maxlength="254"></label><input hidden name="website"><label>Target city or region (optional)<input name="market" maxlength="80"></label><label>Project brief<textarea name="brief" required rows="4" maxlength="1500"></textarea></label><label style="display:block;margin-bottom:14px"><input id="entry" style="width:auto;margin:0" type="checkbox" name="landing" value=""/> Include the first page I visited to help improve this site</label><small>We store these details to review and respond to your enquiry. <a style="text-decoration:underline" href="/privacy/">Privacy</a></small><br/><button>Send brief ↗</button></form></section>
 <script>if(location.search==='?sent=1')document.querySelector('#thanks')?.removeAttribute('hidden')</script>
 </Shell>
@@ -28,7 +30,7 @@ em{font:italic 1.03em Georgia,serif;color:#ce3715;letter-spacing:-.08em}
 .hero p{max-width:37ch}.hero small{font-size:clamp(10px,1vw,14px)}
 .actions{display:flex;gap:26px;align-items:center;margin-top:30px;font-size:16px}
 .poster{background:#ff5b33;border-radius:24px}.poster svg{display:block;width:100%}
-.spin{transform-origin:250px 255px}@media(prefers-reduced-motion:no-preference){.spin{animation:spin 80s linear infinite}}@keyframes spin{to{transform:rotate(360deg)}}
+.spin{transform-origin:250px 255px}@media(prefers-reduced-motion:no-preference){.spin{animation:spin 4s ease-out 1}}@keyframes spin{to{transform:rotate(45deg)}}
 .row i{font:16px Arial;letter-spacing:0;margin-left:auto}.row b{margin:0}.row small{color:#ce3715}
 .shelf{background:#181818;color:#fffaf0;border-radius:24px;padding:5%}h2{margin-top:26px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:36px 0}
@@ -38,4 +40,7 @@ em{font:italic 1.03em Georgia,serif;color:#ce3715;letter-spacing:-.08em}
 .shelf .btn{border:1px solid}#thanks:not([hidden]){display:block;background:white;padding:18px;margin-bottom:20px}
 @media(max-width:900px){.row i{display:none}.row b{margin-left:auto}.cards{grid-template-columns:1fr}}
 @media(max-width:740px){.hero h1{font-size:16vw}.hero{gap:35px}.shelf{padding:32px 16px}.actions{font-size:14px}.row{letter-spacing:-.04em}}
+.offerings{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.offerings a{display:flex;flex-direction:column;padding:clamp(22px,3vw,44px);border:1px solid;border-radius:20px}.offerings p{font-size:19px;margin:0 0 26px}.offerings h3{font-size:clamp(32px,4vw,60px);margin:32px 0 16px}.offerings strong{margin-top:auto}.offerings a:is(:hover,:focus-visible){background:#d4fb51}.offerings a:nth-child(2n):is(:hover,:focus-visible){background:#ff805a}
+@media(prefers-reduced-motion:no-preference){.offerings a,.cards a,.offerings strong{transition:transform .25s,background-color .25s}.offerings a:hover strong{transform:translateX(7px)}}
+@media(max-width:740px){.offerings{grid-template-columns:1fr}}
 </style>

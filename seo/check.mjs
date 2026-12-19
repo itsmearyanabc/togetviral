@@ -15,7 +15,7 @@ while(queue.length){
  const title=html.match(/<title>(.*?)<\/title>/)?.[1]
  assert(title&&!titles.has(title),url)
  titles.add(title)
- for(const [,path] of html.matchAll(/<a [^>]*href="(\/[^"?#]*)/g))queue.push(new URL(path,url).href)
+ for(const [,path] of html.matchAll(/<a [^>]*href="(\/[^"?#]*)/g))if(path!=="/sitemap-index.xml")queue.push(new URL(path,url).href)
 }
 assert.deepEqual(seen,urls)
 console.log(seen.size,'reachable pages with matching canonicals, unique titles and one H1')

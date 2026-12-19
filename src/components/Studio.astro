@@ -1,0 +1,56 @@
+---
+import {industries} from '../data/library'
+const faq=[
+['What can I hire To Get Viral for?', 'Choose a social strategy, a short video shoot, creator partnerships or a paid social test. If you already have a team, tell us which pieces they handle. We can scope the missing work separately.'],
+['How much should I budget?', 'Start with the number of original ideas and shoot days. Add editing, creator fees, usage rights and media spend. Our calculator compares two quotes and estimates how many extra orders would cover each one.'],
+['Can we start with one campaign?', 'Yes. Bring one product, one audience and a decision you want to make. A pilot could compare two openings for the same demonstration before you commit to a longer series.'],
+['Can you work with our existing footage?', 'Share a list of available shots, the original format and what you have permission to reuse. We’ll identify missing moments before planning any new filming.'],
+['Can a campaign run in multiple Indian languages?', 'Include your target cities and languages in the brief. We’ll confirm production and review capacity before quoting. Plan for a native speaker to review the script, captions and replies.'],
+['Who owns the finished video?', 'Usage depends on the agreement. Confirm the channels, territories, duration and paid ad rights before production. Ask separately about raw footage, music licences and editable files.'],
+['How do you measure results?', 'We choose a business outcome with you. For example, a studio can compare attended trials against ad spend. Views and clicks help diagnose where people drop out before booking.'],
+['Can you guarantee a viral post?', 'No. We can test different openings, messages and audiences, then use the evidence to decide which version deserves more budget.'],
+['What happens after I send a brief?', 'Your enquiry goes to our private inbox. We review the audience, goals and timing, then use the email you provide to follow up. Please leave out passwords and customer data.']
+]
+---
+<section class="grid process"><div><small>03　/　HOW WE WORK</small><h2>From a question<br/>to a campaign.</h2><p>Since January 2024, our starting point has been a question someone might ask before buying.</p><a href="/about/">About To Get Viral ↗</a></div>
+<div>{[['Listen','Bring a sales call, product review or recurring DM. We look for the detail a buyer still needs.'],['Make','Build a demonstration around that detail. Write two openings and keep the offer the same.'],['Launch','Pick a channel, agree on rights and give each version a trackable link.'],['Learn','Compare qualified enquiries or orders, review objections and choose what to film next.']].map(([title,copy],i)=><article><strong>0{i+1}</strong><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></section>
+<section class="lab"><small>04　/　INTERACTIVE SAMPLE BRIEF</small><h2>What would we shoot?</h2>
+<label for="sector">Choose your industry</label>
+<select id="sector">{industries.map((g,i)=><option value={i}>{g.industry}</option>)}</select>
+<div aria-live="polite">{industries.map((g,i)=><div class="sample" hidden={i!==0}><div><small>THE BUYER ASKS</small><blockquote>“{g.buyer}”</blockquote></div><div><small>THE SHOT</small><p>{g.demo}</p><small>WHAT TO COUNT</small><p>{g.goal}</p><a class="btn" href={'/guides/'+g.slug+'/'}>Open the full plan ↗</a></div></div>)}</div></section>
+<section class="grid price"><div><small>05　/　BUDGET PLANNING</small><h2>What would it take to break even?</h2><p>Compare two proposals including production, creator rights and media spend.</p><a class="btn" href="/packages/">Try the calculator ↗</a></div>
+<div class="receipt"><small>ILLUSTRATIVE EXAMPLE　 /　 INR</small><p>Agency fee <b>₹30,000</b></p><p>Shoot & editing <b>₹20,000</b></p><p>Ad spend <b>₹15,000</b></p><p>Total <b>₹65,000</b></p><strong>130 extra orders</strong><br/>at ₹500 contribution per order</div></section>
+<section id="faq"><small>06　/　FREQUENTLY ASKED QUESTIONS</small><h2>Before we start.</h2>{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
+<p><a href="/privacy/">Read our privacy policy ↗</a></p></section>
+<script>
+const select=document.querySelector<HTMLSelectElement>('#sector')!
+function update(){document.querySelectorAll<HTMLElement>('.sample').forEach((el,i)=>el.hidden=i!==select.selectedIndex)}
+select.addEventListener('change',update)
+update()
+const poster=document.querySelector<HTMLElement>('.poster')!
+const motion=matchMedia('(prefers-reduced-motion: no-preference)')
+poster.addEventListener('pointermove',e=>{
+ if(!motion.matches||e.pointerType!=='mouse')return
+ const b=poster.getBoundingClientRect()
+ poster.style.transform='perspective(900px) rotateY('+((e.clientX-b.left)/b.width-.5)*9+'deg) rotateX('+(.5-(e.clientY-b.top)/b.height)*9+'deg)'
+})
+poster.onpointerleave=()=>poster.style.transform=''
+if(motion.matches&&'IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(!entry.isIntersecting)return
+ entry.target.animate([{opacity:.45,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:480,easing:'ease-out'})
+ observer.unobserve(entry.target)
+ }))
+ document.querySelectorAll('main section:not(.hero),.process article').forEach(el=>observer.observe(el))
+}
+</script>
+<style>
+h2{margin-top:26px}article{display:flex;gap:20px;border-top:1px solid;padding:26px 0}article strong{background:#d4fb51;border-radius:50%;width:48px;height:48px;flex:none;display:grid;place-items:center}article h3{font-size:36px;margin:5px 0}article p,.receipt p{font-size:18px;margin-bottom:0}
+.lab{padding:5%;border-radius:24px;background:#d4fb51}select{display:block;background:transparent;border:1px solid;border-radius:32px;margin:10px 0 32px;padding:12px 20px;font:inherit;max-width:100%}
+.sample:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:5%;border-top:1px solid;padding-top:32px}
+blockquote{margin:20px 0;font:bold clamp(32px,4vw,65px)/1 Arial;letter-spacing:-.06em}
+.receipt{padding:9%;background:white;border-radius:12px;box-shadow:0 8px 0 #151515;transform:rotate(2deg)}.receipt p{display:flex;justify-content:space-between;border-bottom:1px dashed;padding-bottom:12px}.receipt strong{display:block;margin:26px 0 -12px;font-size:clamp(26px,3vw,48px);letter-spacing:-.06em}
+#faq{border-block:1px solid}details{border-top:1px solid #bbb}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:bold clamp(21px,2.3vw,34px)/1.2 Arial;letter-spacing:-.04em;padding:22px 0}summary::-webkit-details-marker{display:none}summary:after{content:'+';color:#ce3715}details[open] summary:after{transform:rotate(45deg)}details p{margin-top:0}
+@media(prefers-reduced-motion:no-preference){summary:after,:global(.poster),article strong{transition:transform .22s}article:hover strong{transform:rotate(-12deg) scale(1.1)}.sample:not([hidden]),details[open] p{animation:show .3s ease-out}@keyframes show{from{opacity:.3;transform:translateY(10px)}}}
+@media(max-width:740px){.sample:not([hidden]){display:block}.lab{padding:32px 18px}.receipt{margin:16px 4px}}
+</style>
