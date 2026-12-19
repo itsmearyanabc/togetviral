@@ -19,7 +19,7 @@ try {
  if(entry)entry.value=sessionStorage.getItem(key)||''
  if(location.search==='?sent=1')sessionStorage.removeItem(key)
 } catch { /* The form also works without storage. */ }
-</script></body></html>
+</script><script is:inline defer src="/connect.js"></script></body></html>
 <style is:global>
 *{box-sizing:border-box}body{background:#f7f5eb;color:#161615;font:18px Arial,sans-serif;margin:auto;width:min(90%,1340px)}header,footer,.row{display:flex;align-items:center;gap:3vw;padding:24px 0;border-bottom:1px solid}a{text-decoration:none;color:inherit}header>a:first-child{margin-right:auto;font-size:clamp(21px,3vw,38px);letter-spacing:-.07em;font-weight:900}span,.row:hover{color:#d63310}.btn,button{display:inline-block;border:0;border-radius:60px;background:#171715;color:white;padding:16px 23px;font:bold 16px Arial;cursor:pointer}.btn:hover,button:hover{background:#cc3412}section{padding:7vw 0}h1,h2,h3{letter-spacing:-.075em;line-height:.94;margin:0 0 28px}h1{font-size:clamp(54px,8vw,125px)}h2{font-size:clamp(40px,5vw,78px)}p{max-width:56ch;font-size:clamp(18px,1.6vw,25px);line-height:1.45}.row{font-size:clamp(24px,4vw,60px);letter-spacing:-.06em;font-weight:bold}.row b{margin-left:auto}small,footer{font:14px monospace;letter-spacing:.04em}.grid{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:4vw}input,textarea{width:100%;padding:15px;font:inherit;background:transparent;border:1px solid;margin:6px 0 20px}form{padding:6%;background:#d4fb51}button{margin-top:18px}@media(max-width:740px){.grid{grid-template-columns:1fr}header .about,header a[href="/#services"]{display:none}.btn{padding:11px;font-size:14px}header{font-size:14px}section{padding:45px 0}}
 header a:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #9346ff;outline-offset:4px}footer{margin:50px 0 18px;border-top:1px solid;border-bottom:none;justify-content:space-between}a.btn:hover,button:hover{transform:translateY(-2px)}.btn,button{transition:transform .18s}form{border-radius:22px}input,textarea{border-radius:7px}body{overflow-wrap:break-word}header a{white-space:nowrap}header{gap:2vw}@media(max-width:360px){header>a[href="/guides/"]{display:none}}
@@ -27,4 +27,11 @@ footer{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;align-items:start;padd
 @media(max-width:740px){footer{grid-template-columns:1fr 1fr;font-size:14px;gap:26px 12px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<style is:global>
+.tgv-chat{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:9px;background:#104836;color:white;border:2px solid white;padding:14px 19px;font:700 15px Arial;border-radius:40px;box-shadow:0 5px 24px #112c2533;text-decoration:none;transition:transform .2s}
+.tgv-chat:before{content:'';width:10px;height:10px;background:#72fa97;border-radius:50%}
+.tgv-chat:hover{transform:translateY(-3px);color:#d4fb51}
+body:has(.tgv-chat){padding-bottom:72px}
+@media(max-width:740px){body:has(input:focus,textarea:focus) .tgv-chat{display:none}}
 </style>

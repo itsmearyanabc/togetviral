@@ -1,13 +1,17 @@
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const host='http://127.0.0.1:8787'
-const auth='Basic '+Buffer.from('admin:'+JSON.parse(readFileSync('.dev.vars','utf8').trim().split('=')[1])).toString('base64')
+const host='http://127.0.0.1:'+(process.env.TEST_PORT||8787)
+const password=JSON.parse(readFileSync('.dev.vars','utf8').trim().split('=')[1])
+let auth
 async function check(path,status=200,data,login=false){
- const res=await fetch(host+path,{headers:{Origin:host,...(login?{Authorization:auth}:{})},redirect:'manual',method:data?'POST':'GET',body:data?new URLSearchParams(data):undefined})
+ const res=await fetch(host+path,{headers:{Origin:host,...(login?{Cookie:auth}:{})},redirect:'manual',method:data?'POST':'GET',body:data?new URLSearchParams(data):undefined})
  assert.equal(res.status,status,path+' '+res.status)
+ if(res.headers.has('set-cookie'))auth=res.headers.get('set-cookie').split(';')[0]
  return res.text()
 }
-await check('/admin/',401)
+assert((await check('/admin/')).includes('cf-turnstile'))
+await check('/admin/login/',400,{username:'admin',password})
+await check('/admin/login/',303,{username:'admin',password,'cf-turnstile-response':'XXXX.DUMMY.TOKEN.XXXX'})
 let inbox=await check('/admin/',200,null,true)
 if(!inbox.includes('demo@example.invalid')){
  await check('/api/contact/',303,{name:'Demo • Coffee studio',email:'demo@example.invalid',brief:'Local test only. We are launching a new filter coffee blend and need a short video.'})
@@ -31,3 +35,6 @@ if(!(await check(lookup,200,null,true)).includes('campaign@example.invalid')){
 }
 assert((await check(lookup,200,null,true)).includes('Entry · /guides/coffee-roasters/'))
 console.log('Entry and market search OK')
+
+await check('/admin/logout/',303,{},true)
+assert((await check('/admin/',200,null,true)).includes('cf-turnstile'))

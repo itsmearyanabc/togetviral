@@ -1,11 +1,13 @@
+import {authenticate} from './auth.js'
+import {layout,escape,overview,settings} from './dashboard.js'
+import {publicSite,saveSettings} from './site.js'
 import {telegramPanel,configure,notify} from './telegram.js'
 const stages=['New','Contacted','Qualified','Booked','Attended','Proposal','Won','Closed']
-const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const hash=s=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))
 export default {async fetch(req,env,ctx){
- const url=new URL(req.url),admin=url.pathname==='/admin/'
+ const url=new URL(req.url),admin=url.pathname.startsWith('/admin/')
+ if(url.pathname==='/api/site/')return publicSite(req,env,ctx)
  if(/^\/(packages|pricing)\/?$/.test(url.pathname))return Response.redirect(url.origin+'/#brief',301)
- if(url.pathname==='/admin')return Response.redirect(url.origin+'/admin/',308)
+ if(url.pathname==='/admin')return new Response(null,{status:308,headers:{Location:'/admin/','Cache-Control':'no-store','X-Robots-Tag':'noindex'}})
  if(!admin&&url.pathname!=='/api/contact/'){
  const asset=await env.ASSETS.fetch(req)
  if(asset.status!==404||req.method!=='GET'||!req.headers.get('accept')?.includes('text/html'))return asset
@@ -15,20 +17,26 @@ export default {async fetch(req,env,ctx){
  const headers={'Cache-Control':'private, no-store','X-Robots-Tag':'noindex','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'"}
  const error=(status,msg)=>new Response(msg,{status,headers})
  if(admin){
- const key=env.ADMIN_PASSWORD
- if(!key||key.length<12||!crypto.subtle.timingSafeEqual(await hash(req.headers.get('authorization')||''),await hash('Basic '+btoa((env.ADMIN_USERNAME||'admin')+':'+key)))){
- headers['WWW-Authenticate']='Basic realm="To Get Viral"'
- return error(401,'Sign in to see enquiries.')
- }}
+ headers['Content-Type']='text/html;charset=utf-8'
+ headers['Referrer-Policy']='same-origin'
+ headers['Content-Security-Policy']+="; base-uri 'none'; img-src 'self'; style-src-elem 'self'; script-src https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src https://challenges.cloudflare.com"
+ const gate=await authenticate(req,env,headers)
+ if(gate)return gate
+ }
  const sql=s=>env.DB.prepare(s)
  if(req.method==='POST'){
  if(req.headers.get('origin')!==url.origin)return error(403,'Invalid origin')
  if(!req.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')||Number(req.headers.get('content-length')??Infinity)>20000)return error(400,'Invalid form')
  const f=await req.formData()
  if(admin){
+ if(f.has('publish')){
+  const failure=await saveSettings(env,f)
+  if(failure)return error(400,layout('Check settings','<main class="login"><h2>'+escape(failure)+'</h2><p>Go back to edit your settings.</p><a href="/admin/#settings">Return to settings</a></main>'))
+  return Response.redirect(url.origin+'/admin/?saved=1#settings',303)
+ }
  if(f.has('telegram')){
   const result=await configure(env,f).catch(()=>'failed')
-  return Response.redirect(url.origin+'/admin/?bot='+result,303)
+  return Response.redirect(url.origin+'/admin/?bot='+result+'#alerts',303)
  }
  const id=Number(f.get('id'))
  if(f.get('resend')==='1'){
@@ -60,7 +68,7 @@ export default {async fetch(req,env,ctx){
  if(req.headers.get('accept')==='application/json')return Response.json({received:true,reference:requestId?.slice(0,8)},{headers})
 
  }
- return Response.redirect(url.origin+(admin?url.pathname+url.search:'/?sent=1#brief'),303)
+ return Response.redirect(url.origin+(admin?url.pathname+url.search+'#lead-'+Number(f.get('id')):'/?sent=1#brief'),303)
  }
  if(!admin)return error(405,'POST required')
  const q=(url.searchParams.get('q')||'').slice(0,100),stage=url.searchParams.get('stage')||'',page=Math.max(1,parseInt(url.searchParams.get('page'))||1)
@@ -71,16 +79,16 @@ export default {async fetch(req,env,ctx){
  const counts=(await sql("SELECT stage,count(*) n,sum(CASE WHEN due<=? AND stage NOT IN ('Won','Closed') THEN 1 ELSE 0 END) late,sum(revenue) total FROM leads GROUP BY stage").bind(now).all()).results
  const field=(r,k,label,type='text')=>`<label>${label}<input type="${type}" name="${k}" value="${escape(r[k]??'')}"></label>`
  const options=s=>stages.map(v=>'<option '+(v===s?'selected':'')+'>'+v+'</option>').join('')
- const link=p=>' ?'+new URLSearchParams({q,stage,page:p,overdue:overdue?'1':'0'})
+ const link=p=>'?'+new URLSearchParams({q,stage,page:p,overdue:overdue?'1':'0'})+'#inbox'
  headers['Content-Type']='text/html;charset=utf-8'
  const notice=new Map([['failed','Could not connect. Check the bot token and send the new code below in a private chat.'],['connected','Telegram connected.'],['tested','Test sent.'],['disconnected','Bot disconnected.']]).get(url.searchParams.get('bot'))||''
- return new Response(`<!doctype html><html lang=en><meta name=viewport content="width=device-width"><title>Lead inbox • To Get Viral</title>
-<style>label{display:grid;gap:5px}input,textarea,select{max-width:100%;min-width:0}textarea{width:100%;font:inherit;padding:12px}form>*{max-width:100%}nav{margin-bottom:16px}.late{color:#ac250a}details{background:white;padding:20px;border-radius:15px;margin-bottom:24px}summary{cursor:pointer;font-weight:bold}li{line-height:1.6;margin-bottom:8px}article:target{outline:3px solid #ff633c}body{background:#f7f5eb;font:17px Arial;margin:5% auto;width:min(92%,980px)}h1{font-size:clamp(40px,7vw,84px);letter-spacing:-.07em;margin:30px 0}nav,form{display:flex;gap:8px;flex-wrap:wrap}nav a{flex:1;background:#d4fb51;padding:16px;text-decoration:none;color:black;border-radius:12px}b{display:block;font-size:34px}article{background:white;border-radius:16px;padding:24px;margin:16px 0;overflow-wrap:anywhere}input,button,select{font:inherit;padding:12px;border:1px solid;border-radius:9px}button{background:#191919;color:white;cursor:pointer}p{white-space:pre-wrap}form{margin-top:24px}</style>
-<a href="/">To Get Viral ↗</a><h1>Lead inbox</h1>
-<p>${notice}</p>${await telegramPanel(env).catch(()=>"<p>Telegram unavailable</p>")}<nav>${stages.map(s=>'<a href="?stage='+s+'">'+s+'<b>'+(counts.find(c=>c.stage===s)?.n||0)+'</b></a>').join('')}</nav>
-<a href="/admin/">All enquiries</a> · <a href="?overdue=1">Overdue (${counts.reduce((n,r)=>n+r.late,0)})</a> · Won revenue ₹${(counts.find(c=>c.stage==='Won')?.total||0).toLocaleString('en-IN')}
-<form><input name=q placeholder="Contact, owner, ref, source" value="${escape(q)}"><select name=stage aria-label="Filter"><option value="">All stages</option>${options(stage)}</select><button>Search</button></form>
-${results.slice(0,50).map(r=>`<article id="lead-${r.id}"><small>#${r.id} · ${r.created} UTC · Telegram ${escape(r.notification||"—")}</small><h2>${escape(r.name)}</h2>${escape(r.email)}<p>Reference · ${escape(r.request_id?.slice(0,8)||r.id)} · ${escape(r.interest||'General')}<br>Source · ${escape(r.source||'Unspecified')}<br>Market · ${escape(r.market||"Unspecified")}<br>Entry · ${escape(r.landing||"Unspecified")}</p><p>${escape(r.brief)}</p><form method=post><input type=hidden name=id value="${r.id}"><label>Stage<select aria-label="Stage" name=stage>${options(r.stage)}</select></label>
+ return new Response(layout('Dashboard',`
+ <header><div class="brand"><img width="32" src="/brand.svg" alt="">To Get Viral</div><nav><a href="#traffic">Analytics</a><a href="#inbox">Leads</a><a href="#settings">Website</a><a href="#alerts">Telegram</a><a href="/" target="_blank">View site ↗</a></nav><form method="post" action="/admin/logout/"><button>Sign out</button></form></header>
+ <main><small>AGENCY WORKSPACE &nbsp; / &nbsp; INDIA</small><h1>Overview<span>.</span></h1>
+ ${await overview(env,url,counts,stages)}
+ <section id="inbox"><div class="row"><h2>Lead inbox</h2><nav><a href="/admin/#inbox">All enquiries</a><a href="?overdue=1#inbox">Overdue (${counts.reduce((n,r)=>n+r.late,0)})</a></nav></div>
+ <form action="/admin/#inbox" class="search"><input aria-label="Search" name=q placeholder="Contact, owner, ref, source" value="${escape(q)}"><select name=stage aria-label="Filter"><option value="">All stages</option>${options(stage)}</select>${overdue?'<input type="hidden" name="overdue" value="1">':''}<button>Search</button></form>
+ ${results.slice(0,50).map(r=>`<article id="lead-${r.id}"><details><summary><strong>${escape(r.name)}</strong> · ${escape(r.stage)} · ${escape(r.owner)} ${r.due&&r.due<=now&&!['Won','Closed'].includes(r.stage)?'<span class="late">Overdue</span>':''}</summary><small>#${r.id} · ${r.created} UTC · Telegram ${escape(r.notification||"—")}</small><h2>${escape(r.name)}</h2>${escape(r.email)}<p>Reference · ${escape(r.request_id?.slice(0,8)||r.id)} · ${escape(r.interest||'General')}<br>Source · ${escape(r.source||'Unspecified')}<br>Market · ${escape(r.market||"Unspecified")}<br>Entry · ${escape(r.landing||"Unspecified")}</p><p>${escape(r.brief)}</p><form method=post class="grid"><input type=hidden name=id value="${r.id}"><label>Stage<select aria-label="Stage" name=stage>${options(r.stage)}</select></label>
 ${field(r,'owner','Assigned to')}${field(r,'due','Follow up · IST','datetime-local')}${field(r,'appointment','Meeting · IST','datetime-local')}
 ${field(r,'lost_reason','Reason lost')}${field(r,'revenue','Won amount · INR','number')}
 <textarea aria-label="Next action and notes" maxlength=2000 rows=3 name=notes placeholder="Next action and notes">${escape(r.notes||'')}</textarea>
@@ -88,6 +96,9 @@ ${r.first_reply?'First reply '+escape(r.first_reply)+' UTC':'<label><input type=
 <button>Update</button></form>
 ${r.due&&r.due<=now&&!['Won','Closed'].includes(r.stage)?'<p class="late">Follow-up overdue</p>':''}
 ${r.history?'<details><summary>Stage and owner history</summary>'+escape(r.history)+'</details>':''}
-${r.notification==='Failed'?'<form method=post><input type=hidden name=id value="'+r.id+'"><button name=resend value=1>Retry Telegram</button></form>':''}</article>`).join('')||'<p>No matching enquiries.</p>'}
-${page>1?'<a href="'+link(page-1)+'">Newer </a>':''}${results.length>50?'<a href="'+link(page+1)+'">Older</a>':''}</html>`,{headers})
+${r.notification==='Failed'?'<form method=post class="grid"><input type=hidden name=id value="'+r.id+'"><button name=resend value=1>Retry Telegram</button></form>':''}</details></article>`).join('')||'<p>No matching enquiries.</p>'}
+${page>1?'<a href="'+link(page-1)+'">Newer </a>':''}${results.length>50?'<a href="'+link(page+1)+'">Older</a>':''}</section>
+ ${url.searchParams.has('saved')?'<p role="status">Website settings published.</p>':''}
+ ${await settings(env)}
+ <section id="alerts"><h2>Lead notifications</h2><p>${notice}</p>${await telegramPanel(env).catch(()=>"<p>Telegram unavailable</p>")}</section></main>`),{headers})
 }}
