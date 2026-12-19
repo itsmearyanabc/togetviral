@@ -1,0 +1,42 @@
+---
+const flows=[
+['Lead follow-up',['New enquiry','A visitor fills out a campaign form.'],['Check details','Match the email to an existing contact.'],['Assign owner','Route the request to the right sales rep.'],['Follow up','Create a task and flag overdue replies.']],
+['Client onboarding',['Deal won','Sales marks a project as confirmed.'],['Check scope','Verify the start date and project owner.'],['Set up workspace','Create the project folder and task list.'],['Request approval','Give the account lead a welcome email to review.']],
+['Weekly reporting',['Friday at 5 pm','A scheduled report starts.'],['Collect results','Combine campaign spend with qualified leads.'],['Check for gaps','Flag campaigns with missing sales data.'],['Share summary','Send the reviewed figures to the team.']]
+]
+const icons=['M5 7h38v31H5z M5 8l19 16L43 8','M8 7h32v34H8z M15 23l6 6 12-13','M6 24h14V10h18M20 24v14h18M32 4l6 6-6 6M32 32l6 6-6 6','M6 24l12 12L42 10']
+---
+<section class="machine" id="workflow">
+<small>WORKFLOW AUTOMATION　 /　 INTERACTIVE DEMO</small>
+<h2>Watch the handoff.</h2>
+<p>Pick a routine and see how your tools can pass work from one step to the next.</p>
+<div class="switches">{flows.map(([name],i)=><button type="button" aria-pressed={i===0} data-flow={i}>{name}</button>)}</div>
+{flows.map(([, ...steps],j)=><ol hidden={j!==0}>{steps.map(([title,desc],i)=><li><div><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true"><path d={icons[i]} stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><small>0{i+1}</small></div><strong>{title}</strong>{desc}</li>)}</ol>)}
+<div class="controls"><button id="runFlow" type="button">▶ Run again</button><a href="/services/workflow-automation/">Explore automation ↗</a></div>
+</section>
+<script>
+const root=document.querySelector<HTMLElement>('.machine')!
+const groups=[...root.querySelectorAll('ol')]
+const switches=[...root.querySelectorAll<HTMLButtonElement>('[data-flow]')]
+let selected=0
+function play(i:number){
+ selected=i
+ switches.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)))
+ groups.forEach((g,n)=>{g.hidden=n!==i;g.classList.remove('running')})
+ void groups[i].offsetWidth
+ groups[i].classList.add('running')
+}
+switches.forEach((b,i)=>b.onclick=()=>play(i))
+root.querySelector<HTMLButtonElement>('#runFlow')!.onclick=()=>play(selected)
+const observer=new IntersectionObserver(([e])=>{if(e.isIntersecting&&!document.body.classList.contains("paused")){play(selected);observer.disconnect()}},{threshold:.15})
+observer.observe(root)
+</script>
+<style>
+.machine{background:#181817;color:#fffbee;border-radius:24px;padding:5%;margin:4vw 0}h2{margin:22px 0}p{max-width:46ch}button{border:1px solid #888;margin:0;padding:13px 19px;font-size:15px}.switches,.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.switches{margin-top:28px}button[aria-pressed=true],button:hover{background:#d4fb51;color:#161615;border-color:#d4fb51}
+ol{list-style:none;padding:0;margin:38px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}ol[hidden]{display:none}li{position:relative;padding:20px;background:#30302d;border-radius:16px;line-height:1.4;font-size:16px;--delay:0s}li:nth-child(2){--delay:1.4s}li:nth-child(3){--delay:2.8s}li:nth-child(4){--delay:4.2s}li div,.controls{display:flex;justify-content:space-between;align-items:center}strong{display:block;font-size:clamp(20px,1.65vw,28px);line-height:1.1;letter-spacing:-.04em;margin:28px 0 10px}li:not(:last-child):after{content:'';position:absolute;top:50%;left:100%;width:30px;height:3px;background:#ff693f;transform-origin:left}a{color:#d4fb51}
+@media(max-width:980px){ol{grid-template-columns:1fr 1fr}li:after{display:none}}
+@media(max-width:640px){ol{grid-template-columns:1fr;gap:18px;margin:24px 0}li{padding:16px 16px 16px 68px}li div{position:absolute;left:15px;top:18px;flex-direction:column}strong{margin-top:0}li:not(:last-child):after{display:block;top:100%;left:32px;width:3px;height:18px;transform-origin:top}.switches button{font-size:13px;padding:10px}.controls{gap:18px}.machine{padding:32px 18px}}
+@media(prefers-reduced-motion:no-preference){.running li{animation:light 1.4s var(--delay) both}.running li:after{animation:link .55s calc(var(--delay) + .85s) both}.running svg{animation:pop .5s var(--delay) both}}
+@keyframes light{0%{background:#30302d}15%,80%{background:#ff794f;color:#161615;transform:translateY(-5px)}100%{background:#d4fb51;color:#161615}}
+@keyframes link{from{transform:scale(0)}to{transform:scale(1)}}@keyframes pop{50%{transform:scale(1.18) rotate(-10deg)}}
+</style>

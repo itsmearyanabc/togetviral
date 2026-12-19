@@ -1,37 +1,42 @@
 ---
+import Signal from '../components/Signal.astro'
+import Flow from '../components/Flow.astro'
 import Studio from '../components/Studio.astro'
 import Shell from '../layouts/Shell.astro'
 import services from '../data/services'
 ---
-<Shell title="Social media marketing agency in India" description="Plan social campaigns, produce short videos, partner with creators and track which ads lead to qualified enquiries.">
-<section class="hero grid"><div><small>●　INDEPENDENT SOCIAL AGENCY　 /　 INDIA</small><h1>Made to be<br/><em>passed on.</em></h1>
-<p>We make short films, creator campaigns and social ads that give people a reason to hit send.</p>
-<div class="actions"><a class="btn" href="#brief">Tell us your idea ↗</a><a href="#services">Our services ↓</a></div></div>
-<div class="poster">
-<svg viewBox="0 0 500 510" aria-hidden="true"><g fill="#161615" font-size="14" font-family="monospace"><text x="22" y="33">TGV / 01</text><text x="477" text-anchor="end" y="33">TO GET VIRAL</text></g>
-<g class="spin">{Array.from({length:24},(_,i)=><ellipse cx="250" cy="255" rx="223" ry="88" fill="none" stroke="#151515" stroke-width="4.5" transform={'rotate('+i*7.5+' 250 255)'}/>)}</g>
-<g transform="rotate(-12 250 255)"><circle cx="250" cy="263" r="112" fill="black"/><circle cx="250" cy="255" r="112" fill="#d4fb51" stroke="black" stroke-width="5"/><path d="M180 257L329 186L273 335L244 281Z" stroke="#151515" stroke-width="7" stroke-linejoin="round" fill="#151515"/><path d="M244 281L305 211" stroke="#d4fb51" stroke-width="6"/></g>
-<path d="M25 481h70M25 473h70" stroke="#151515" stroke-width="3"/><text x="476" y="484" text-anchor="end" font-size="14" font-family="monospace">EST. 2024</text></svg></div></section>
+<Shell title="Marketing and workflow automation agency in India" description="To Get Viral builds social campaigns that bring in leads and automates the follow-up, client onboarding and reporting that come next.">
+<section class="hero grid"><div><small>●　MARKETING + AUTOMATION　 /　 INDIA</small>
+<h1>Win the lead.<br/><em>Automate the<br/>follow-up.</em></h1>
+<p>We create campaigns that bring customers in and connect the tools that keep your business running.</p>
+<div class="actions"><a class="btn" href="#brief">Start a project ↗</a><a href="#workflow">See it in motion ↓</a></div></div>
+<div class="art"><Signal/><button id="motion" aria-pressed="false">Ⅱ Pause motion</button></div></section>
+<Flow/>
 <section id="services"><small>01　/　OUR SERVICES</small>
 <h2>How we can help.</h2>
-<div class="offerings">{services.map(([slug,name,question,method,example,output],i)=><a href={'/services/'+slug+'/'}><small>0{i+1}　/　{question}</small><h3>{name}</h3><p>{output}</p><strong>Explore service ↗</strong></a>)}</div></section>
+<div class="offerings"><a class="automation" href="/services/workflow-automation/"><small>BUSINESS SYSTEMS　/　WHAT DOES YOUR TEAM COPY BY HAND?</small><h3>Workflow automation</h3><p>Connect your forms, CRM and team tools. Route new enquiries, organise onboarding and prepare weekly reports with a human review step where it matters.</p><strong>Explore automation ↗</strong></a>{services.map(([slug,name,question,method,example,output],i)=><a href={'/services/'+slug+'/'}><small>0{i+1}　/　{question}</small><h3>{name}</h3><p>{output}</p><strong>Explore service ↗</strong></a>)}</div></section>
 <section class="shelf"><small>02　/　CAMPAIGN LIBRARY</small><h2>300 ideas for<br/>20 industries.</h2>
 <div class="cards">{[['Coffee roasters','How do I order coffee without a grinder?','coffee-roasters'],['Furniture','Will that sofa make it up the stairs?','furniture'],['Bakeries','How much cake feeds the whole party?','bakeries']].map(([sector,q,path],i)=><a href={'/guides/'+path+'/'}><small>0{i+1}　/　{sector}</small><p>{q}</p>View sample plan ↗</a>)}</div>
 <a class="btn" href="/guides/">Explore the library ↗</a></section>
 <Studio/>
-<section class="grid" id="brief"><div><small>07　/　PROJECT ENQUIRIES</small><h2>What are you launching?</h2><p>Tell us who you want to reach and what you want them to do next.</p></div>
+<section class="grid" id="brief"><div><small>07　/　PROJECT ENQUIRIES</small><h2>What should work better?</h2><p>Tell us about a campaign you want to launch or a task your team repeats every day.</p></div>
 <form action="/api/contact/" method="post"><strong hidden id="thanks">Thanks, your brief is in our inbox.</strong><label>Your name<input name="name" required maxlength="100"></label><label>Email<input name="email" required type="email" maxlength="254"></label><input hidden name="website"><label>Target city or region (optional)<input name="market" maxlength="80"></label><label>Project brief<textarea name="brief" required rows="4" maxlength="1500"></textarea></label><label style="display:block;margin-bottom:14px"><input id="entry" style="width:auto;margin:0" type="checkbox" name="landing" value=""/> Include the first page I visited to help improve this site</label><small>We store these details to review and respond to your enquiry. <a style="text-decoration:underline" href="/privacy/">Privacy</a></small><br/><button>Send brief ↗</button></form></section>
-<script>if(location.search==='?sent=1')document.querySelector('#thanks')?.removeAttribute('hidden')</script>
+<script>
+const toggle=document.querySelector<HTMLButtonElement>('#motion')!
+toggle.onclick=()=>{
+ const paused=document.body.classList.toggle('paused')
+ toggle.setAttribute('aria-pressed',String(paused))
+ toggle.textContent=paused?'▶ Resume motion':'Ⅱ Pause motion'
+ document.querySelectorAll('main *').forEach(el=>el.getAnimations().forEach(a=>paused?a.pause():a.play()))
+}
+if(location.search==='?sent=1')document.querySelector('#thanks')?.removeAttribute('hidden')</script>
 </Shell>
 <style>
 .hero{padding:clamp(42px,5vw,88px) 0;border-bottom:1px solid}
-.hero h1{font-size:clamp(48px,9.3vw,142px);line-height:.88;margin:36px 0 25px;letter-spacing:-.085em}
+.hero h1{font-size:clamp(48px,8vw,124px);line-height:.88;margin:36px 0 25px;letter-spacing:-.085em}
 em{font:italic 1.03em Georgia,serif;color:#ce3715;letter-spacing:-.08em}
 .hero p{max-width:37ch}.hero small{font-size:clamp(10px,1vw,14px)}
 .actions{display:flex;gap:26px;align-items:center;margin-top:30px;font-size:16px}
-.poster{background:#ff5b33;border-radius:24px}.poster svg{display:block;width:100%}
-.spin{transform-origin:250px 255px}@media(prefers-reduced-motion:no-preference){.spin{animation:spin 4s ease-out 1}}@keyframes spin{to{transform:rotate(45deg)}}
-.row i{font:16px Arial;letter-spacing:0;margin-left:auto}.row b{margin:0}.row small{color:#ce3715}
 .shelf{background:#181818;color:#fffaf0;border-radius:24px;padding:5%}h2{margin-top:26px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:36px 0}
 .cards a{background:#f7f5eb;color:#161615;padding:24px;display:flex;flex-direction:column;border-radius:14px;font-size:15px}
@@ -39,8 +44,13 @@ em{font:italic 1.03em Georgia,serif;color:#ce3715;letter-spacing:-.08em}
 .cards a:hover{transform:rotate(-1deg)}.cards p{flex:1;font:bold clamp(24px,2.5vw,38px)/1.05 Arial;letter-spacing:-.05em}
 .shelf .btn{border:1px solid}#thanks:not([hidden]){display:block;background:white;padding:18px;margin-bottom:20px}
 @media(max-width:900px){.row i{display:none}.row b{margin-left:auto}.cards{grid-template-columns:1fr}}
-@media(max-width:740px){.hero h1{font-size:16vw}.hero{gap:35px}.shelf{padding:32px 16px}.actions{font-size:14px}.row{letter-spacing:-.04em}}
+@media(max-width:740px){.hero h1{font-size:14vw}.hero{gap:35px}.shelf{padding:32px 16px}.actions{font-size:14px}.row{letter-spacing:-.04em}}
 .offerings{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.offerings a{display:flex;flex-direction:column;padding:clamp(22px,3vw,44px);border:1px solid;border-radius:20px}.offerings p{font-size:19px;margin:0 0 26px}.offerings h3{font-size:clamp(32px,4vw,60px);margin:32px 0 16px}.offerings strong{margin-top:auto}.offerings a:is(:hover,:focus-visible){background:#d4fb51}.offerings a:nth-child(2n):is(:hover,:focus-visible){background:#ff805a}
 @media(prefers-reduced-motion:no-preference){.offerings a,.cards a,.offerings strong{transition:transform .25s,background-color .25s}.offerings a:hover strong{transform:translateX(7px)}}
 @media(max-width:740px){.offerings{grid-template-columns:1fr}}
+.art{position:relative;min-width:0}#motion{position:absolute;bottom:12px;right:12px;font:13px Arial;padding:9px 14px}.automation{grid-column:1/-1;background:#d4fb51}.automation p{max-width:70ch}.hero{grid-template-columns:1.16fr 1fr}.hero small{letter-spacing:0}
+:global(body.paused main *){animation-play-state:paused!important;transition:none!important}
+@media(prefers-reduced-motion:no-preference){.hero h1,.hero p,.hero .actions{animation:rise .72s backwards}.hero p{animation-delay:.14s}.hero .actions{animation-delay:.25s}@keyframes rise{from{transform:translateY(18px);opacity:0}}}
+@media(prefers-reduced-motion:reduce){#motion{display:none}}
+@media(max-width:740px){.hero{grid-template-columns:1fr;gap:22px;padding:30px 0}.hero h1{margin:20px 0 12px}.actions{gap:16px;margin-top:20px}.art{width:min(100%,440px);margin:auto}}
 </style>

@@ -1,0 +1,43 @@
+<div class="poster">
+<svg viewBox="0 0 520 520" role="img" aria-label="A lime robot in headphones catching a new enquiry and sending it to a checklist">
+<defs>
+<pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#151515" opacity=".28"/></pattern>
+<linearGradient id="shell" x2="0" y2="1"><stop stop-color="#edff99"/><stop offset=".72" stop-color="#d4fb51"/><stop offset=".73" stop-color="#b6dc35"/></linearGradient>
+</defs>
+<rect width="520" height="520" fill="url(#dots)"/>
+<g fill="none" stroke="#171715" stroke-width="4" stroke-linecap="round">
+<path class="route" d="M-10 154H80Q107 154 107 181V363Q107 407 151 407H373Q425 407 425 355V140Q425 93 466 93H530" stroke-dasharray="3 13"/>
+<ellipse class="shadow" cx="267" cy="438" rx="91" ry="13" fill="#171715"/>
+<g class="bot" stroke-width="6" stroke-linejoin="round">
+<path d="M206 327Q127 398 90 300M317 331Q401 377 446 226" stroke-width="29"/>
+<path class="wire" d="M206 327Q127 398 90 300M317 331Q401 377 446 226" stroke="#f7f5eb" stroke-width="14" stroke-dasharray="3 9"/>
+<g fill="#fffbee"><path d="M66 295Q48 291 51 271Q54 260 68 266L59 242Q55 226 71 226L84 245L83 219Q93 203 103 220L109 246Q130 227 133 247L118 282Q115 317 66 295Z"/>
+<path d="M420 219Q393 197 401 183Q407 174 423 189L426 166Q438 153 446 170L460 164Q473 165 470 184Q487 190 477 207L460 230Q435 245 420 219Z"/></g>
+<path d="M204 295Q172 321 195 381Q260 422 326 381Q347 326 314 295Z" fill="url(#shell)"/>
+<rect x="217" y="329" width="88" height="37" rx="18" fill="#171715"/>
+{[0,1,2,3,4,5,6].map(i=><rect class="beat" x={231+9*i} y="337" width="5" height="21" rx="2" stroke="none" fill="#d4fb51" style={'animation-delay:-'+i*.23+'s'}/>)}
+<g class="head">
+<path d="M145 208C125 60 383 26 385 198" stroke-width="20"/>
+<path d="M145 208C125 60 383 26 385 198" stroke="#fffbee" stroke-width="9"/>
+<rect x="120" y="183" width="283" height="99" rx="34" fill="#fffbee"/>
+<rect x="143" y="138" width="236" height="174" rx="63" fill="url(#shell)"/>
+<rect x="160" y="166" width="202" height="116" rx="50" fill="#171715"/>
+<path d="M180 207Q185 184 212 183" stroke="#56574e"/>
+<g class="eyes" stroke="#d4fb51" stroke-width="15"><path d="M217 209V234M304 209V234"/></g>
+<path d="M244 238Q261 258 278 238" stroke="#d4fb51"/>
+<path d="M387 259Q387 299 325 291"/><rect x="300" y="280" width="36" height="19" rx="9" fill="#171715"/>
+</g></g>
+<g class="mail"><g transform="rotate(-14 82 155)"><rect x="24" y="121" width="115" height="75" rx="13" fill="#171715"/><rect x="24" y="114" width="115" height="75" rx="13" fill="#fffbee"/><path d="M29 121L81 160L134 121"/><circle cx="128" cy="115" r="16" fill="#d4fb51"/></g></g>
+<g class="done"><g transform="rotate(12 432 110)"><rect x="386" y="60" width="96" height="86" rx="20" fill="#171715"/><rect x="386" y="54" width="96" height="86" rx="20" fill="#d4fb51"/><path d="M411 97L428 114L459 80" stroke-width="11"/></g></g>
+<path class="star" d="M78 362Q80 393 111 395Q80 397 78 428Q76 397 45 395Q76 393 78 362Z" fill="#fffbee"/>
+<path d="M424 335l22 -20m-9 36l35 -8m-27 26l18 5M162 87l-14 -21m-3 37l-24 -12"/>
+</g>
+</svg>
+</div>
+<style>
+.poster{background:#ff633c;overflow:hidden;border-radius:28px;isolation:isolate}.poster svg{display:block;width:100%}.bot,.head,.eyes,.beat,.star,.shadow,.done,.mail{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+.bot,.done,.mail{animation:bob 3.4s ease-in-out infinite}.mail{animation-delay:-1.7s}.done{animation-delay:-.8s}.shadow{animation:shrink 3.4s ease-in-out infinite}.head{animation:nod 5s ease-in-out infinite}.eyes{animation:blink 4s infinite}.beat{animation:pulse .68s ease-in-out infinite alternate}.route{animation:flow 1s linear infinite}.star{animation:turn 6s linear infinite}.poster:hover .beat{animation-duration:.25s}
+}
+@keyframes bob{50%{transform:translateY(-17px)}}@keyframes nod{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}@keyframes blink{0%,39%,45%,100%{transform:scaleY(1)}42%{transform:scaleY(.04)}}@keyframes pulse{to{transform:scaleY(.2)}}@keyframes flow{to{stroke-dashoffset:-32}}@keyframes shrink{50%{transform:scaleX(.75)}}@keyframes turn{to{transform:rotate(360deg)}}
+</style>

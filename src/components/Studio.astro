@@ -1,7 +1,9 @@
 ---
 import {industries} from '../data/library'
 const faq=[
-['What can I hire To Get Viral for?', 'Choose a social strategy, a short video shoot, creator partnerships or a paid social test. If you already have a team, tell us which pieces they handle. We can scope the missing work separately.'],
+['Can you automate our current sales workflow?', 'Yes. Start with one repeated task and tell us which tools you use. We check integration access, map exceptions and test a small workflow before expanding it.'],
+['Can we hire you for automation alone?', 'Yes. Bring a manual routine such as assigning incoming leads, setting up project folders or compiling weekly reports. You can keep your existing marketing team.'],
+['What can I hire To Get Viral for?', 'Hire us for workflow automation, social strategy, short video production, creator partnerships or paid social. If you already have a team, tell us which pieces they handle. We can scope the missing work separately.'],
 ['How much should I budget?', 'Start with the number of original ideas and shoot days. Add editing, creator fees, usage rights and media spend. Our calculator compares two quotes and estimates how many extra orders would cover each one.'],
 ['Can we start with one campaign?', 'Yes. Bring one product, one audience and a decision you want to make. A pilot could compare two openings for the same demonstration before you commit to a longer series.'],
 ['Can you work with our existing footage?', 'Share a list of available shots, the original format and what you have permission to reuse. We’ll identify missing moments before planning any new filming.'],
@@ -30,14 +32,14 @@ update()
 const poster=document.querySelector<HTMLElement>('.poster')!
 const motion=matchMedia('(prefers-reduced-motion: no-preference)')
 poster.addEventListener('pointermove',e=>{
- if(!motion.matches||e.pointerType!=='mouse')return
+ if(document.body.classList.contains('paused')||!motion.matches||e.pointerType!=='mouse')return
  const b=poster.getBoundingClientRect()
  poster.style.transform='perspective(900px) rotateY('+((e.clientX-b.left)/b.width-.5)*9+'deg) rotateX('+(.5-(e.clientY-b.top)/b.height)*9+'deg)'
 })
 poster.onpointerleave=()=>poster.style.transform=''
 if(motion.matches&&'IntersectionObserver' in window){
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
- if(!entry.isIntersecting)return
+ if(!entry.isIntersecting||document.body.classList.contains("paused"))return
  entry.target.animate([{opacity:.45,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:480,easing:'ease-out'})
  observer.unobserve(entry.target)
  }))

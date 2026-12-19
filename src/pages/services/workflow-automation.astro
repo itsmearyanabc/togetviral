@@ -1,0 +1,29 @@
+---
+import Shell from '../../layouts/Shell.astro'
+import Inner from '../../components/Inner.astro'
+import Flow from '../../components/Flow.astro'
+---
+<Shell title="Business workflow automation agency in India" description="Connect sales, onboarding and reporting tools. Plan a workflow with clear triggers, checks, ownership and recovery steps.">
+<Inner id={5} label="SERVICE / BUSINESS AUTOMATION" title="Give repetitive work a shorter route." sub="We connect the tools your team uses so that a new enquiry, a signed deal or a weekly deadline starts the right work automatically." target="#workflow" cta="See three workflows"/>
+<Flow/>
+<section class="duo"><div><small>01 / DISCOVERY</small><h2>Start with a real handoff.</h2><p>Walk us through the last time a lead went missing or someone had to copy the same detail into three tools. We map the trigger, required fields, decisions and the person who handles exceptions.</p></div>
+<div class="panel orange"><small>02 / DELIVERY</small><h2>Know what runs.</h2><p>We check integration access, build a pilot and test duplicate events, missing fields and service outages. The handover includes a workflow map, test cases and a guide to pausing or retrying the process.</p></div></section>
+<section class="panel ink"><small>PLANNING TOOL</small><h2>What could you get back?</h2><p>Estimate monthly hours saved before maintenance and exceptions. These are editable examples.</p>
+<div class="duo"><label>Tasks each week<input type="number" min="0" value="60"/></label><label>Minutes saved per task<input type="number" min="0" value="5"/></label></div>
+<output aria-live="polite"></output><p>Weekly tasks × minutes saved × 52 weeks ÷ 12 months ÷ 60.</p></section>
+<section><h2>Before we connect your tools</h2>
+<details><summary>Can you use our current CRM?</summary><p>Share the product name and plan, without passwords. We check available integrations, permissions, limits and fees before proposing a connection.</p></details>
+<details><summary>What stays with a person?</summary><p>We agree on approval points with your team. For example, a workflow can draft a customer reply while your account manager decides whether to send it.</p></details>
+<details><summary>What happens when a step fails?</summary><p>For lead routing, we can keep incomplete requests in a review queue, notify an owner and use a unique event ID to prevent a retry from creating a second contact.</p></details>
+<a class="btn" href="/#brief">Describe a repetitive task ↗</a></section>
+</Shell>
+<script>
+const panel=document.querySelector('.panel.ink')!
+function estimate(){
+ const [tasks,minutes]=Array.from(panel.querySelectorAll('input'),el=>el.valueAsNumber)
+ panel.querySelector('output')!.textContent=tasks>=0&&minutes>=0?(tasks*minutes*52/720).toFixed(1)+' hours per month':'Enter two non-negative numbers.'
+}
+panel.addEventListener('input',estimate)
+estimate()
+</script>
+<style>input{color:white}output{font-size:clamp(24px,4vw,58px);color:#d4fb51;font-weight:bold;letter-spacing:-.045em}</style>
