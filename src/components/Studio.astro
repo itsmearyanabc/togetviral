@@ -2,8 +2,6 @@
 import India from './India.astro'
 import {industries} from '../data/library'
 ---
-<section class="grid process"><div><small>HOW WE WORK</small><h2>From a question<br/>to a campaign.</h2><p>Since January 2024, our starting point has been a question someone might ask before buying.</p><a href="/about/">About To Get Viral ↗</a></div>
-<div>{[['Listen','Bring a sales call, product review or recurring DM. We look for the detail a buyer still needs.'],['Make','Build a demonstration around that detail. Write two openings and keep the offer the same.'],['Launch','Pick a channel, agree on rights and give each version a trackable link.'],['Learn','Compare qualified enquiries or orders, review objections and choose what to film next.']].map(([title,copy],i)=><article><strong>0{i+1}</strong><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></section>
 <section class="lab"><small>INTERACTIVE SAMPLE BRIEF</small><h2>What would we shoot?</h2>
 <label for="sector">Choose your industry</label>
 <select id="sector">{industries.map((g,i)=><option value={i}>{g.industry}</option>)}</select>
@@ -14,14 +12,14 @@ const select=document.querySelector<HTMLSelectElement>('#sector')!
 function update(){document.querySelectorAll<HTMLElement>('.sample').forEach((el,i)=>el.hidden=i!==select.selectedIndex)}
 select.addEventListener('change',update)
 update()
-const poster=document.querySelector<HTMLElement>('.poster')!
+const poster=document.querySelector<HTMLElement>('.poster')
 const motion=matchMedia('(prefers-reduced-motion: no-preference)')
-poster.addEventListener('pointermove',e=>{
+poster?.addEventListener('pointermove',e=>{
  if(document.body.classList.contains('paused')||!motion.matches||e.pointerType!=='mouse')return
  const b=poster.getBoundingClientRect()
  poster.style.transform='perspective(900px) rotateY('+((e.clientX-b.left)/b.width-.5)*9+'deg) rotateX('+(.5-(e.clientY-b.top)/b.height)*9+'deg)'
 })
-poster.onpointerleave=()=>poster.style.transform=''
+poster?.addEventListener('pointerleave',()=>poster.style.transform='')
 </script>
 <style>
 h2{margin-top:26px}article{display:flex;gap:20px;border-top:1px solid;padding:26px 0}article strong{background:#d4fb51;border-radius:50%;width:48px;height:48px;flex:none;display:grid;place-items:center}article h3{font-size:36px;margin:5px 0}article p,.receipt p{font-size:18px;margin-bottom:0}

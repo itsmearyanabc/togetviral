@@ -1,14 +1,16 @@
 ---
+import Logo from './Logo.astro'
 import entries from '../data/clients.json'
 const clients=entries as {name:string,logo:string}[]
-const items=clients.length?clients:['Personal branding','Reels editing','Meta Ads','YouTube editing','Google Ads','Lead generation','Booked calls','Web design','SEO','WhatsApp automation'].map(name=>({name,logo:''}))
+const work:[string,string,string[]][]=[['Meta Ads','paid-social',['meta','facebook','instagram']],['Google Ads','google-ads',['googleads']],['Reels editing','video-editing',['instagram']],['YouTube editing','youtube-video-editing',['youtube']],['Lead generation','lead-generation',['meta','googleads','whatsapp']],['Web design','web-development',['wordpress','shopify']],['Personal branding','personal-branding',['instagram','youtube']],['SEO','seo',['googlesearchconsole']],['WhatsApp automation','whatsapp-automation',['whatsapp']]]
+const items:{name:string,logo:string,href?:string,marks?:string[]}[]=clients.length?clients:work.map(([name,slug,marks])=>({name,logo:'',href:'/services/'+slug+'/',marks}))
 const repeats=Math.max(1,Math.ceil(8/items.length))
 ---
 <div class="belt" data-belt>
 <div class="label"><small>{clients.length?'COMPANIES WE’VE WORKED WITH':'WHAT WE DO'}</small><button type="button" aria-pressed="false">Pause</button></div>
 <div class="mask"><div class="track">
-{[0,1].map(copy=><div class="strip" aria-hidden={copy===1}>{Array.from({length:repeats},(_,n)=>items.map(item=><div aria-hidden={n>0}>{item.logo?<img src={item.logo} alt={item.name} width="156" height="56" loading="lazy"/>:<strong>{item.name}</strong>}<i>✳</i></div>))}</div>)}
-</div></div></div>
+{[0,1].map(copy=><div class="strip" aria-hidden={copy===1}>{Array.from({length:repeats},(_,n)=>items.map(item=><div aria-hidden={n>0}>{item.logo?<img src={item.logo} alt={item.name} width="156" height="56" loading="lazy"/>:<a href={item.href} tabindex={copy||n?-1:undefined}><span class="marks">{item.marks!.map(m=><Logo name={m}/>)}</span><strong>{item.name}</strong></a>}</div>))}</div>)}
+</div></div>{!clients.length&&<p class="note">Platforms we work on. Logos belong to their owners and do not mean a partnership.</p>}</div>
 <script>
 document.querySelectorAll<HTMLElement>('[data-belt]').forEach(belt=>{
  const button=belt.querySelector('button')!
@@ -20,7 +22,7 @@ document.querySelectorAll<HTMLElement>('[data-belt]').forEach(belt=>{
 })
 </script>
 <style>
-.belt{padding:26px 0;border-block:1px solid}.label,.strip,.strip div,.track{display:flex;align-items:center}.label{justify-content:space-between;margin-bottom:20px}.label button{font-size:14px;margin:0;padding:10px 16px}.mask{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}.track{width:max-content;animation:roll 38s linear infinite}.strip{flex:none}.strip div{white-space:nowrap;font-size:clamp(28px,3.5vw,54px);letter-spacing:-.06em}.strip i{font-style:normal;color:#d63310;margin:0 36px}.strip img{object-fit:contain}.still .track,.mask:hover .track{animation-play-state:paused!important}
+.belt{padding:26px 0;border-block:1px solid}.label,.strip,.strip div,.track{display:flex;align-items:center}.label{justify-content:space-between;margin-bottom:20px}.label button{font-size:14px;margin:0;padding:10px 16px}.mask{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}.track{width:max-content;animation:roll 38s linear infinite}.strip{flex:none}.strip div{white-space:nowrap;font-size:clamp(28px,3.5vw,54px);letter-spacing:-.06em}.strip a{display:flex;align-items:center;gap:16px;margin-right:18px;padding:12px 26px 12px 12px;border:1px solid;border-radius:60px;font-size:clamp(21px,2vw,30px);letter-spacing:-.045em}.strip a:hover{background:#171715;color:#fffbee}.marks{display:flex;gap:6px}.marks :global(svg){width:46px;height:46px;padding:10px;background:#fff;border:1px solid #d6d3c6;border-radius:50%}.marks :global(svg+svg){margin-left:-16px}.note{font-size:14px;margin:16px 0 0;max-width:none}.strip img{margin-right:60px;object-fit:contain}.still .track,.mask:hover .track{animation-play-state:paused!important}
 @keyframes roll{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){button,.strip:nth-child(2),.strip div[aria-hidden=true]{display:none}.mask{overflow:auto;mask-image:none}}
 </style>

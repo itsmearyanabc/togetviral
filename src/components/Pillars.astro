@@ -2,7 +2,7 @@
 import {pillars} from '../data/pillars'
 import PillarArt from './PillarArt.astro'
 ---
-<section id="core"><small>WHAT WE DO</small><h2>Six ways to<br/><em>get customers.</em></h2><p>Open one to see what is included.</p>
+<section id="core"><small>MAIN SERVICES</small><h2>Six ways to<br/><em>get customers.</em></h2><p>Open one to see what is included.</p>
 <div class="stack">{pillars.map((p,i)=><details class="fold pillar" name="core" id={p.id} open={i===0}><summary><i>{String(i+1).padStart(2,'0')}</i><h3>{p.name}</h3><span>{p.claim}</span></summary>
 <div class="body"><PillarArt id={p.id}/>
 <div class="copy"><p>{p.intro}</p>

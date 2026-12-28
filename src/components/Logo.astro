@@ -1,0 +1,6 @@
+---
+import {logos} from '../data/logos'
+const {name}=Astro.props
+const [label,paths]=logos[name]
+---
+<svg class="logo" viewBox="0 0 24 24" role="img" aria-label={label}>{paths.map(([d,fill])=><path d={d} fill={fill}/>)}</svg>

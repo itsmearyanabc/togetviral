@@ -1,6 +1,6 @@
 # To Get Viral • Launch plan
 
-Founded 10 January 2024. Proposed anniversary campaign on 10 January 2027. Treat the date as a target pending sign-off. The four service offers and customer segments are hypotheses. Confirm delivery capacity, markets, languages, pricing model and target contract size with the founder before publishing.
+Founded in 2024. Proposed anniversary campaign on 10 January 2027. Treat the date as a target pending sign-off. The four service offers and customer segments are hypotheses. Confirm delivery capacity, markets, languages, pricing model and target contract size with the founder before publishing.
 
 ## Positioning and research
 

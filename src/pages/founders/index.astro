@@ -1,15 +1,35 @@
 ---
-import Belt from '../../components/Belt.astro'
 import Shell from '../../layouts/Shell.astro'
-import founders from '../../data/founders.json'
-const profiles=founders as {name:string,title:string,bio:string,photo?:string,link?:string}[]
-import Proof from '../../components/Proof.astro'
+import Band from '../../components/Band.astro'
+import entries from '../../data/founders.json'
+type Founder={name:string,title:string,bio:string,photo:string,facts:string[][],highlights:string[][],links:string[][]}
+const founders=entries as Founder[]
+const names=founders.map(f=>f.name).join(' and ')
+const faq=[
+ ['Who founded To Get Viral?',`${names} are the co-founders. The agency was founded in 2024.`],
+ ['Is To Get Viral the same company as AR Medias?','No. Aryan Yadav is a founder of both, but they do different work. To Get Viral does marketing: personal branding, video, ads and lead generation. AR Medias builds software.'],
+ ['How can I talk to the founders?','Send a short brief and write “For the founders” at the top.']
+]
+const site=new URL('/',Astro.site).href
+const schema={'@context':'https://schema.org','@graph':[...founders.map(f=>({'@type':'Person',name:f.name,jobTitle:f.title,description:f.bio,url:site+'founders/',worksFor:{'@id':site+'#organization'},sameAs:f.links.map(l=>l[1])})),{'@type':'FAQPage',mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]}
 ---
-<Shell title="Founding team" description="The founding story of To Get Viral, an Indian marketing and workflow automation agency established on 10 January 2024.">
-<section><small>OUR FOUNDING TEAM　 /　 INDIA</small><h1>Why we built<br/>To Get Viral.</h1>
-<p>For our team, a campaign has two audiences. One is the person deciding whether to get in touch. The other is the person who answers them. We design for both.</p></section>
-<Proof/>
-{profiles.map((f,i)=><section class="grid"><div><small>0{i+1} / {f.title}</small><h2>{f.name}</h2><p>{f.bio}</p>{f.link&&<a class="btn" href={f.link}>View profile ↗</a>}</div>{f.photo&&<img src={f.photo} alt={f.name} style="width:100%;border-radius:24px"/>}</section>)}
-<Belt/>
-<section class="grid"><h2>Two questions guide our work.</h2><div><p>What does the buyer need to see before they trust a business enough to reach out?</p><p>Once they do, who takes responsibility for the next step?</p><a href="/work/" class="btn">See the handoff ↗</a></div></section>
+<Shell title={`Founders ${names}`} description={`Meet ${names}, the co-founders of To Get Viral. See their background, what each of them has built and where to find them online.`} schema={schema}>
+<section class="top"><div><small>THE FOUNDERS / SINCE 2024</small><h1>Two founders.<br/><em>One question.</em></h1><p>What does your customer need to see before they trust you enough to get in touch?</p><nav class="go" aria-label="Founders">{founders.map((f,i)=><a class:list={['btn',{ghost:i}]} href={'#'+f.name.split(' ')[0].toLowerCase()}>Meet {f.name.split(' ')[0]} ↓</a>)}</nav></div>
+<div class="team">{founders.map(f=><article>{f.photo?<img src={f.photo} alt={f.name} width="112" height="112"/>:<b class="mono" aria-hidden="true">{f.name.split(' ').map(w=>w[0]).join('')}</b>}<div><h2>{f.name}</h2><p>{f.title}, To Get Viral</p><a href={f.links[0][1]} target="_blank" rel="noopener">{f.links[0][0]} ↗</a></div></article>)}</div></section>
+{founders.map(f=><section class="person" id={f.name.split(' ')[0].toLowerCase()}><div class="who"><small>{f.title.toUpperCase()}, TO GET VIRAL</small><h2>{f.name}</h2><p>{f.bio}</p>
+<div class="go">{f.links.map(([name,url],i)=><a class:list={['btn',{ghost:i}]} href={url} target="_blank" rel="noopener">{name} ↗</a>)}</div></div>
+<dl>{f.facts.map(([k,v])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+<ul>{f.highlights.map(([title,text])=><li><h3>{title}</h3><p>{text}</p></li>)}</ul></section>)}
+<section class="why"><small>WHAT WE BELIEVE</small><h2>Every campaign has two audiences.</h2><p>One is the person deciding whether to get in touch. The other is the person who answers them. We design for both.</p><a class="btn" href="/work/">See how the handoff works ↗</a></section>
+<section><h2>Questions about the founders</h2>{faq.map(([q,a],i)=><details class="fold" name="founder" open={i===0}><summary><h3>{q}</h3></summary><p>{a}</p></details>)}</section>
+<Band title="Want to talk to us?" text="Send a short brief and we will reply by email." links={[['Send a brief','/#brief'],['About the agency','/about/']]}/>
 </Shell>
+<style>
+.top{display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:center;padding:4vw 0 5vw;border-bottom:1px solid}h1{font-size:clamp(46px,6.6vw,106px);margin:22px 0 26px}.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}em{font:italic 1.03em Georgia,serif;color:#ce3715;letter-spacing:-.07em}.team{display:grid;gap:16px}.team article{display:flex;align-items:center;gap:clamp(18px,2vw,30px);background:#fff;border:1px solid #d9d6ca;border-radius:16px;padding:clamp(20px,2.2vw,32px);box-shadow:0 14px 34px -22px #17171566}.team img,.mono{width:clamp(84px,8vw,112px);height:clamp(84px,8vw,112px);border-radius:12px;flex:none;object-fit:cover}.mono{display:grid;place-items:center;background:#171715;color:#fff;font-size:clamp(28px,2.6vw,38px);letter-spacing:.02em}.team h2{font-size:clamp(25px,2.4vw,36px);letter-spacing:-.045em;line-height:1.05;margin:0 0 6px}.team p{font-size:17px;color:#55534b;margin:0 0 12px}.team a{font-size:16px;font-weight:bold;text-decoration:underline;text-underline-offset:5px}.team a:hover{color:#ce3715}
+.person{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,76px);align-items:center;border-bottom:1px solid;padding:5vw 0}.person h2{font-size:clamp(44px,6vw,92px);margin:18px 0 20px}.person ul{grid-column:1/-1}
+dl{margin:0}dl div{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:17px 0;border-top:1px solid #bdbaae;line-height:1.45}dt{font-weight:bold}dd{margin:0}
+ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}li{position:relative;overflow:hidden;border-radius:20px;padding:42px 22px 24px;background:#fff1cf}li:nth-child(2){background:#fbd3de}li:nth-child(3){background:#cfe9e2}li:before{content:'';position:absolute;inset:0 0 auto;height:18px;background:var(--print) 0 0/36px 18px}li h3{font-size:clamp(23px,2vw,32px);margin:0 0 10px;line-height:1.05}li p{font-size:17px;margin:0}
+.why{background:#7a1f3d;color:#fff6e4;border-radius:24px;padding:5%;margin:6vw 0 0}.why h2{margin:22px 0}.why .btn{background:#ffb020;color:#171715}.fold h3{font-size:clamp(22px,2.3vw,34px);margin:0;flex:1;min-width:0;line-height:1.1}.fold p{margin-top:0}
+@media(prefers-reduced-motion:no-preference){li:before{animation:print 5s linear infinite}.team article{transition:box-shadow .25s,transform .25s}.team article:hover{transform:translateY(-3px);box-shadow:0 22px 40px -22px #17171580}}
+@media(max-width:860px){.top,.person,ul{grid-template-columns:minmax(0,1fr)}.top{gap:28px;padding:34px 0}.person{padding:44px 0}.why{padding:32px 18px}}
+</style>

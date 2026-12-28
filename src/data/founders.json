@@ -1,1 +1,94 @@
-[]
+[
+ {
+  "name": "Aryan Yadav",
+  "title": "Co-founder",
+  "photo": "",
+  "bio": "Aryan Yadav co-founded To Get Viral in 2024. He also founded AR Medias, a software company in New Delhi, and makes short videos on AI and software as Arvis Builds.",
+  "facts": [
+   [
+    "Based in",
+    "New Delhi, India"
+   ],
+   [
+    "Studying",
+    "BCA at Manipal University Jaipur"
+   ],
+   [
+    "Also runs",
+    "AR Medias, a software company"
+   ]
+  ],
+  "highlights": [
+   [
+    "AR Medias",
+    "Founded a New Delhi company that builds websites, apps, CRMs and automation."
+   ],
+   [
+    "Two hackathon prizes",
+    "2nd prize at the IDEAS 4.0 Ideathon and 3rd place at Build with Bharat 4.0, both in 2026."
+   ],
+   [
+    "Arvis Builds",
+    "Short videos on AI, open source and software, in Hindi and English."
+   ]
+  ],
+  "links": [
+   [
+    "LinkedIn",
+    "https://in.linkedin.com/in/aryan-yadav-9b954a2a6"
+   ],
+   [
+    "Instagram",
+    "https://www.instagram.com/arvis.builds/"
+   ],
+   [
+    "YouTube",
+    "https://www.youtube.com/@arvis.builds"
+   ],
+   [
+    "Full story",
+    "https://armedias.com/about/aryan-yadav/"
+   ]
+  ]
+ },
+ {
+  "name": "Samaira Jain",
+  "title": "Co-founder",
+  "photo": "",
+  "bio": "Samaira Jain co-founded To Get Viral. She studies computer science with a focus on AI and machine learning, and has run a workshop in Lippan art, a traditional Indian craft of mud relief.",
+  "facts": [
+   [
+    "Based in",
+    "Greater Delhi, India"
+   ],
+   [
+    "Studying",
+    "BTech in Computer Science (AI and ML) at Amity, Noida"
+   ],
+   [
+    "Brings",
+    "Technology and traditional Indian art"
+   ]
+  ],
+  "highlights": [
+   [
+    "CyberCup 6.0",
+    "Part of the winning team at a 24-hour national hackathon at Amity University."
+   ],
+   [
+    "NASA Space Apps Challenge",
+    "Took part and earned a Galactic Problem Solver certificate."
+   ],
+   [
+    "Lippan art",
+    "Ran a hands-on workshop teaching the craft."
+   ]
+  ],
+  "links": [
+   [
+    "LinkedIn",
+    "https://www.linkedin.com/in/samaira-j-562439316/"
+   ]
+  ]
+ }
+]

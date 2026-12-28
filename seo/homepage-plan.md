@@ -127,8 +127,8 @@ The order follows armedias.com. The design and wording are ours.
 5. Seven questions to ask an agency
 6. World map with one card per country
 7. First 90 days
-8. Six free tools, as foldouts
-9. Budget guides, how we work, campaign library
+8. Seven free tools, as foldouts
+9. Budget guides and campaign library
 10. FAQs and the enquiry form
 
 Text inside foldouts stays in the page code, so search engines can read it.

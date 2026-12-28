@@ -1,10 +1,12 @@
 import {pillars} from './pillars'
+import entries from './founders.json'
+const founders=entries as {name:string,links:string[][]}[]
 // One set of facts for the About page and structured data, so search engines and AI tools always read the same thing.
 const profiles=['https://www.instagram.com/togetviral/','https://x.com/togetviral']
 export const facts:[string,string,string?][]=[
  ['Name','To Get Viral (TGV)'],
  ['What it is','A digital marketing agency'],
- ['Founded','10 January 2024'],
+ ['Founded','2024'],
  ['Serves','Clients in India and worldwide, working remotely'],
  ['Core services','Personal branding, video editing, Meta Ads, Google Ads, lead generation, website design and development'],
  ['Also offers','SEO, content production, CRM setup, WhatsApp and workflow automation'],
@@ -17,7 +19,7 @@ export const organisation=(site:string)=>({
  '@context':'https://schema.org','@type':'Organization','@id':site+'#organization',
  name:'To Get Viral',alternateName:'TGV',url:site,logo:new URL('/to-get-viral.png',site).href,
  description:'To Get Viral is a digital marketing agency based in India that works with clients worldwide on personal branding, video editing, Meta Ads, Google Ads, lead generation, and website design and development.',
- foundingDate:'2024-01-10',areaServed:['India','United States','United Kingdom','United Arab Emirates','Saudi Arabia','Qatar','Kuwait','Canada','Australia','New Zealand','Singapore'].map(name=>({'@type':'Country',name})),sameAs:profiles,
+ foundingDate:'2024',...(founders.length?{founder:founders.map(f=>({'@type':'Person',name:f.name,url:site+'founders/',sameAs:f.links.map(l=>l[1])}))}:{}),areaServed:['India','United States','United Kingdom','United Arab Emirates','Saudi Arabia','Qatar','Kuwait','Canada','Australia','New Zealand','Singapore'].map(name=>({'@type':'Country',name})),sameAs:profiles,
  knowsAbout:['Personal branding','Video editing','Meta Ads','Google Ads','Lead generation','Web design','Marketing automation'],
  hasOfferCatalog:{'@type':'OfferCatalog',name:'Core services',itemListElement:pillars.map(p=>({'@type':'Offer',itemOffered:{'@type':'Service',name:p.heading,description:p.intro,url:new URL('/services/'+p.slug+'/',site).href}}))}
 })
