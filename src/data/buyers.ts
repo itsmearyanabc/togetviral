@@ -14,7 +14,7 @@ export const buyers={
 ['How should we budget for creator rights?','Set a renewal date and compare expected contribution from extra orders with the cost of extending rights and promoting the edit.'],
 ['What belongs in a creator brief?','Name the audience, the one thing the product should demonstrate, approved facts, sponsorship disclosure, deadline and revision limit. For a one-burner dinner, require a continuous shot of the cooking surface. Leave the recipe and narration to the cook.'],
 ['How can we track sales without counting orders twice?','Use a separate link and code per creator. Match records by order ID and decide in advance which creator receives credit if a buyer clicks one link and redeems another code. Subtract cancellations before calculating cost per order.']]],
-'paid-social':['Meta ads and paid social management',[
+'paid-social':['Meta Ads agency for Facebook and Instagram',[
 ['What is a qualified lead worth?','Multiply contribution per sale by the proportion of qualified leads that buy. Reserve room for fees and profit before setting a target.'],
 ['Why can cheaper leads cost more?','At equal spend, one campaign brings 100 forms and five qualified leads. Another brings 40 forms and ten qualified leads. The second halves the cost per qualified enquiry.'],
 ['What should a weekly report show?','List spend, valid enquiries, qualified leads, appointments and sales by creative. Show how many leads are still waiting for a call. Keep recent enquiries separate until both groups have had the same follow-up time.'],

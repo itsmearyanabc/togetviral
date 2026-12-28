@@ -8,17 +8,21 @@ import Worksheet from '../../components/Worksheet.astro'
 import offers from '../../data/offers'
 import {industries,guides,fieldNote} from '../../data/library'
 import services from '../../data/services'
+import {pillarFor} from '../../data/pillars'
+import PillarDetail from '../../components/PillarDetail.astro'
 export function getStaticPaths(){return catalogue.map(offer=>({params:{slug:offer.slug},props:{offer}}))}
 const {offer}=Astro.props
 const [,title,question,method,example,output]=services.find(s=>s[0]===offer.slug)||[]
 const [heading,faq]=buyers[Astro.params.slug]||[]
+const pillar=pillarFor(offer.slug)
 const examples=guides.filter(g=>g.service===Astro.params.slug)
 const id=services.findIndex(s=>s[0]===Astro.params.slug)
 const [prompt,pain,first,second,third,name,goal,a,b,c,fit,extra]=offers[id]||[]
 const starter=[prompt,example,output,'Measure: '+goal,'Launch date: ','Budget range: '].join('\n\n')
 ---
-{id<0?<OfferPage offer={offer}/>:<Shell title={heading} description={output}>
-<Inner label={'SERVICE / '+title} title={heading} sub={question+' '+method} id={id+1}/>
+{id<0?<OfferPage offer={offer}/>:<Shell title={pillar?.title??heading} description={pillar?.intro??output}>
+<Inner art={pillar?.id} label={'SERVICE / '+title} title={heading} sub={question+' '+method} id={id+1}/>
+{pillar&&<PillarDetail pillar={pillar}/>}
 <section class="duo"><div><small>01 / WHEN TO USE THIS SERVICE</small><h2>{pain}?</h2><p>{fit}</p></div><div class="panel orange"><small>THE DELIVERABLES</small><p><strong>{output}</strong></p><p>{extra}</p><a href="/#brief">Discuss your project ↗</a></div></section>
 <section class="panel ink"><small>02 / OUR PROCESS</small><h2>{prompt}</h2>{[first,second,third].map((text,i)=><details open={i===0}><summary>0{i+1}　{['Discovery','Production','Review'][i]}</summary><p>{text}</p></details>)}</section>
 <section><small>03 / SAMPLE PROJECT</small><h2>See the approach in action.</h2><p>{example}</p>

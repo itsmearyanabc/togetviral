@@ -1,29 +1,14 @@
 ---
 import India from './India.astro'
 import {industries} from '../data/library'
-const faq=[
-['Can you automate our current sales workflow?', 'Yes. Start with one repeated task and tell us which tools you use. We check integration access, map exceptions and test a small workflow before expanding it.'],
-['Can we hire you for automation alone?', 'Yes. Bring a manual routine such as assigning incoming leads, setting up project folders or compiling weekly reports. You can keep your existing marketing team.'],
-['What can I hire To Get Viral for?', 'Hire us for workflow automation, social strategy, short video production, creator partnerships or paid social. If you already have a team, tell us which pieces they handle. We can scope the missing work separately.'],
-['How do I get a proposal?', 'Tell us what you sell, which regions you serve and what happens after an enquiry. We will review your goals and discuss a private scope with your team.'],
-['Can we start with one campaign?', 'Yes. Bring one product, one audience and a decision you want to make. A pilot could compare two openings for the same demonstration before you commit to a longer series.'],
-['Can you work with our existing footage?', 'Share a list of available shots, the original format and what you have permission to reuse. We’ll identify missing moments before planning any new filming.'],
-['Can a campaign run in multiple Indian languages?', 'Include your target cities and languages in the brief. We’ll confirm production and review capacity before quoting. Plan for a native speaker to review the script, captions and replies.'],
-['Who owns the finished video?', 'Usage depends on the agreement. Confirm the channels, territories, duration and paid ad rights before production. Ask separately about raw footage, music licences and editable files.'],
-['How do you measure results?', 'We choose a business outcome with you. For example, a studio can compare attended trials against ad spend. Views and clicks help diagnose where people drop out before booking.'],
-['Can you guarantee a viral post?', 'No. We can test different openings, messages and audiences, then use the evidence to decide which version deserves more budget.'],
-['What happens after I send a brief?', 'Your enquiry goes to our private inbox. We review the audience, goals and timing, then use the email you provide to follow up. Please leave out passwords and customer data.']
-]
 ---
-<section class="grid process"><div><small>03　/　HOW WE WORK</small><h2>From a question<br/>to a campaign.</h2><p>Since January 2024, our starting point has been a question someone might ask before buying.</p><a href="/about/">About To Get Viral ↗</a></div>
+<section class="grid process"><div><small>HOW WE WORK</small><h2>From a question<br/>to a campaign.</h2><p>Since January 2024, our starting point has been a question someone might ask before buying.</p><a href="/about/">About To Get Viral ↗</a></div>
 <div>{[['Listen','Bring a sales call, product review or recurring DM. We look for the detail a buyer still needs.'],['Make','Build a demonstration around that detail. Write two openings and keep the offer the same.'],['Launch','Pick a channel, agree on rights and give each version a trackable link.'],['Learn','Compare qualified enquiries or orders, review objections and choose what to film next.']].map(([title,copy],i)=><article><strong>0{i+1}</strong><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></section>
-<section class="lab"><small>04　/　INTERACTIVE SAMPLE BRIEF</small><h2>What would we shoot?</h2>
+<section class="lab"><small>INTERACTIVE SAMPLE BRIEF</small><h2>What would we shoot?</h2>
 <label for="sector">Choose your industry</label>
 <select id="sector">{industries.map((g,i)=><option value={i}>{g.industry}</option>)}</select>
 <div aria-live="polite">{industries.map((g,i)=><div class="sample" hidden={i!==0}><div><small>THE BUYER ASKS</small><blockquote>“{g.buyer}”</blockquote></div><div><small>THE SHOT</small><p>{g.demo}</p><small>WHAT TO COUNT</small><p>{g.goal}</p><a class="btn" href={'/guides/'+g.slug+'/'}>Open the full plan ↗</a></div></div>)}</div></section>
 <India/>
-<section id="faq"><small>06　/　FREQUENTLY ASKED QUESTIONS</small><h2>Before we start.</h2>{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
-<p><a href="/privacy/">Read our privacy policy ↗</a></p></section>
 <script>
 const select=document.querySelector<HTMLSelectElement>('#sector')!
 function update(){document.querySelectorAll<HTMLElement>('.sample').forEach((el,i)=>el.hidden=i!==select.selectedIndex)}
@@ -52,7 +37,6 @@ h2{margin-top:26px}article{display:flex;gap:20px;border-top:1px solid;padding:26
 .sample:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:5%;border-top:1px solid;padding-top:32px}
 blockquote{margin:20px 0;font:bold clamp(32px,4vw,65px)/1 Arial;letter-spacing:-.06em}
 .receipt{padding:9%;background:white;border-radius:12px;box-shadow:0 8px 0 #151515;transform:rotate(2deg)}.receipt p{display:flex;justify-content:space-between;border-bottom:1px dashed;padding-bottom:12px}.receipt strong{display:block;margin:26px 0 -12px;font-size:clamp(26px,3vw,48px);letter-spacing:-.06em}
-#faq{border-block:1px solid}details{border-top:1px solid #bbb}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:bold clamp(21px,2.3vw,34px)/1.2 Arial;letter-spacing:-.04em;padding:22px 0}summary::-webkit-details-marker{display:none}summary:after{content:'+';color:#ce3715}details[open] summary:after{transform:rotate(45deg)}details p{margin-top:0}
-@media(prefers-reduced-motion:no-preference){summary:after,:global(.poster),article strong{transition:transform .22s}article:hover strong{transform:rotate(-12deg) scale(1.1)}.sample:not([hidden]),details[open] p{animation:show .3s ease-out}@keyframes show{from{opacity:.3;transform:translateY(10px)}}}
+@media(prefers-reduced-motion:no-preference){:global(.poster),article strong{transition:transform .22s}article:hover strong{transform:rotate(-12deg) scale(1.1)}.sample:not([hidden]){animation:show .3s ease-out}@keyframes show{from{opacity:.3;transform:translateY(10px)}}}
 @media(max-width:740px){.sample:not([hidden]){display:block}.lab{padding:32px 18px}.receipt{margin:16px 4px}}
 </style>

@@ -1,0 +1,14 @@
+---
+import {comparison,pillars} from '../data/pillars'
+---
+<section class="compare" id="compare"><small>SIDE BY SIDE</small><h2>Meta Ads, Google Ads or personal branding?</h2>
+<p>They do different jobs. This is how we decide where the first rupee goes.</p>
+<table><thead><tr><td></td>{comparison.columns.map(c=><th scope="col">{c}</th>)}</tr></thead>
+<tbody>{comparison.rows.map(([name,...cells])=><tr><th scope="row">{name}</th>{cells.map((cell,i)=><td data-label={comparison.columns[i]}>{cell}</td>)}</tr>)}</tbody></table>
+<div class="go">{pillars.map(p=><a class="btn ghost" href={'/services/'+p.slug+'/'}>{p.name} ↗</a>)}<a class="btn" href="#brief" data-text="I am not sure which channel to start with. ">Ask us which to start with ↗</a></div></section>
+<style>
+h2{margin-top:22px;max-width:15ch}table{width:100%;border-collapse:separate;border-spacing:0;margin:36px 0;font-size:clamp(16px,1.35vw,20px);line-height:1.35}th,td{text-align:left;padding:18px;vertical-align:top;border-top:1px solid #bdbaae}thead th{font-size:clamp(20px,2vw,30px);letter-spacing:-.04em;border:0;border-radius:18px 18px 0 0}thead td{border:0}tbody th{width:19%;padding-left:0}
+thead th:nth-child(2),td:nth-child(2){background:#dcebff}thead th:nth-child(3),td:nth-child(3){background:#e6dfff}thead th:nth-child(4),td:nth-child(4){background:#ffd9cb}
+.go{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}table,tbody,tr{display:block}tbody th{display:block;width:auto;padding:22px 0 10px;font-size:22px;letter-spacing:-.03em;border:0}tbody td{display:block;border:0;padding:12px 14px;margin-bottom:4px;border-radius:10px}td:before{content:attr(data-label);display:block;font:bold 13px Arial;margin-bottom:3px}}
+</style>

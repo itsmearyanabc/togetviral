@@ -1,0 +1,9 @@
+---
+import {industries} from '../data/library'
+---
+<section class="ind" id="industries"><small>BY INDUSTRY</small><h2>Find a plan for your business.</h2><p>Each industry has a sample buyer question, a shot to film and a number to watch.</p>
+<div>{industries.map((g:any)=><a href={'/guides/'+g.slug+'/'}><strong>{g.industry}</strong>{g.buyer}<b aria-hidden="true">↗</b></a>)}</div></section>
+<style>
+h2{margin-top:22px}div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#171715;border:1px solid;border-radius:20px;overflow:hidden;margin-top:30px}a{position:relative;background:#f7f5eb;padding:22px 40px 24px 20px;font-size:15px;line-height:1.4}strong{display:block;font-size:21px;letter-spacing:-.035em;margin-bottom:6px;line-height:1.1}b{position:absolute;right:16px;top:20px}a:hover{background:#d4fb51}a:nth-child(3n):hover{background:#ff794e}a:focus-visible{outline-offset:-4px}
+@media(prefers-reduced-motion:no-preference){a{transition:background-color .2s}}@media(max-width:980px){div{grid-template-columns:1fr 1fr}}@media(max-width:480px){a{padding:16px 14px;font-size:0}strong{font-size:17px;margin:0;padding-right:16px}b{font-size:15px;top:16px}}
+</style>

@@ -1,0 +1,17 @@
+---
+const stages=[
+['Week 1','Understand','We learn your offer, customers and margins, then check accounts, tracking and past campaigns.',['Goals and baseline','Access checklist','Content interview']],
+['Weeks 2–3','Build','Profiles, scripts, ads and landing pages are written, filmed and reviewed with you.',['Approved creative','Tracking test','Follow-up path']],
+['Weeks 4–6','Launch','Campaigns go live on a controlled budget. We watch the enquiries as closely as the ads.',['First campaigns live','Weekly decision note','Lead quality review']],
+['Weeks 7–10','Improve','Weak ads and searches are cut. The strongest messages become new videos and pages.',['New creative round','Search-term clean-up','Page tests']],
+['Weeks 11–13','Decide','We compare results with the baseline and agree what to scale, change or stop.',['90-day review','Budget plan','Next quarter’s calendar']]
+]
+---
+<section id="roadmap"><small>THE FIRST 90 DAYS</small><h2>What happens<br/>after you say yes.</h2><p>A typical plan. Yours will change with the scope, approvals and how much is already in place.</p>
+<ol>{stages.map(([when,title,text,items])=><li><small>{when}</small><h3>{title}</h3><p>{text}</p><ul>{(items as string[]).map(x=><li>{x}</li>)}</ul></li>)}</ol>
+<div class="go"><a class="btn" href="#brief">Start week one ↗</a><a class="btn ghost" href="/about/">How we work ↗</a></div></section>
+<style>
+h2{margin-top:22px}ol{list-style:none;padding:0;margin:44px 0 36px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:4px solid}ol>li{position:relative;padding:32px 20px 0 0}ol>li:before{content:'';position:absolute;top:-14px;left:0;width:24px;height:24px;box-sizing:border-box;border-radius:50%;background:#d4fb51;border:4px solid #171715}ol>li:nth-child(3):before{background:#ff633c}ol>li:last-child:before{background:#171715}
+h3{font-size:clamp(26px,2.3vw,38px);margin:12px 0}ol p{font-size:16px;margin:0 0 16px}ul{list-style:none;padding:0;margin:0;font-size:15px;line-height:1.4}ul li{padding:8px 0;border-top:1px solid #bdbaae}.go{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){ol{grid-template-columns:1fr;border-top:0;border-left:4px solid;margin-left:12px;gap:34px}ol>li{padding:0 0 0 28px}ol>li:before{top:-2px;left:-14px}}
+</style>

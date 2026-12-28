@@ -2,10 +2,14 @@
 import Shell from '../layouts/Shell.astro'
 import Inner from './Inner.astro'
 import {catalogue} from '../data/catalogue'
+import {pillarFor} from '../data/pillars'
+import PillarDetail from './PillarDetail.astro'
 const {offer:c}=Astro.props
+const pillar=pillarFor(c.slug)
 ---
-<Shell title={c.name+' in India'} description={c.method}>
-<Inner id={c.id} label={c.group+' / INDIA'} title={c.name} sub={c.question} target="#scope" cta="Plan a pilot"/>
+<Shell title={pillar?.title??c.name+' in India'} description={pillar?.intro??c.method}>
+<Inner art={pillar?.id} id={c.id} label={c.group+' / INDIA'} title={pillar?.heading??c.name} sub={c.question} target="#scope" cta="Plan a pilot"/>
+{pillar&&<PillarDetail pillar={pillar}/>}
 <section class="duo"><div><a href="/services/">← All services</a><h2>Where we start</h2><p>{c.method}</p></div><aside class="panel orange"><small>SAMPLE TEST</small><p>{c.example}</p><a href={c.related}>Explore related work ↗</a></aside></section>
 <section class="panel ink"><small>PROJECT SCOPE</small><h2>{c.delivery}.</h2><p>What we measure — {c.metric.toLowerCase()}.</p><p>{c.warning}</p></section>
 <section class="duo" id="scope"><div><small>PROJECT PLANNER</small><h2>Build your brief.</h2><p>Choose a starting point. We’ll carry your answers into the enquiry form for review.</p></div>

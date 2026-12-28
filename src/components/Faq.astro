@@ -1,0 +1,40 @@
+---
+import {faqs} from '../data/pillars'
+const schema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.flatMap(g=>g.items).map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}
+---
+<section id="faq"><small>FREQUENTLY ASKED QUESTIONS</small><h2>Good questions.<br/>Straight answers.</h2>
+<input type="search" id="faqSearch" aria-label="Search the questions" placeholder="Search, for example “cost”"/>
+<div class="tabs" role="group" aria-label="Question topics">{faqs.map((g,i)=><button type="button" aria-pressed={i===0}>{g.name}</button>)}</div>
+{faqs.map((g,i)=><div class="group" data-group={i}><h3>{g.name}</h3>{g.items.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div>)}
+<p id="faqEmpty" role="status" hidden>No match yet. Send us the question and we’ll answer it by email.</p>
+<div class="go"><a class="btn" href="#brief" data-text="My question: ">Ask your own question ↗</a><a class="btn ghost" href="/privacy/">Privacy policy ↗</a></div></section>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}/>
+<script>
+const search=document.querySelector<HTMLInputElement>('#faqSearch')!
+const tabs=document.querySelectorAll<HTMLButtonElement>('#faq .tabs button')
+const groups=document.querySelectorAll<HTMLElement>('#faq .group')
+let active=0
+function show(){
+ const term=search.value.trim().toLowerCase()
+ let found=0
+ groups.forEach((group,i)=>{
+  let hits=0
+  group.querySelectorAll<HTMLElement>('details').forEach(d=>{
+   d.hidden=!!term&&!d.textContent!.toLowerCase().includes(term)
+   if(!d.hidden)hits++
+  })
+  group.hidden=term?!hits:i!==active
+  if(!group.hidden)found+=hits
+ })
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(!term&&i===active)))
+ document.querySelector<HTMLElement>('#faqEmpty')!.hidden=found>0
+}
+tabs.forEach((b,i)=>b.onclick=()=>{active=i;search.value='';show()})
+search.oninput=show
+show()
+</script>
+<style>
+#faq{border-top:1px solid}h2{margin-top:22px}#faqSearch{max-width:560px;border-radius:40px;padding:16px 24px;margin:0 0 16px;background:#fffdf6}.tabs,.go{display:flex;flex-wrap:wrap;gap:8px}button{margin:0;background:transparent;color:#171715;border:1px solid;padding:12px 18px}button[aria-pressed=true]{background:#171715;color:#fff}button:hover{background:#d4fb51;color:#171715;transform:none}
+.group{margin:26px 0}h3{font-size:26px;letter-spacing:-.04em;margin:0 0 14px}details{border-top:1px solid #bbb}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:bold clamp(19px,1.9vw,28px)/1.2 Arial;letter-spacing:-.035em;padding:20px 0}summary::-webkit-details-marker{display:none}summary:after{content:'+';color:#ce3715;transition:transform .2s}details[open] summary:after{transform:rotate(45deg)}details p{margin:0 0 22px;font-size:18px;max-width:68ch}
+@media(max-width:560px){button{padding:10px 14px;font-size:14px}}
+</style>

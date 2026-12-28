@@ -1,0 +1,19 @@
+---
+const checks=[
+['Who will actually work on my account?','Get names and roles. The person in the sales call is often not the person doing the work.'],
+['Who owns the ad accounts and data?','You should. The agency gets access, and your history stays if you leave.'],
+['What will you measure?','Listen for sales, bookings or qualified enquiries before you hear reach and impressions.'],
+['Can I see a report where something failed?','An honest one shows what was stopped, why, and what replaced it.'],
+['What is included, and what costs extra?','Ask about ad spend, shoots, revisions, landing pages, software and GST.'],
+['What happens after a lead arrives?','Good ads still lose money when nobody calls back.'],
+['How do we end the agreement?','Know the notice period and what gets handed over on the last day.']
+]
+---
+<section class="choose" id="choose"><div><small>BEFORE YOU HIRE ANYONE</small><h2>Looking for the best marketing agency in India?</h2><p>Every agency says it is the best. Put these seven questions to all of them, starting with us.</p>
+<a class="btn" href="#brief" data-text="Please answer the seven agency questions on your home page for my project. ">Ask us all seven ↗</a></div>
+<ol>{checks.map(([q,a])=><li><strong>{q}</strong><p>{a}</p></li>)}</ol></section>
+<style>
+.choose{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,6vw,96px);background:#b9d8ff;border-radius:24px;padding:5%;margin:4vw 0}.choose>div{position:sticky;top:32px;align-self:start}h2{font-size:clamp(36px,4.2vw,66px);margin:22px 0}.choose>div p{font-size:19px;margin:0 0 26px}
+ol{list-style:none;counter-reset:q;padding:0;margin:0}li{counter-increment:q;display:grid;grid-template-columns:52px 1fr;padding:22px 0;border-top:1px solid}li:first-child{border:0;padding-top:0}li:before{content:counter(q);font:italic 34px/1 Georgia,serif;grid-row:span 2}strong{font-size:clamp(20px,1.8vw,27px);letter-spacing:-.035em;line-height:1.15}li p{font-size:17px;margin:8px 0 0}
+@media(max-width:860px){.choose{grid-template-columns:1fr;padding:32px 18px}.choose>div{position:static}li{grid-template-columns:38px 1fr}}
+</style>

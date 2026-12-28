@@ -1,0 +1,60 @@
+---
+const fields=[
+['budget','Monthly ad budget','₹',50000,5000,1000000,5000],
+['cpl','Cost per enquiry','₹',250,20,5000,10],
+['fit','Enquiries that are a good fit','%',40,1,100,1],
+['close','Good-fit enquiries that buy','%',20,1,100,1],
+['value','Average sale value','₹',15000,100,500000,100]
+] as const
+---
+<section class="calc" id="calculator"><div class="head"><div><small>AD BUDGET CALCULATOR</small><h2>What would your<br/>ads need to do?</h2></div><p>Put in your own numbers. The example is made up, so change every line to match your business.</p></div>
+<div class="cols"><div class="inputs">{fields.map(([id,label,unit,value,min,max,step])=><div class="field"><label for={'c-'+id}>{label}</label><output id={'o-'+id}></output><input type="range" id={'c-'+id} data-unit={unit} value={value} min={min} max={max} step={step}/></div>)}</div>
+<div class="out" aria-live="polite">
+<div class="funnel">{[['Enquiries','leads'],['Good fit','good'],['Customers','customers']].map(([name,id])=><div><b id={'r-'+id}></b><i>{name}</i><div class="bar"><div id={'b-'+id}></div></div></div>)}</div>
+<dl><div><dt>Sales value</dt><dd id="r-sales"></dd></div><div><dt>Ad cost per customer</dt><dd id="r-cpa"></dd></div><div><dt>Sales per ₹1 of ads</dt><dd id="r-roas"></dd></div></dl>
+<p id="r-note"></p>
+<a class="btn" id="sendNumbers" href="#brief">Send these numbers with my brief ↗</a>
+</div></div>
+<p class="fine">This is arithmetic, not a forecast. It leaves out our fee, GST, returns and the cost of delivering your product.</p></section>
+<script>
+const $=(id:string)=>document.getElementById(id)!
+const get=(id:string)=>Number(($('c-'+id) as HTMLInputElement).value)
+const inr=(n:number)=>'₹'+Math.round(n).toLocaleString('en-IN')
+const count=(n:number)=>n<10&&n%1?n.toFixed(1):Math.round(n).toLocaleString('en-IN')
+const inputs=document.querySelectorAll<HTMLInputElement>('.calc input')
+function update(){
+ inputs.forEach(el=>{
+  const n=Number(el.value),text=el.dataset.unit==='₹'?inr(n):n+'%'
+  $(el.id.replace('c-','o-')).textContent=text
+  el.setAttribute('aria-valuetext',text)
+  el.style.setProperty('--at',(n-Number(el.min))/(Number(el.max)-Number(el.min))*100+'%')
+ })
+ const leads=get('budget')/get('cpl'),good=leads*get('fit')/100,customers=good*get('close')/100
+ const sales=customers*get('value'),cpa=get('budget')/customers
+ $('r-leads').textContent=count(leads)
+ $('r-good').textContent=count(good)
+ $('r-customers').textContent=count(customers)
+ $('b-leads').style.width='100%'
+ $('b-good').style.width=good/leads*100+'%'
+ $('b-customers').style.width=customers/leads*100+'%'
+ $('r-sales').textContent=inr(sales)
+ $('r-cpa').textContent=inr(cpa)
+ $('r-roas').textContent='₹'+(sales/get('budget')).toFixed(2)
+ $('r-note').textContent=cpa>=get('value')
+  ?'At these numbers each customer costs as much as the sale or more. Look at lead quality, follow-up or repeat orders before raising the budget.'
+  :'Compare the ad cost per customer with your profit on one sale. If it is lower, there is room to test.'
+}
+inputs.forEach(el=>el.oninput=update)
+update()
+$('sendNumbers').addEventListener('click',()=>document.dispatchEvent(new CustomEvent('tgv:brief',{detail:{text:'My numbers: '+inr(get('budget'))+' a month on ads, '+inr(get('cpl'))+' per enquiry, '+get('fit')+'% good fit, '+get('close')+'% of those buy, '+inr(get('value'))+' average sale.'}})))
+</script>
+<style>
+.calc{background:#d4fb51;border-radius:24px;padding:5%;margin:4vw 0}.head,.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(22px,5vw,76px);align-items:end}.cols{align-items:stretch}h2{margin:22px 0 34px}.head p{margin-bottom:34px;font-size:19px}
+.inputs{display:grid;gap:22px;align-content:space-between}.field{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline;font-size:18px}.field output{font-weight:bold;font-size:22px;font-variant-numeric:tabular-nums}
+input{grid-column:1/-1;appearance:none;height:28px;padding:0;margin:0;border:0;background:linear-gradient(90deg,#171715 var(--at,50%),#17171533 var(--at,50%)) center/100% 6px no-repeat;cursor:pointer}
+input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:#ff633c;border:3px solid #171715}input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#ff633c;border:3px solid #171715}input:focus-visible{outline:3px solid #9346ff;outline-offset:4px;border-radius:8px}
+.out{background:#171715;color:#fffbee;border-radius:20px;padding:clamp(22px,3vw,42px)}.funnel{display:grid;gap:16px}.funnel>div{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}.funnel b{font-size:clamp(30px,3.2vw,50px);letter-spacing:-.05em;line-height:1}.funnel i{font-style:normal}.bar{grid-column:1/-1;height:12px;margin-top:4px}.bar div{height:100%;min-width:4px;background:#d4fb51;border-radius:0 4px 4px 0;transition:width .3s}
+dl{margin:28px 0 0;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px;border-top:1px solid #66665f;padding-top:20px}dt{font-size:14px}dd{margin:4px 0 0;font-weight:bold;font-size:clamp(20px,1.9vw,28px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.out p{font-size:16px;margin:22px 0}.out .btn{background:#d4fb51;color:#171715}.out .btn:hover{background:#fffbee}.fine{font-size:14px;margin:22px 0 0;max-width:none}
+@media(max-width:860px){.head,.cols{grid-template-columns:1fr;gap:20px}.head{gap:0}.calc{padding:32px 18px}}@media(max-width:520px){dl{grid-template-columns:1fr}dl div{display:flex;justify-content:space-between;align-items:baseline}}
+</style>

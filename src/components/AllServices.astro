@@ -1,0 +1,31 @@
+---
+import {catalogue,groups} from '../data/catalogue'
+const icons:Record<string,string>={
+ Automation:'M10 14h12v10H10zM26 24h12v10H26zM22 19h10v5M26 29H16v-5',
+ Advertising:'M10 20v8h7l15 9V11l-15 9zM37 19q5 5 0 10',
+ 'Web & search':'M21 10a11 11 0 1 0 0 22a11 11 0 1 0 0-22M29 29l10 10',
+ Creative:'M8 13h32v22H8zM20 18l10 6-10 6z',
+ Brand:'M24 8l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z'
+}
+const core=['personal-branding','paid-social','google-ads']
+const items=[...core.map(slug=>catalogue.find((c:any)=>c.slug===slug)),...catalogue.filter((c:any)=>!core.includes(c.slug)),{slug:'workflow-automation',group:'Automation',name:'Workflow automation',question:'What does your team copy by hand every day?',url:'/services/workflow-automation/'}]
+---
+<section id="services"><small>EVERYTHING WE DO</small><h2>One team for the ad,<br/>the page and the reply.</h2>
+<div class="filters" role="group" aria-label="Filter services">{['All',...groups].map((g,i)=><button type="button" data-group={g} aria-pressed={i===0}>{g}</button>)}</div>
+<div class="list">{items.map((c:any)=><a href={c.url} data-group={c.group}><svg viewBox="0 0 48 48" aria-hidden="true"><path d={icons[c.group]} fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><strong>{c.name}</strong><p>{c.question}</p><b>Learn more ↗</b></a>)}</div>
+<div class="go"><a class="btn" href="/services/">Compare all services ↗</a><a class="btn ghost" href="#match">Help me choose ↑</a></div></section>
+<script>
+const filters=document.querySelectorAll<HTMLButtonElement>('#services .filters button')
+filters.forEach(b=>b.onclick=()=>{
+ filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+ document.querySelectorAll<HTMLElement>('#services .list a').forEach(a=>a.hidden=b.dataset.group!=='All'&&a.dataset.group!==b.dataset.group)
+})
+</script>
+<style>
+h2{margin-top:22px}.filters,.go{display:flex;flex-wrap:wrap;gap:8px}button{margin:0;background:transparent;color:#171715;border:1px solid;padding:12px 18px}button[aria-pressed=true]{background:#171715;color:#fff}button:hover{background:#d4fb51;color:#171715;transform:none}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin:28px 0}.list a{display:flex;flex-direction:column;border:1px solid;border-radius:18px;padding:22px}.list a[hidden]{display:none}svg{width:46px;height:46px;padding:7px;border-radius:12px;color:#171715}
+[data-group=Automation] svg{background:#d4fb51}[data-group=Advertising] svg{background:#ff794e}[data-group='Web & search'] svg{background:#b9d8ff}[data-group=Creative] svg{background:#cfc4ff}[data-group=Brand] svg{background:#ffd23f}
+strong{font-size:22px;line-height:1.1;letter-spacing:-.035em;margin:20px 0 8px}p{font-size:16px;margin:0 0 18px}.list b{margin-top:auto;font-size:15px}.list a:hover{background:#171715;color:#fffbee}
+@media(prefers-reduced-motion:no-preference){.list a{transition:background-color .2s,color .2s,transform .2s}.list a:hover{transform:translateY(-4px)}}
+@media(max-width:560px){.list{grid-template-columns:1fr 1fr;gap:8px}.list a{padding:14px}.list p{display:none}strong{font-size:17px;margin:14px 0}.list b{font-size:13px}button{padding:10px 14px;font-size:14px}}
+</style>
