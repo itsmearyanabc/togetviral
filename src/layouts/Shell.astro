@@ -1,6 +1,6 @@
 ---
 import Nav from "../components/Nav.astro"
-import Toran from "../components/art/Toran.astro"
+import Ribbon from "../components/art/Ribbon.astro"
 import Frieze from "../components/art/Frieze.astro"
 import {organisation,breadcrumbs} from '../data/entity'
 const {title,description,crumbs:trail,schema}=Astro.props
@@ -9,7 +9,7 @@ const site=new URL('/',Astro.site).href
 const crumbs=breadcrumbs(Astro.url.pathname,title,site,trail)
 ---
 <html lang="en-IN"><head><link rel="icon" href="/brand.svg"/><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{title} · To Get Viral</title><meta name="description" content={description}><link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={new URL(Astro.url.pathname,Astro.site)}/><meta property="og:image" content={new URL('/to-get-viral.png',Astro.site)}/><script type="application/ld+json" set:html={JSON.stringify(organisation(site))}/><meta property="og:locale" content="en_IN"/>{Astro.url.pathname.startsWith('/services/')&&<script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Service',name:title,description,url:new URL(Astro.url.pathname,Astro.site).href,provider:{'@id':site+'#organization'},areaServed:{'@type':'Country',name:'India'}})}/>}{crumbs&&<script type="application/ld+json" set:html={JSON.stringify(crumbs)}/>}{schema&&<script type="application/ld+json" set:html={JSON.stringify(schema)}/>}<meta name="twitter:card" content="summary_large_image"/></head>
-<body><Nav/><Toran/><main id="main" tabindex="-1"><slot/></main><Frieze/><button type="button" id="motion" aria-label="Pause motion" title="Pause motion">Ⅱ</button><footer><div><strong>To Get Viral<span>✳</span></strong><small>© 2026 To Get Viral</small></div><div><b>Agency</b><a href="/services/">All services</a><a href="/work/">Our work</a><a href="/founders/">Founders</a><a href="/services/personal-branding/">Personal branding</a><a href="/services/video-editing/">Video editing</a><a href="/services/youtube-video-editing/">YouTube editing</a><a href="/services/paid-social/">Meta Ads</a><a href="/services/google-ads/">Google Ads</a><a href="/services/lead-generation/">Lead generation</a><a href="/services/appointment-setting/">Booked calls</a><a href="/services/web-development/">Web design</a><a href="/services/workflow-automation/">Automation</a><a href="/about/">About us</a><a href="/#brief">Start a project</a></div><div><b>Resources</b><a href="/cost/">Budget guides</a><a href="/leads/">Leads by industry</a><a href="/answers/">Answers</a><a href="/worldwide/">Worldwide</a><a href="/guides/">Campaign library</a><a href="/#calculator">Ad budget calculator</a><a href="/#compare">Meta vs Google Ads</a><a href="/#roadmap">First 90 days</a><a href="/#markets">India examples</a><a href="/#faq">FAQs</a></div><div><b>Information</b><a href="/privacy/">Privacy policy</a><a href="/sitemap/">Sitemap</a><a href="/sitemap-index.xml">XML sitemap</a></div></footer><script>
+<body><Ribbon/><Nav/><main id="main" tabindex="-1"><slot/></main><Frieze/><button type="button" id="motion" aria-label="Pause motion" title="Pause motion">Ⅱ</button><footer><div><strong>To Get Viral<span>✳</span></strong><small>© 2026 To Get Viral</small></div><div><b>Agency</b><a href="/about/">About us</a><a href="/work/">Our work</a><a href="/founders/">Founders</a><a href="/worldwide/">Worldwide</a><a href="/services/">All services</a><details><summary>Main services</summary><a href="/services/personal-branding/">Personal branding</a><a href="/services/video-editing/">Video editing</a><a href="/services/youtube-video-editing/">YouTube editing</a><a href="/services/paid-social/">Meta Ads</a><a href="/services/google-ads/">Google Ads</a><a href="/services/lead-generation/">Lead generation</a><a href="/services/appointment-setting/">Booked calls</a><a href="/services/web-development/">Web design</a><a href="/services/workflow-automation/">Automation</a></details><a href="/#brief">Start a project</a></div><div><b>Resources</b><a href="/cost/">Budget guides</a><a href="/leads/">Leads by industry</a><a href="/answers/">Answers</a><a href="/guides/">Campaign library</a><a href="/#calculator">Ad budget calculator</a><a href="/#compare">Meta vs Google Ads</a><a href="/#roadmap">First 90 days</a><a href="/#markets">India examples</a><a href="/#faq">FAQs</a></div><div><b>Information</b><a href="/privacy/">Privacy policy</a><a href="/sitemap/">Sitemap</a><a href="/sitemap-index.xml">XML sitemap</a></div></footer><script>
 const toggle=document.querySelector<HTMLButtonElement>('#motion')!
 const motion=matchMedia('(prefers-reduced-motion: no-preference)')
 const still=(on:boolean)=>{document.body.classList.toggle('paused',on);toggle.textContent=on?'▶':'Ⅱ';toggle.title=on?'Resume motion':'Pause motion';toggle.setAttribute('aria-label',toggle.title)}
@@ -18,7 +18,7 @@ toggle.onclick=()=>{const on=!document.body.classList.contains('paused');still(o
 if(motion.matches&&'IntersectionObserver' in window){
  // Artwork rests while it is off screen, so long pages stay smooth.
  const rest=new IntersectionObserver(list=>list.forEach(e=>e.target.classList.toggle('rest',!e.isIntersecting)),{rootMargin:'120px'})
- document.querySelectorAll('.toran,.frieze,.petals,.rangoli,.peacock,.pillarArt,.poster,.lf svg,.belt,main .block,.grid4 a,.cards a').forEach(el=>rest.observe(el))
+ document.querySelectorAll('.ribbon,.world,.frieze,.rangoli,.peacock,.pillarArt,.poster,.lf svg,.belt,main .block,.grid4 a,.cards a').forEach(el=>rest.observe(el))
  const seen=new IntersectionObserver(entries=>{let n=0;entries.forEach(e=>{
   if(!e.isIntersecting)return
   seen.unobserve(e.target)
@@ -27,6 +27,20 @@ if(motion.matches&&'IntersectionObserver' in window){
  })},{rootMargin:'0px 0px -6% 0px'})
  document.querySelectorAll('main section:not(:first-of-type)>:not(article,table,script,style),main :is(.cards,.list,.grid4,.inc,.block ul,.next div)>*,main article').forEach(el=>{if(!el.closest('[hidden]'))seen.observe(el)})
 }
+// A link to something inside a closed foldout opens it first.
+const unfold=(hash:string)=>{
+ let el:HTMLElement|null=null
+ try{el=document.getElementById(decodeURIComponent(hash.slice(1)))}catch{}
+ let changed=false
+ for(let d=el?.closest('details');d;d=d.parentElement?.closest('details'))if(!d.open){d.open=true;changed=true}
+ if(changed)setTimeout(()=>(el!.closest('details.fold')||el!).scrollIntoView({behavior:'instant'}),450)
+ return changed
+}
+if(location.hash)unfold(location.hash)
+addEventListener('hashchange',()=>unfold(location.hash))
+document.addEventListener('click',e=>{const a=(e.target as Element).closest?.<HTMLAnchorElement>('a[href*="#"]');if(a&&a.pathname===location.pathname&&a.hash&&unfold(a.hash)){e.preventDefault();history.pushState(null,'',a.hash)}})
+// Opening one foldout closes its neighbour, so keep the opened heading in view.
+document.querySelectorAll<HTMLDetailsElement>('details.fold[name]').forEach(d=>d.querySelector('summary')!.addEventListener('click',()=>{if(!d.open)setTimeout(()=>{if(d.getBoundingClientRect().top<0)d.scrollIntoView()},400)}))
 try {
  const path=location.pathname
  const key='tgv-entry'
@@ -54,6 +68,10 @@ body{--print:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 .rest,.rest *,.rest:before,.rest:after{animation-play-state:paused!important}
 body.paused *,body.paused *:before,body.paused *:after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){#motion{display:none}*,*:before,*:after{animation:none!important;transition:none!important}}
+html{overflow-x:clip}
+.fold{border-top:1px solid}.fold>summary{list-style:none;display:flex;align-items:center;gap:clamp(12px,1.8vw,26px);padding:20px 0;cursor:pointer}.fold>summary::-webkit-details-marker{display:none}.fold>summary:after{content:'+';flex:none;width:42px;height:42px;border-radius:50%;border:2px solid;display:grid;place-items:center;font:bold 24px/1 Arial;transition:transform .3s,background-color .2s}.fold[open]>summary:after{transform:rotate(45deg);background:#d4fb51;color:#171715}.fold>summary:hover:after{background:#ffb020;color:#171715}.fold>summary:focus-visible,footer summary:focus-visible{outline:3px solid #9346ff;outline-offset:4px;border-radius:8px}
+footer details{display:block}footer summary{cursor:pointer}footer details a{display:block;padding:12px 0 0 14px}
+@media(prefers-reduced-motion:no-preference){:root{interpolate-size:allow-keywords}.fold::details-content{height:0;overflow:clip;transition:height .35s ease,content-visibility .35s allow-discrete}.fold[open]::details-content{height:auto}}
 </style>
 <style is:global>
 .tgv-chat{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:9px;background:#104836;color:white;border:2px solid white;padding:14px 19px;font:700 15px Arial;border-radius:40px;box-shadow:0 5px 24px #112c2533;text-decoration:none;transition:transform .2s}

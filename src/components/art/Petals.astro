@@ -1,6 +1,0 @@
-<div class="petals" aria-hidden="true">{Array.from({length:14},(_,i)=><i style={`left:${(i*37+6)%98}%;--d:${-(i*1.7).toFixed(1)}s;--t:${11+i%5*2}s;--s:${.7+i%4*.2};background:${['#ffb020','#ff7a1a','#f48fb1','#ff633c'][i%4]}`}/>)}</div>
-<style>
-.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}i{position:absolute;top:-24px;width:13px;height:18px;border-radius:80% 10% 80% 20%;opacity:0}
-@media(prefers-reduced-motion:no-preference){i{animation:petal var(--t) var(--d) linear infinite}}
-@keyframes petal{0%{transform:translate(0,0) rotate(0) scale(var(--s));opacity:0}8%{opacity:.75}50%{transform:translate(38px,340px) rotate(200deg) scale(var(--s))}85%{opacity:.6}100%{transform:translate(-14px,720px) rotate(420deg) scale(var(--s));opacity:0}}
-</style>

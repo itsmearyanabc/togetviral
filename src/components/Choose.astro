@@ -11,9 +11,9 @@ const checks=[
 ---
 <section class="choose" id="choose"><div><small>BEFORE YOU HIRE ANYONE</small><h2>Looking for the best marketing agency in India?</h2><p>Every agency says it is the best. Put these seven questions to all of them, starting with us.</p>
 <a class="btn" href="#brief" data-text="Please answer the seven agency questions on your home page for my project. ">Ask us all seven ↗</a></div>
-<ol>{checks.map(([q,a])=><li><strong>{q}</strong><p>{a}</p></li>)}</ol></section>
+<div class="qs">{checks.map(([q,a],i)=><details class="fold" name="checks" open={i===0}><summary><h3>{q}</h3></summary><p>{a}</p></details>)}</div></section>
 <style>
-.choose{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,6vw,96px);background:#b9d8ff;border-radius:24px;padding:5%;margin:4vw 0}.choose>div{position:sticky;top:32px;align-self:start}h2{font-size:clamp(36px,4.2vw,66px);margin:22px 0}.choose>div p{font-size:19px;margin:0 0 26px}
-ol{list-style:none;counter-reset:q;padding:0;margin:0}li{counter-increment:q;display:grid;grid-template-columns:52px 1fr;padding:22px 0;border-top:1px solid}li:first-child{border:0;padding-top:0}li:before{content:counter(q);font:italic 34px/1 Georgia,serif;grid-row:span 2}strong{font-size:clamp(20px,1.8vw,27px);letter-spacing:-.035em;line-height:1.15}li p{font-size:17px;margin:8px 0 0}
-@media(max-width:860px){.choose{grid-template-columns:1fr;padding:32px 18px}.choose>div{position:static}li{grid-template-columns:38px 1fr}}
+.choose{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,6vw,96px);background:#b9d8ff;border-radius:24px;padding:5%;margin:4vw 0}.choose>div:first-child{position:sticky;top:32px;align-self:start}h2{font-size:clamp(36px,4.2vw,66px);margin:22px 0}.choose>div:first-child p{font-size:19px;margin:0 0 26px}
+.qs h3{font-size:clamp(20px,1.9vw,28px);letter-spacing:-.035em;line-height:1.15;margin:0;flex:1;min-width:0}.qs p{font-size:18px;margin:0 0 22px}.qs .fold:first-child{border:0}
+@media(max-width:860px){.choose{grid-template-columns:1fr;padding:32px 18px}.choose>div:first-child{position:static}}
 </style>

@@ -1,7 +1,6 @@
 ---
 import Shell from '../../layouts/Shell.astro'
 import Rangoli from '../../components/art/Rangoli.astro'
-import Petals from '../../components/art/Petals.astro'
 import LeadFunnel from '../../components/LeadFunnel.astro'
 import {pages,hubs,sources,updated,pathOf,findPage,type Page} from '../../data/pages'
 import {catalogue} from '../../data/catalogue'
@@ -17,7 +16,7 @@ const org={'@id':new URL('/',Astro.site).href+'#organization'}
 const schema=p.hub==='worldwide'?{'@context':'https://schema.org','@type':'Service',name:p.title,description:p.answer,url,provider:org,areaServed:{'@type':'Country',name:p.name.replace(' and Dubai','')}}:{'@context':'https://schema.org','@type':'Article',headline:p.heading,description:p.description,url,dateModified:updated,datePublished:updated,author:org,publisher:org}
 ---
 <Shell title={p.title} description={p.description} crumbs={[[hub.name,`/${p.hub}/`],[p.name,pathOf(p)]]} schema={schema}>
-<section class="top"><Petals/><div><small><a href={`/${p.hub}/`}>{hub.tag}</a>　/　{p.name}</small><h1>{p.heading}</h1>
+<section class="top"><div><small><a href={`/${p.hub}/`}>{hub.tag}</a>　/　{p.name}</small><h1>{p.heading}</h1>
 <p class="answer">{p.answer}</p><div class="go"><a class="btn" href={ask}>{p.hub==='cost'?'Get a private quote':'Talk to us about this'} ↗</a><a class="btn ghost" href={p.table?'#numbers':'#detail'}>{p.table?'See the numbers':'Read more'} ↓</a></div></div>
 <Rangoli seed={seed}/></section>
 {p.facts&&<section class="facts"><h2>At a glance</h2><dl>{p.facts.map(([k,v])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>}

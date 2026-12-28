@@ -1,0 +1,22 @@
+---
+import Matcher from './Matcher.astro'
+import LeadFunnel from './LeadFunnel.astro'
+import Calculator from './Calculator.astro'
+import Compare from './Compare.astro'
+import Report from './Report.astro'
+import Flow from './Flow.astro'
+const tools:[string,string,any,string?][]=[
+ ['Find the right service','Pick a goal and see where to start.',Matcher],
+ ['Plan your booked calls','See how many enquiries a full calendar needs.',LeadFunnel,'planner'],
+ ['Work out your ad budget','Change the numbers and watch the result.',Calculator],
+ ['Compare Meta Ads, Google Ads and branding','What each one is good at, side by side.',Compare],
+ ['Read a sample report','Why the cheapest lead can cost the most.',Report],
+ ['Watch an automation run','Follow one enquiry from form to follow-up.',Flow]
+]
+---
+<section id="tools"><small>FREE TOOLS</small><h2>Try it before<br/>you talk to us.</h2>
+<div class="stack">{tools.map(([name,text,Tool,id])=><details class="fold" name="tools" id={id}><summary><h3>{name}</h3><b>{text}</b></summary>{id==='planner'?<Tool home/>:<Tool/>}</details>)}</div></section>
+<style>
+h2{margin-top:22px}.stack{border-bottom:1px solid;margin-top:30px}h3{font-size:clamp(22px,2.5vw,38px);margin:0;line-height:1.05}summary b{margin-left:auto;font-weight:normal;font-size:17px;text-align:right}.stack :global(details>section){margin-top:8px}details{scroll-margin-top:16px}
+@media(max-width:900px){summary b{display:none}h3{flex:1;min-width:0}}
+</style>

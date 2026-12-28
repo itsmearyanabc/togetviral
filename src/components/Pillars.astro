@@ -2,19 +2,17 @@
 import {pillars} from '../data/pillars'
 import PillarArt from './PillarArt.astro'
 ---
-<section class="intro" id="core"><small>WHAT WE’RE HIRED FOR MOST</small><h2>Six ways to<br/><em>get customers.</em></h2>
-<p>Build a name people trust, make videos they finish, run ads that reach them, book the calls and give them a website worth visiting. Choose one or combine them.</p></section>
-{pillars.map((p,i)=><section class:list={['pillar',{flip:i%2}]} id={p.id}>
-<PillarArt id={p.id}/>
-<div class="copy"><small>{p.label}</small><h2>{p.claim}</h2><p>{p.intro}</p>
+<section id="core"><small>WHAT WE DO</small><h2>Six ways to<br/><em>get customers.</em></h2><p>Open one to see what is included.</p>
+<div class="stack">{pillars.map((p,i)=><details class="fold pillar" name="core" id={p.id} open={i===0}><summary><i>{String(i+1).padStart(2,'0')}</i><h3>{p.name}</h3><span>{p.claim}</span></summary>
+<div class="body"><PillarArt id={p.id}/>
+<div class="copy"><p>{p.intro}</p>
 <ul>{p.included.map(([title,text])=><li><strong>{title}</strong>{text}</li>)}</ul>
-<div class="go"><a class="btn" href={'/services/'+p.slug+'/'}>Explore {p.name.replace(/^(Personal|Video|Web|Lead)/,w=>w.toLowerCase())} ↗</a><a class="btn ghost" href="#brief" data-brief={p.slug}>Get a quote ↗</a></div></div>
-</section>)}
+<div class="go"><a class="btn" href={'/services/'+p.slug+'/'}>Explore {p.name.replace(/^(Personal|Video|Web|Lead)/,w=>w.toLowerCase())} ↗</a><a class="btn ghost" href="#brief" data-brief={p.slug}>Get a quote ↗</a></div></div></div>
+</details>)}</div></section>
 <style>
-em{font:italic 1.03em Georgia,serif;color:#ce3715;letter-spacing:-.07em}.intro{padding-bottom:2vw}h2{margin-top:22px}
-.pillar{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(26px,3.4vw,52px) 0;scroll-margin-top:20px}.flip .copy{order:-1}
-.copy h2{font-size:clamp(38px,4.6vw,72px);margin-bottom:20px}.copy>p{font-size:clamp(17px,1.4vw,21px)}
-ul{list-style:none;padding:0;margin:30px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}li{font-size:16px;line-height:1.45;border-top:2px solid;padding-top:12px}li strong{display:block;font-size:19px;letter-spacing:-.02em;margin-bottom:4px}
-.go{display:flex;flex-wrap:wrap;gap:10px}
-@media(max-width:900px){.pillar{grid-template-columns:1fr}.flip .copy{order:0}}@media(max-width:520px){ul{grid-template-columns:1fr;gap:14px}}
+em{font:italic 1.03em Georgia,serif;color:#ce3715;letter-spacing:-.07em}h2{margin-top:22px}.stack{margin-top:34px;border-bottom:1px solid}
+.pillar{scroll-margin-top:16px}i{font:italic clamp(20px,2vw,30px) Georgia,serif;color:#ce3715;width:2em;flex:none}h3{font-size:clamp(26px,3.5vw,54px);margin:0;flex:none}summary span{color:#4b4a44;font-size:18px;line-height:1.3;margin-left:auto;text-align:right;max-width:26ch}
+.body{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(22px,4vw,60px);align-items:center;padding:8px 0 38px}.copy p{font-size:19px;margin-top:0}
+ul{list-style:none;padding:0;margin:22px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px}li{font-size:16px;line-height:1.4;border-top:2px solid;padding-top:10px}li strong{display:block;font-size:18px;margin-bottom:4px}.go{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}.body>:global(:first-child){max-width:420px}summary span{display:none}h3{flex:1;min-width:0}ul{grid-template-columns:1fr 1fr}}@media(max-width:480px){ul{gap:14px}li{font-size:15px}}
 </style>

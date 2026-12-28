@@ -116,3 +116,19 @@ Track it monthly. Ask Gemini, ChatGPT and Perplexity the same ten buyer question
 5. Check volume for the phrases above, then write one page each for the best two audiences, such as personal branding for doctors. Each needs its own examples.
 6. Only build a city page where there is delivery evidence. Autocomplete shows demand for Delhi, Mumbai, Noida, Gurgaon, Bangalore, Chennai and Ahmedabad.
 7. Compare 28-day periods in Search Console by query, page and qualified enquiries.
+
+## Page structure, 28 December 2026
+The order follows armedias.com. The design and wording are ours.
+
+1. Headline, dates and service strip
+2. Six main services, as foldouts
+3. Every service by type, as foldouts
+4. Industries, with eight showing
+5. Seven questions to ask an agency
+6. World map with one card per country
+7. First 90 days
+8. Six free tools, as foldouts
+9. Budget guides, how we work, campaign library
+10. FAQs and the enquiry form
+
+Text inside foldouts stays in the page code, so search engines can read it.
