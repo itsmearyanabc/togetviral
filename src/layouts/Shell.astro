@@ -16,11 +16,14 @@ const still=(on:boolean)=>{document.body.classList.toggle('paused',on);toggle.te
 try{if(localStorage.getItem('tgv-motion')==='off')still(true)}catch{}
 toggle.onclick=()=>{const on=!document.body.classList.contains('paused');still(on);try{localStorage.setItem('tgv-motion',on?'off':'on')}catch{}}
 if(motion.matches&&'IntersectionObserver' in window){
+ // Artwork rests while it is off screen, so long pages stay smooth.
+ const rest=new IntersectionObserver(list=>list.forEach(e=>e.target.classList.toggle('rest',!e.isIntersecting)),{rootMargin:'120px'})
+ document.querySelectorAll('.toran,.frieze,.petals,.rangoli,.peacock,.pillarArt,.poster,.lf svg,.belt,main .block,.grid4 a,.cards a').forEach(el=>rest.observe(el))
  const seen=new IntersectionObserver(entries=>{let n=0;entries.forEach(e=>{
   if(!e.isIntersecting)return
   seen.unobserve(e.target)
   if(document.body.classList.contains('paused'))return
-  e.target.animate([{opacity:.15,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:560,delay:Math.min(n++,8)*55,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'})
+  e.target.animate([{opacity:.6,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:420,delay:Math.min(n++,6)*40,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'})
  })},{rootMargin:'0px 0px -6% 0px'})
  document.querySelectorAll('main section:not(:first-of-type)>:not(article,table,script,style),main :is(.cards,.list,.grid4,.inc,.block ul,.next div)>*,main article').forEach(el=>{if(!el.closest('[hidden]'))seen.observe(el)})
 }
@@ -48,6 +51,7 @@ footer{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;align-items:start;padd
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{--print:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16'%3E%3Crect width='32' height='16' fill='%237a1f3d'/%3E%3Cpath d='M0 16L8 3l8 13zM16 16l8-13 8 13z' fill='%23ffb020'/%3E%3Cpath d='M4.500 16L8 10l3.500 6zM20.500 16l3.500-6 3.500 6z' fill='%23ff633c'/%3E%3Cg fill='%23fff1cf'%3E%3Ccircle cy='5' r='2'/%3E%3Ccircle cx='16' cy='5' r='2'/%3E%3Ccircle cx='32' cy='5' r='2'/%3E%3C/g%3E%3C/svg%3E")}@keyframes print{to{background-position:32px 0}}
 #motion{position:fixed;left:10px;width:44px;height:44px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:19;margin:0;font:bold 14px Arial;padding:0;border:2px solid #fff;opacity:.92}@media(max-width:740px){body:has(input:focus,textarea:focus) #motion{display:none}}
+.rest,.rest *,.rest:before,.rest:after{animation-play-state:paused!important}
 body.paused *,body.paused *:before,body.paused *:after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){#motion{display:none}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>

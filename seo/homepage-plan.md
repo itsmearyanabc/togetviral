@@ -26,6 +26,8 @@ Google Trends, India, web search, past 12 months, read on 28 December 2026. Ever
 | meta ads agency | 10 | An agency |
 | personal branding agency | Under 5 | An agency. Few searches, clear intent |
 
+A later comparison gave these figures on the same scale: cost per lead 40, sales funnel 25, lead generation company 25, lead generation agency 20.
+
 What this changed: the home page now leads with "digital marketing agency in India", and the video page says "company" because buyers type it more often than "agency".
 
 ## Which page owns which search
@@ -44,8 +46,17 @@ What this changed: the home page now leads with "digital marketing agency in Ind
 | Reels editing | instagram reels editing service, reels editing charges in india, how much does reel editing cost | /services/short-form-video/ | Video FAQ |
 | Long-form editing | youtube video editing services india, youtube video editing charges in india, podcast video editing agency, long form video editing price | /services/youtube-video-editing/ | Video FAQ |
 | Web design | website design company in india, web development company in india, best web design company in india | /services/web-development/ | Web design panel |
-| Website cost | website development cost in india, how much does a website cost in india, shopify website development cost in india | /services/web-development/ | Web design FAQ |
-| Leads and automation | lead generation agency india, whatsapp automation services, whatsapp automation price | /services/lead-follow-up/, /services/whatsapp-automation/ | Workflow demo |
+| Website cost | website development cost in india, how much does a website cost in india, shopify website development cost in india | /cost/website/ | Web design FAQ |
+| Lead generation | lead generation agency india, lead generation company in india, lead generation services in india, qualified leads | /services/lead-generation/ | Lead generation panel, planner |
+| Funnels | lead funnel, lead funnel example, sales funnel stages | /answers/lead-funnel/, /services/sales-funnels/ | Planner |
+| Booked calls | appointment setting services in india, appointment setting companies in india | /services/appointment-setting/ | Planner |
+| Cost per lead | cost per lead in india, average cost per lead by industry in india, meta ads cost per lead in india | /cost/lead-generation/ | Budget cards |
+| Ad budgets | minimum budget for meta ads in india, minimum budget for google ads in india, meta ads charges in india | /cost/meta-ads/, /cost/google-ads/ | Budget cards |
+| Prices | reels editing charges in india, personal branding cost in india, website development cost in india, digital marketing agency charges in india | /cost/ guides | Budget cards |
+| Small business budget | marketing budget for small business, digital marketing budget example | /cost/marketing-budget/ | Budget cards |
+| Leads by industry | how to get leads for real estate, interior design, insurance, home loan, solar, travel agency | /leads/ guides | Footer |
+| Countries | digital marketing agency in riyadh, lead generation company in dubai, outsource video editing india | /worldwide/ pages | Worldwide panel |
+| Leads and automation | whatsapp automation services, whatsapp automation price | /services/lead-follow-up/, /services/whatsapp-automation/ | Workflow demo |
 | Agency fees | marketing agency charges in india, marketing agency cost per month | / | FAQ |
 
 Leave out "meta ads manager login", "meta ads manager download" and "google ads certification". Those people want the tool or a course.
