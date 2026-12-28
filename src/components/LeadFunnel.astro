@@ -1,0 +1,53 @@
+---
+// Works backwards from the number of booked calls someone wants.
+const {currency='₹',cpl=300,heading='How many leads does a full calendar need?',home=false}=Astro.props
+const fields=[['calls','Booked calls you want each month','',20,1,200,1],['fit','Enquiries that are a good fit','%',40,5,100,1],['book','Good-fit people who book','%',50,5,100,1],['cpl','Cost per enquiry',currency,cpl,Math.max(1,Math.round(cpl/30)),cpl*10,Math.max(1,Math.round(cpl/30))]] as const
+---
+<section class="lf" data-funnel data-currency={currency} data-home={home?'1':undefined}><div class="top"><div><small>LEAD FUNNEL PLANNER</small><h2>{heading}</h2></div><p>Start with the calls you want, then see what has to happen before them. The example numbers are made up. Replace them with yours.</p></div>
+<div class="cols"><div class="ins">{fields.map(([id,label,unit,value,min,max,step])=><label><span>{label}</span><output data-o={id}></output><input type="range" data-i={id} data-unit={unit} value={value} min={min} max={max} step={step}/></label>)}</div>
+<div class="pic"><svg viewBox="0 0 420 380" aria-hidden="true"><g stroke="#171715" stroke-width="4" stroke-linejoin="round">
+{Array.from({length:12},(_,i)=><circle class="drop" cx={70+(i*67)%280} cy="22" r="8" fill={['#ffb020','#ff633c','#c2185b','#0b7a75'][i%4]} style={`--d:${-i*.42}s;--x:${(210-(70+(i*67)%280))*.82}px`}/>)}
+<path d="M30 60H390L344 142H76Z" fill="#ff794e"/><path d="M80 152H340L300 232H120Z" fill="#ffb020"/><path d="M124 242H296L262 318H158Z" fill="#d4fb51"/></g>
+<g class="ring"><circle cx="210" cy="346" r="26" fill="#0b7a75" stroke="#171715" stroke-width="4"/><path d="M200 335c-4 3-4 7-2 12 4 8 10 14 18 17 5 1 8 0 10-3l-7-7-5 3c-4-2-6-4-8-8l3-5z" fill="#fffbee"/></g>
+<g text-anchor="middle" font-family="Arial" fill="#171715"><text x="210" y="98" font-size="31" font-weight="700" data-t="leads"></text><text x="210" y="123" font-size="16">enquiries</text><text x="210" y="190" font-size="31" font-weight="700" data-t="good"></text><text x="210" y="215" font-size="16">good fit</text><text x="210" y="278" font-size="31" font-weight="700" data-t="calls"></text><text x="210" y="301" font-size="16">booked calls</text></g></svg></div>
+<div class="sum" aria-live="polite"><p><b data-r="leads"></b> enquiries a month</p><p><b data-r="spend"></b> in ad spend</p><p><b data-r="cost"></b> in ads per booked call</p><p class="tip" data-r="tip"></p><a class="btn" data-go href="/?interest=lead-generation#brief">Plan this with us ↗</a></div></div>
+<p class="fine">Arithmetic, not a promise. It leaves out our fee, tax and people who book but do not turn up.</p></section>
+<script>
+document.querySelectorAll<HTMLElement>('[data-funnel]').forEach(box=>{
+ const cur=box.dataset.currency!
+ const money=(n:number)=>cur+(cur.length>1?' ':'')+Math.round(n).toLocaleString(cur==='₹'?'en-IN':'en-GB')
+ const num=(n:number)=>Math.ceil(n).toLocaleString(cur==='₹'?'en-IN':'en-GB')
+ const inputs=[...box.querySelectorAll<HTMLInputElement>('[data-i]')]
+ const set=(attr:string,key:string,text:string)=>box.querySelectorAll(`[data-${attr}=${key}]`).forEach(e=>e.textContent=text)
+ let note=''
+ const update=()=>{
+  const v:Record<string,number>={}
+  inputs.forEach(el=>{
+   const n=v[el.dataset.i!]=Number(el.value),u=el.dataset.unit!
+   const text=u==='%'?n+'%':u?money(n):String(n)
+   set('o',el.dataset.i!,text)
+   el.setAttribute('aria-valuetext',text)
+   el.style.setProperty('--at',(n-Number(el.min))/(Number(el.max)-Number(el.min))*100+'%')
+  })
+  const good=v.calls/(v.book/100),leads=good/(v.fit/100),spend=leads*v.cpl
+  set('t','leads',num(leads));set('t','good',num(good));set('t','calls',num(v.calls))
+  set('r','leads',num(leads));set('r','spend',money(spend));set('r','cost',money(spend/v.calls))
+  set('r','tip',v.fit<30?'Most enquiries here are a poor fit. Tighten the targeting and form before you add budget.':v.book<35?'Good people are not booking. Reply faster and offer two clear time slots.':'Your next gain is likely to come from faster replies and fewer no-shows.')
+  note=`I want ${v.calls} booked calls a month. ${v.fit}% good fit, ${v.book}% book, ${money(v.cpl)} per enquiry.`
+  box.querySelector<HTMLAnchorElement>('[data-go]')!.href=box.dataset.home?'#brief':'/?interest=lead-generation&situation='+encodeURIComponent(note)+'#brief'
+ }
+ inputs.forEach(el=>el.oninput=update)
+ update()
+ box.querySelector('[data-go]')!.addEventListener('click',()=>{if(box.dataset.home)document.dispatchEvent(new CustomEvent('tgv:brief',{detail:{interest:'lead-generation',text:note}}))})
+})
+</script>
+<style>
+.lf{background:#26307a;color:#fff6e4;border-radius:24px;padding:5%;margin:4vw 0}.top{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;align-items:end}h2{margin:22px 0 0}.top p{margin:0;font-size:18px}
+.cols{display:grid;grid-template-columns:1.05fr 1fr .85fr;gap:clamp(20px,3vw,48px);align-items:center;margin-top:36px}.ins{display:grid;gap:20px}label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:17px;align-items:baseline}label span{color:inherit}output{font-weight:bold;font-size:22px;font-variant-numeric:tabular-nums}
+input{grid-column:1/-1;appearance:none;height:28px;padding:0;margin:0;border:0;background:linear-gradient(90deg,#ffb020 var(--at,50%),#ffffff3d var(--at,50%)) center/100% 6px no-repeat;cursor:pointer}input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:#ff633c;border:3px solid #fff6e4}input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#ff633c;border:3px solid #fff6e4}input:focus-visible{outline:3px solid #ffb020;outline-offset:4px;border-radius:8px}
+svg{display:block;width:100%;max-width:420px;margin:auto}.sum p{margin:0 0 14px;font-size:17px;line-height:1.3}.sum b{display:block;font-size:clamp(28px,2.9vw,44px);letter-spacing:-.05em;line-height:1.05}.sum .tip{font-size:15px;border-top:1px solid #8f97cf;padding-top:14px}.sum .btn{background:#d4fb51;color:#171715}.sum .btn:hover{background:#fff6e4}.fine{font-size:14px;margin:26px 0 0;max-width:none}
+.drop{opacity:0}.ring{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){.drop{animation:fall 5s var(--d) linear infinite}.ring{animation:buzz 1.6s ease-in-out infinite}}
+@keyframes fall{0%{transform:translate(0,-20px);opacity:0}12%{opacity:1}80%{opacity:1}100%{transform:translate(var(--x),300px);opacity:0}}@keyframes buzz{0%,60%,100%{transform:rotate(0)}66%,78%{transform:rotate(-13deg)}72%,84%{transform:rotate(13deg)}}
+@media(max-width:1000px){.cols{grid-template-columns:1fr 1fr}.ins{grid-column:1/-1}}@media(max-width:740px){.top,.cols{grid-template-columns:1fr;gap:20px}.lf{padding:32px 18px}}
+</style>

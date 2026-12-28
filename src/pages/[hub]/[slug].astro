@@ -1,0 +1,43 @@
+---
+import Shell from '../../layouts/Shell.astro'
+import Rangoli from '../../components/art/Rangoli.astro'
+import Petals from '../../components/art/Petals.astro'
+import LeadFunnel from '../../components/LeadFunnel.astro'
+import {pages,hubs,sources,updated,pathOf,findPage,type Page} from '../../data/pages'
+import {catalogue} from '../../data/catalogue'
+import {pillars} from '../../data/pillars'
+export function getStaticPaths(){return pages.map((page,i)=>({params:{hub:page.hub,slug:page.slug},props:{page,seed:i+1}}))}
+const {page:p,seed}=Astro.props as {page:Page,seed:number}
+const hub=hubs[p.hub]
+const service=catalogue.find((c:any)=>c.slug===p.service)
+const ask='/?'+new URLSearchParams({interest:p.service||'',...(p.market?{market:p.market}:{})})+'#brief'
+const date=new Date(updated).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
+const url=new URL(pathOf(p),Astro.site).href
+const org={'@id':new URL('/',Astro.site).href+'#organization'}
+const schema=p.hub==='worldwide'?{'@context':'https://schema.org','@type':'Service',name:p.title,description:p.answer,url,provider:org,areaServed:{'@type':'Country',name:p.name.replace(' and Dubai','')}}:{'@context':'https://schema.org','@type':'Article',headline:p.heading,description:p.description,url,dateModified:updated,datePublished:updated,author:org,publisher:org}
+---
+<Shell title={p.title} description={p.description} crumbs={[[hub.name,`/${p.hub}/`],[p.name,pathOf(p)]]} schema={schema}>
+<section class="top"><Petals/><div><small><a href={`/${p.hub}/`}>{hub.tag}</a>　/　{p.name}</small><h1>{p.heading}</h1>
+<p class="answer">{p.answer}</p><div class="go"><a class="btn" href={ask}>{p.hub==='cost'?'Get a private quote':'Talk to us about this'} ↗</a><a class="btn ghost" href={p.table?'#numbers':'#detail'}>{p.table?'See the numbers':'Read more'} ↓</a></div></div>
+<Rangoli seed={seed}/></section>
+{p.facts&&<section class="facts"><h2>At a glance</h2><dl>{p.facts.map(([k,v])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>}
+{p.table&&<section id="numbers"><h2>{p.table.title}</h2><div class="scroll" tabindex="0" role="region" aria-label={p.table.title}><table><thead><tr>{p.table.head.map(h=><th scope="col">{h}</th>)}</tr></thead><tbody>{p.table.rows.map(([first,...rest])=><tr><th scope="row">{first}</th>{rest.map(c=><td>{c}</td>)}</tr>)}</tbody></table></div>
+{p.sources?.length&&<p class="note">These figures were published by other companies and checked on {date}. They are not our quotes, and the methods behind them differ. Sources are listed below.</p>}</section>}
+<div id="detail" class="blocks">{p.blocks.map(([title,items],i)=><section class:list={['block','tone'+i%4]}><h2>{title}</h2><ul>{items.map(x=>Array.isArray(x)?<li><strong>{x[0]}</strong>{x[1]}</li>:<li>{x}</li>)}</ul></section>)}</div>
+{p.funnel&&<LeadFunnel currency={p.currency} cpl={p.cpl}/>}
+{p.hub==='worldwide'&&<section><h2>What we can do for you</h2>{pillars.map(s=><a class="row" href={'/services/'+s.slug+'/'}>{s.name}<b>↗</b></a>)}</section>}
+<section class="qs"><small>QUESTIONS PEOPLE ASK</small><h2>{p.name} FAQs</h2>{p.faq.map(([q,a],i)=><details open={i===0}><summary>{q}</summary><p>{a}</p></details>)}</section>
+{(p.sources?.length||p.links)&&<section class="src"><h2>Sources</h2><ul>{p.sources?.map(k=><li><a href={sources[k][1]} rel="noopener">{sources[k][0]} ↗</a></li>)}{p.links?.map(([t,h])=><li><a href={h} rel="noopener">{t} ↗</a></li>)}</ul><p>Page checked on {date}.{p.hub==='worldwide'&&' This is general information, not legal advice. Confirm the current rules before you launch.'}</p></section>}
+<section class="next"><h2>Read next</h2><div>{service&&<a href={service.url}><small>SERVICE</small><strong>{service.name}</strong></a>}{p.related.map(k=>findPage(k)!).map(r=><a href={pathOf(r)}><small>{hubs[r.hub].tag}</small><strong>{r.name}</strong></a>)}</div></section>
+</Shell>
+<style>
+.top{position:relative;display:grid;grid-template-columns:1.6fr 1fr;gap:5vw;align-items:center;border-bottom:1px solid;padding:4vw 0 5vw}.top>div:nth-of-type(2),.top>:global(svg){position:relative;z-index:1}h1{font-size:clamp(38px,5.2vw,84px);letter-spacing:-.06em;line-height:.98;margin:24px 0}.answer{font-size:clamp(20px,1.75vw,27px);line-height:1.4;border-left:6px solid #ff633c;padding-left:20px;max-width:46ch}.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.top small a{text-decoration:underline;text-underline-offset:4px}
+h2{font-size:clamp(32px,3.8vw,60px);margin:0 0 26px}#numbers,.facts{scroll-margin-top:20px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:clamp(16px,1.35vw,20px);line-height:1.35}th,td{text-align:left;padding:17px 18px 17px 0;border-top:1px solid #bdbaae;vertical-align:top}thead th{border:0;font-size:15px}td{font-variant-numeric:tabular-nums}.note{font-size:16px;margin:22px 0 0}
+dl{margin:0}dl div{display:grid;grid-template-columns:minmax(130px,1fr) 3fr;gap:20px;padding:17px 0;border-top:1px solid #bdbaae;line-height:1.45}dt{font-weight:bold}dd{margin:0}
+.blocks{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:2vw 0 4vw;scroll-margin-top:20px}.block{position:relative;grid-column:span 2;border-radius:22px;padding:46px 26px 26px;overflow:hidden}.blocks:has(>:nth-child(4)) .block{grid-column:span 3}.block:before{content:'';position:absolute;inset:0 0 auto;height:18px;background:var(--print) 0 0/36px 18px}.tone0{background:#fff1cf}.tone1{background:#fbd3de}.tone2{background:#cfe9e2}.tone3{background:#dcdff6}.block h2{font-size:clamp(26px,2.4vw,38px);line-height:1.02;margin-bottom:18px}.block ul{list-style:none;margin:0;padding:0}.block li{border-top:1px solid #17171544;padding:13px 0;line-height:1.45;font-size:17px}.block li strong{display:block;font-size:19px;letter-spacing:-.02em;margin-bottom:2px}
+.row{font-size:clamp(22px,2.4vw,38px)}.qs{border-top:1px solid}.qs h2{margin-top:20px}details{border-top:1px solid #bbb;padding:20px 0}summary{cursor:pointer;font:bold clamp(19px,1.8vw,27px)/1.25 Arial;letter-spacing:-.03em}details p{margin:14px 0 0;font-size:18px;max-width:66ch}
+.src{padding:3vw 0}.src h2{font-size:26px;letter-spacing:-.04em;margin-bottom:12px}.src ul{padding-left:20px;margin:0 0 14px}.src li{padding:4px 0;font-size:16px}.src a{text-decoration:underline;text-underline-offset:3px}.src p{font-size:16px;margin:0}
+.next>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.next a{background:#171715;color:#fff6e4;border-radius:18px;padding:22px;display:grid;gap:26px}.next small{font-size:12px;color:#ffb020}.next strong{font-size:23px;letter-spacing:-.035em;line-height:1.08}.next a:hover{background:#ce3715}.next a:hover small{color:inherit}
+@media(prefers-reduced-motion:no-preference){.block:before{animation:print 5s linear infinite}.next a,.row{transition:transform .22s,background-color .22s,padding .22s}.next a:hover{transform:translateY(-5px)}.row:hover{padding-left:12px}}
+@media(max-width:900px){.block,.blocks:has(>:nth-child(4)) .block{grid-column:1/-1}}@media(max-width:740px){.top{grid-template-columns:1fr;gap:26px;padding:34px 0}.top>:global(svg){max-width:300px;justify-self:center}dl div{grid-template-columns:1fr;gap:4px}}
+</style>

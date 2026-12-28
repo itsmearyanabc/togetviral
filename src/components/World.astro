@@ -1,0 +1,13 @@
+---
+import Peacock from './art/Peacock.astro'
+import {countries} from '../data/countries'
+---
+<section class="world" id="worldwide"><div class="bird"><Peacock/></div><div><small>MADE IN INDIA</small><h2>Working<br/><em>worldwide.</em></h2>
+<p>We are based in India and work remotely with clients in other countries. Pick yours to see call times, ad rules and where we would start.</p>
+<div class="places"><a href="/#services">India ↗</a>{countries.map(c=><a href={'/worldwide/'+c.slug+'/'}>{c.name} ↗</a>)}</div>
+<a class="btn" href="/worldwide/">All countries ↗</a></div></section>
+<style>
+.world{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,5vw,80px);align-items:center;background:#7a1f3d;color:#fff6e4;border-radius:24px;padding:5%;margin:4vw 0}h2{margin:22px 0}em{font:italic 1.03em Georgia,serif;color:#ffb020;letter-spacing:-.07em}.bird{max-width:520px}
+.places{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}.places a{border:1.5px solid #e9b7a9;border-radius:40px;padding:11px 17px;font-weight:bold;font-size:16px}.places a:hover{background:#ffb020;color:#171715;border-color:#ffb020}.btn{background:#ffb020;color:#171715}.btn:hover{background:#fff6e4}
+@media(max-width:820px){.world{grid-template-columns:1fr;padding:32px 18px}}
+</style>

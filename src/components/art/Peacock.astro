@@ -1,0 +1,22 @@
+---
+// A peacock in the double-line, pattern-filled manner of Madhubani painting.
+const fan=Array.from({length:15},(_,i)=>-74+i*10.6)
+const fish=[[60,430],[440,430]]
+---
+<svg class="peacock" viewBox="0 0 500 500" role="img" aria-label="Illustration of a dancing peacock inspired by Madhubani folk painting">
+<rect width="500" height="500" rx="26" fill="#fff1cf"/><rect x="14" y="14" width="472" height="472" rx="18" fill="none" stroke="#7a1f3d" stroke-width="5"/><rect x="34" y="34" width="432" height="432" rx="10" fill="none" stroke="#7a1f3d" stroke-width="3"/>
+<g class="edge" fill="none" stroke-width="7"><rect x="24.5" y="24.5" width="451" height="451" rx="14" stroke="#ff633c" stroke-dasharray="11 11"/><rect x="24.5" y="24.5" width="451" height="451" rx="14" stroke="#0b7a75" stroke-dasharray="11 11" stroke-dashoffset="11"/></g>
+<g stroke="#171715" stroke-width="2.6" stroke-linejoin="round">
+{fan.map((r,i)=><g transform={`rotate(${r} 250 318)`}><g class="plume" style={`--d:${-i*.16}s`}><path d="M250 318C226 226 222 158 250 92C278 158 274 226 250 318Z" fill={i%2?'#0b7a75':'#26307a'}/><path d="M250 300V190M250 280l-11-14M250 280l11-14M250 256l-13-16M250 256l13-16M250 232l-14-16M250 232l14-16" stroke="#d4fb51" fill="none" stroke-width="2"/><ellipse cx="250" cy="142" rx="17" ry="28" fill="#ffb020"/><ellipse cx="250" cy="146" rx="10" ry="18" fill="#c2185b"/><circle cx="250" cy="150" r="5.5" fill="#fff1cf"/></g></g>)}
+<g class="bird"><path d="M250 412C196 410 186 346 214 318C236 296 230 262 232 238C234 210 268 208 270 236C272 266 268 296 288 318C316 348 304 410 250 412Z" fill="#26307a"/>
+<path d="M216 340Q250 362 286 340M208 358Q250 382 294 358M212 378Q250 400 290 378M226 398Q250 408 276 398M236 270H267M235 284Q251 292 270 284M231 300Q251 310 275 300" fill="none" stroke="#ffb020" stroke-width="3"/>
+<path d="M233 236L212 246L234 250Z" fill="#ffb020"/><circle cx="246" cy="234" r="7" fill="#fff1cf"/><circle cx="245" cy="234" r="3" fill="#171715"/>
+{[-24,-8,8,24].map(r=><g transform={`rotate(${r} 252 214)`}><path d="M252 214V184"/><circle cx="252" cy="180" r="5.5" fill="#ff633c"/></g>)}
+<path d="M234 410V446M234 446l-14 8M234 446l12 8M268 410V446M268 446l-12 8M268 446l14 8" fill="none" stroke-width="4"/></g>
+{fish.map(([x,y],i)=><g class="fish" style={`--d:${-i*1.1}s`}><path d={i?`M${x} ${y}q-30-24-62 0l-20-14v28l20-14q32 24 62 0z`:`M${x} ${y}q30-24 62 0l20-14v28l-20-14q-32 24-62 0z`} fill="#ff633c"/><path d={i?`M${x-24} ${y-10}q-8 10 0 20M${x-38} ${y-10}q-8 10 0 20`:`M${x+24} ${y-10}q8 10 0 20M${x+38} ${y-10}q8 10 0 20`} fill="none"/><circle cx={i?x-11:x+11} cy={y-2} r="2.6" fill="#171715"/></g>)}
+</g></svg>
+<style>
+.peacock{display:block;width:100%}.plume{transform-origin:250px 318px}.bird,.fish{transform-box:fill-box;transform-origin:50% 100%}
+@media(prefers-reduced-motion:no-preference){.plume{animation:fan 3.4s var(--d) ease-in-out infinite alternate}.bird{animation:strut 3.4s ease-in-out infinite alternate}.fish{animation:swim 3s var(--d) ease-in-out infinite alternate}.edge{animation:shimmer 3s linear infinite}}
+@keyframes fan{from{transform:rotate(-2.6deg) scale(.97)}to{transform:rotate(2.6deg) scale(1.03)}}@keyframes strut{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}@keyframes swim{to{transform:translateX(9px)}}@keyframes shimmer{to{stroke-dashoffset:-22}}
+</style>

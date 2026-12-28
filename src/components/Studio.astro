@@ -22,14 +22,6 @@ poster.addEventListener('pointermove',e=>{
  poster.style.transform='perspective(900px) rotateY('+((e.clientX-b.left)/b.width-.5)*9+'deg) rotateX('+(.5-(e.clientY-b.top)/b.height)*9+'deg)'
 })
 poster.onpointerleave=()=>poster.style.transform=''
-if(motion.matches&&'IntersectionObserver' in window){
- const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
- if(!entry.isIntersecting||document.body.classList.contains("paused"))return
- entry.target.animate([{opacity:.45,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:480,easing:'ease-out'})
- observer.unobserve(entry.target)
- }))
- document.querySelectorAll('main section:not(.hero),.process article').forEach(el=>observer.observe(el))
-}
 </script>
 <style>
 h2{margin-top:26px}article{display:flex;gap:20px;border-top:1px solid;padding:26px 0}article strong{background:#d4fb51;border-radius:50%;width:48px;height:48px;flex:none;display:grid;place-items:center}article h3{font-size:36px;margin:5px 0}article p,.receipt p{font-size:18px;margin-bottom:0}

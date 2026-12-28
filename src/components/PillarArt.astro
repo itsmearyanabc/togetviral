@@ -42,13 +42,47 @@ const tile=(i:number)=>[124+(i%3)*78,262+Math.floor(i/3)*84]
 <g stroke="#a9a698" stroke-width="6" stroke-linecap="round"><path d="M74 324h180M74 344h290M74 362h230M74 394h150"/></g>
 <g class="call"><circle cx="404" cy="352" r="42" fill="#ff633c" stroke="#171715" stroke-width="4"/><path d="M389 334c-5 4-6 10-3 17 6 13 15 22 28 27 7 2 12 0 15-5l-10-11-8 5c-6-3-10-7-13-13l5-8z" fill="#171715"/></g>
 </svg>}
+{id==='video-editing'&&<svg viewBox="0 0 480 460" role="img" aria-label="Illustration of a video editor with a vertical Reel preview, a widescreen video preview and a timeline of clips">
+<g stroke="#171715" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect x="24" y="34" width="432" height="392" rx="26" fill="#171715"/>
+<rect x="44" y="56" width="248" height="152" rx="14" fill="#b9d8ff"/><path d="M44 178l62-54 46 38 40-30 100 62v0q0 14-14 14H58q-14 0-14-14z" fill="#d4fb51"/><circle cx="244" cy="92" r="17" fill="#ff633c"/>
+<g class="play"><circle cx="168" cy="132" r="30" fill="#fffbee"/><path d="M160 117l25 15-25 15z" fill="#171715"/></g>
+<rect x="318" y="56" width="112" height="190" rx="16" fill="#ff794e"/><circle cx="374" cy="124" r="25" fill="#fffbee"/><path d="M365 119v6M383 119v6M364 134q10 9 20 0" fill="none"/><path d="M336 200q0-38 38-38t38 38z" fill="#d4fb51"/>
+<g class="caption"><rect x="330" y="208" width="88" height="26" rx="7" fill="#fffbee" stroke-width="3"/><text x="374" y="226" text-anchor="middle" font-size="14" font-weight="700" stroke="none" fill="#171715">Watch this</text></g>
+</g>
+<path d="M44 230h200" stroke="#66665f" stroke-width="5" stroke-linecap="round"/><path d="M44 230h92" stroke="#ff633c" stroke-width="5" stroke-linecap="round"/>
+<g stroke="#171715" stroke-width="3">{[[44,268,92,'#d4fb51'],[140,268,64,'#ff794e'],[208,268,130,'#cfc4ff'],[342,268,92,'#d4fb51'],[84,312,86,'#fffbee'],[212,312,74,'#fffbee'],[316,312,96,'#fffbee']].map(([x,y,w,c],i)=><rect class="clip" x={x} y={y} width={w} height="36" rx="8" fill={String(c)} style={`animation-delay:${i*.12}s`}/>)}</g>
+<g fill="#b9d8ff">{Array.from({length:48},(_,i)=>{const h=6+Math.abs(Math.sin(i*1.7)*Math.cos(i*.6))*32;return <rect x={44+i*8.15} y={382-h/2} width="4.5" height={h.toFixed(1)} rx="2"/>})}</g>
+<g class="head"><path d="M150 258v146" stroke="#ff633c" stroke-width="4"/><path d="M139 248h22v12l-11 11-11-11z" fill="#ff633c"/></g>
+</svg>}
+{id==='web-design'&&<svg viewBox="0 0 480 460" role="img" aria-label="Illustration of one website shown on a computer and a phone, with a visitor tapping the enquiry button">
+<g stroke="#171715" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect x="26" y="44" width="388" height="296" rx="22" fill="#fffbee"/><path d="M26 86h388"/>{['#ff633c','#d4fb51','#171715'].map((c,i)=><circle cx={52+i*22} cy="65" r="6.5" fill={c} stroke-width="2"/>)}<rect x="130" y="55" width="232" height="20" rx="10" fill="#fff" stroke-width="2.5"/>
+<path d="M54 122h142M54 146h108" stroke-width="13"/><path d="M54 176h128M54 192h98" stroke-width="5" stroke="#8d8b80"/>
+<g class="cta"><rect x="54" y="212" width="112" height="36" rx="18" fill="#ff633c"/><text x="110" y="236" text-anchor="middle" font-size="15" font-weight="700" stroke="none" fill="#171715">Book a call</text></g>
+<rect x="228" y="108" width="160" height="140" rx="14" fill="#cfc4ff"/><path d="M308 134l12 26 28 3-21 19 6 28-25-14-25 14 6-28-21-19 28-3z" fill="#d4fb51"/>
+{[0,1,2].map(i=><rect class="block" x={54+i*114} y="272" width="106" height="46" rx="10" fill={['#d4fb51','#b9d8ff','#ffb59c'][i]} style={`animation-delay:${.2+i*.2}s`}/>)}
+<g class="phone"><rect x="316" y="196" width="134" height="234" rx="24" fill="#171715"/><rect x="326" y="206" width="114" height="214" rx="16" fill="#fffbee"/><rect x="338" y="222" width="90" height="62" rx="9" fill="#cfc4ff"/><path d="M340 304h80M340 320h56" stroke-width="8"/><path d="M340 340h78" stroke-width="4" stroke="#8d8b80"/><rect x="338" y="358" width="90" height="34" rx="17" fill="#d4fb51"/><text x="383" y="381" text-anchor="middle" font-size="14" font-weight="700" stroke="none" fill="#171715">Enquire</text></g>
+<g class="tap"><path d="M400 384l36 16-15 6-6 15z" fill="#fffbee"/></g>
+</g></svg>}
+{id==='lead-generation'&&<svg viewBox="0 0 480 460" role="img" aria-label="Illustration of enquiries falling through a funnel and becoming a booked call in a calendar">
+<g stroke="#171715" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+{Array.from({length:10},(_,i)=><g class="fall" style={`animation-delay:${-i*.5}s;--x:${(170-(60+(i*53)%220))*.8}px`}><circle cx={60+(i*53)%220} cy="34" r="13" fill={['#ffb020','#d4fb51','#fffbee','#c2185b'][i%4]}/><path d={`M${55+(i*53)%220} 33v2M${65+(i*53)%220} 33v2`}/></g>)}
+<path d="M30 84H310L262 158H78Z" fill="#ff794e"/><path d="M84 168H256L220 238H120Z" fill="#ffb020"/><path d="M126 248H214V300H126Z" fill="#d4fb51"/>
+<path class="flowline" d="M170 306V372H250" fill="none" stroke-dasharray="3 12"/>
+<g class="floatB"><rect x="256" y="214" width="194" height="204" rx="22" fill="#fffbee"/><path d="M256 262H450" /><rect x="256" y="214" width="194" height="48" rx="22" fill="#c2185b"/><path d="M296 204V226M410 204V226" stroke-width="8"/>{Array.from({length:12},(_,i)=><rect x={274+(i%4)*41} y={278+Math.floor(i/4)*44} width="32" height="32" rx="8" fill={[1,6,8,11].includes(i)?'#d4fb51':'#f1ead6'} stroke-width="2.5"/>)}{[1,6,8,11].map(i=><path d={`M${282+(i%4)*41} ${294+Math.floor(i/4)*44}l6 7 11-13`} fill="none"/>)}</g>
+<g class="call"><circle cx="410" cy="116" r="44" fill="#0b7a75"/><path d="M394 97c-5 4-6 11-3 18 6 14 16 23 29 28 8 2 13 0 16-5l-11-12-8 5c-7-3-11-8-14-14l5-8z" fill="#fffbee"/></g>
+</g><g font-size="16" font-weight="700" fill="#171715" text-anchor="middle"><text x="170" y="127">All enquiries</text><text x="170" y="209">Good fit</text><text x="170" y="280">Booked</text></g>
+</svg>}
 </div>
 <style>
-.pillarArt{border-radius:24px;overflow:hidden;background:#ff794e;min-width:0;align-self:stretch;display:grid;place-items:center}.meta-ads{background:#cfc4ff}.google-ads{background:#ff794e}.personal-branding{background:#b9d8ff;place-items:end center}
+.pillarArt{border-radius:24px;overflow:hidden;background:#ff794e;min-width:0;align-self:stretch;display:grid;place-items:center}.meta-ads{background:#cfc4ff}.google-ads{background:#ff794e}.video-editing{background:#d4fb51}.web-design{background:#ffd23f}.lead-generation{background:#f7b7c8}
+.pillarArt{position:relative}.pillarArt:before,.pillarArt:after{content:'';position:absolute;left:0;right:0;height:16px;background:var(--print) 0 0/32px 16px}.pillarArt:after{bottom:0;transform:scaleY(-1)}.pillarArt:before{top:0}.personal-branding{background:#b9d8ff;place-items:end center}
 svg{display:block;width:100%;max-width:560px;font-family:Arial,sans-serif}svg *{transform-box:fill-box;transform-origin:center}svg .grow,svg .typing{transform-origin:left}
 @media(prefers-reduced-motion:no-preference){
-.ring{animation:spin 14s linear infinite}.tile{animation:pop .6s backwards}.floatA,.call{animation:bob 3.6s ease-in-out infinite}.floatB,.win{animation:bob 4.2s -1.4s ease-in-out infinite}.grow{animation:grow 1.4s ease-out backwards}.late{animation-delay:.3s}.typing{animation:grow 2.4s steps(24) backwards}
+.ring{animation:spin 14s linear infinite}.tile{animation:pop .6s backwards}.floatA,.call{animation:bob 3.6s ease-in-out infinite}.floatB,.win{animation:bob 4.2s -1.4s ease-in-out infinite}.grow{animation:grow 1.4s ease-out backwards}.late{animation-delay:.3s}.play,.cta{animation:beat 2.4s ease-in-out infinite}.clip,.block{animation:pop .5s backwards}.caption,.phone{animation:bob 4s ease-in-out infinite}.head{animation:scrub 7s ease-in-out infinite alternate}.tap{animation:tap 2.4s ease-in-out infinite}.typing{animation:grow 2.4s steps(24) backwards}
+.pillarArt:before,.pillarArt:after{animation:print 4s linear infinite}.fall{animation:fall 5s linear infinite}.flowline{animation:flowline 1s linear infinite}.play,.cta{animation:beat 2.4s ease-in-out infinite}
 .adA{animation:tilt 6s ease-in-out infinite}.adB{animation:tilt 6s -3s ease-in-out infinite}
 }
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes pop{from{transform:scale(.5);opacity:0}}@keyframes bob{50%{transform:translateY(-10px)}}@keyframes grow{from{transform:scaleX(0)}}@keyframes tilt{50%{transform:rotate(-1.6deg)}}
+@keyframes fall{0%{transform:translate(0,-30px);opacity:0}15%,75%{opacity:1}100%{transform:translate(var(--x),215px);opacity:0}}@keyframes flowline{to{stroke-dashoffset:-30}}@keyframes beat{50%{transform:scale(1.07)}}@keyframes scrub{to{transform:translateX(210px)}}@keyframes tap{50%{transform:translate(-7px,-7px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pop{from{transform:scale(.5);opacity:0}}@keyframes bob{50%{transform:translateY(-10px)}}@keyframes grow{from{transform:scaleX(0)}}@keyframes tilt{50%{transform:rotate(-1.6deg)}}
 </style>

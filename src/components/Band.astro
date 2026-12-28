@@ -1,8 +1,9 @@
 ---
 const {title,text,links=[],tone='orange'}=Astro.props
 ---
-<aside class:list={['band',tone]}><div><h2>{title}</h2><p>{text}</p></div><div class="go">{links.map(([label,href,brief]:string[],i:number)=><a class:list={['btn',{ghost:i>0}]} href={href} data-brief={brief}>{label} ↗</a>)}</div></aside>
+<aside class:list={['band',tone,{many:links.length>3}]}><div><h2>{title}</h2><p>{text}</p></div><div class="go">{links.map(([label,href,brief]:string[],i:number)=><a class:list={['btn',{ghost:i>0}]} href={href} data-brief={brief}>{label} ↗</a>)}</div></aside>
 <style>
 .band{display:grid;grid-template-columns:1.5fr auto;gap:28px;align-items:center;border-radius:24px;padding:clamp(28px,4vw,60px) 5%;margin:3vw 0}.orange{background:#ff794e}.lilac{background:#cfc4ff}h2{font-size:clamp(32px,4vw,62px);margin:0 0 14px}p{margin:0;font-size:19px}.go{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+.many{grid-template-columns:1fr}.many .go{flex-flow:row wrap}
 @media(max-width:820px){.band{grid-template-columns:1fr}.go{flex-flow:row wrap}}
 </style>

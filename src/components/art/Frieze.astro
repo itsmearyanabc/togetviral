@@ -1,0 +1,33 @@
+---
+// Moving borders: Warli dancers or a decorated elephant procession.
+const {kind='warli'}=Astro.props
+const bead=(cx:number,cy:number,rx:number,ry:number,n:number)=>Array.from({length:n},(_,i)=>[cx+Math.cos(i/n*6.283)*rx,cy+Math.sin(i/n*6.283)*ry])
+---
+<div class:list={['frieze',kind]} aria-hidden="true"><div class="run">{[0,1].map(()=><div class="half">{[0,1,2,3].map(n=>kind==='warli'?
+<svg viewBox="0 0 440 150" fill="none" stroke="#fff6e4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+<g class="sun"><circle cx="46" cy="38" r="13"/>{Array.from({length:12},(_,i)=><path d="M46 20V12" transform={`rotate(${i*30} 46 38)`}/>)}</g>
+<path d="M12 132L46 84L80 132ZM20 132V146H72V132M40 146V134H52V146M24 122L58 122M32 111H60"/>
+{[0,1,2,3,4,5].map(i=>{const x=112+i*42;return <g class="dancer" style={`--d:${-i*.22}s`}><circle cx={x} cy="55" r="6.5" fill="#fff6e4"/>{i%2===0&&<circle cx={x+8} cy="50" r="3" fill="#fff6e4"/>}<path d={`M${x-12} 68H${x+12}L${x} 88ZM${x-11} 108H${x+11}L${x} 88Z`} fill="#fff6e4"/><path d={`M${x-12} 68L${x-21} 80M${x+12} 68L${x+21} 80M${x-5} 108L${x-11} 126L${x-5} 142M${x+5} 108L${x+12} 126L${x+7} 142`}/></g>})}
+<g class="tree"><path d="M396 146V66M396 118L372 92M396 108L420 82M396 92L378 70M396 84L414 62"/>{[[372,92],[420,82],[378,70],[414,62],[396,60],[384,84],[408,74],[366,84],[426,72]].map(([x,y])=><path d={`M${x-7} ${y-5}L${x} ${y}L${x+7} ${y-5}M${x-7} ${y-12}L${x} ${y-7}L${x+7} ${y-12}`} stroke-width="2.6"/>)}</g>
+</svg>:
+<svg viewBox="0 0 440 190" stroke="#171715" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<g class="beast" style={`--d:${-n*.7}s`}>
+<path class="tail" d="M42 84Q24 98 30 126" fill="none"/><path d="M26 124l8 0-3 13z" fill="#171715"/>
+<g fill={n%2?'#26307a':'#6d7fc9'}><path class="legA" d="M62 120h30v52q0 6-6 6H68q-6 0-6-6z"/><path class="legB" d="M150 120h30v52q0 6-6 6h-18q-6 0-6-6z"/><path d="M40 104Q38 50 100 46H170Q212 44 216 82Q240 88 238 118Q236 150 250 160Q262 164 262 150L270 152Q272 176 248 174Q222 168 222 128Q214 134 200 130Q194 142 150 142H90Q42 144 40 104Z"/><path class="legB" d="M84 126h30v48q0 6-6 6H90q-6 0-6-6z"/><path class="legA" d="M172 126h30v48q0 6-6 6h-18q-6 0-6-6z"/></g>
+<path d="M88 47H158L166 116Q123 130 80 116Z" fill="#c2185b"/><path d="M91 58H157M85 104Q123 116 161 104" stroke="#ffb020" fill="none"/><circle cx="123" cy="82" r="14" fill="#ffb020"/><circle cx="123" cy="82" r="6" fill="#0b7a75"/>{[92,107,139,154].map(x=><circle cx={x} cy="82" r="4" fill="#d4fb51" stroke-width="2"/>)}
+<path d="M98 46V20H148V46M92 22Q123-12 154 22Z" fill="#ffb020"/><path d="M123 4V-6" /><path class="flag" d="M123-8l22 6-22 7z" fill="#ff633c"/>
+<path class="ear" d="M170 66Q196 58 198 88Q196 116 178 112Q164 96 170 66Z" fill={n%2?'#6d7fc9':'#aab6ea'}/>
+<path d="M198 58Q212 58 216 78L206 74Z" fill="#ff633c"/><circle cx="215" cy="92" r="3.4" fill="#171715"/><path d="M226 122Q240 134 250 124" fill="none" stroke="#fffbee" stroke-width="7"/><path d="M226 122Q240 134 250 124" fill="none" stroke-width="1.5"/>
+{[68,99,157,187].map(x=><path d={`M${x-8} 166h20`} stroke="#ffb020" stroke-width="5"/>)}
+</g>
+<g class="lotus"><path d="M345 172V130" stroke="#2f7d3b" stroke-width="5"/><path d="M345 158Q322 158 316 142Q338 140 345 158ZM345 158Q368 158 374 142Q352 140 345 158Z" fill="#3f9a4a"/>{[-62,62,-34,34,0].map((r,i)=><path transform={`rotate(${r} 345 130)`} d="M345 132C326 108 330 88 345 70C360 88 364 108 345 132Z" fill={['#f48fb1','#f48fb1','#ec5c8d','#ec5c8d','#ffb9cf'][i]}/>)}<circle cx="345" cy="126" r="8" fill="#ffb020"/></g>
+</svg>)}</div>)}</div></div>
+<style>
+.frieze{overflow:hidden;border-radius:20px}.warli{background:#a63a1f;padding:14px 0 8px}.haathi{background:#ffd98a;border-block:10px solid #7a1f3d;border-radius:0;padding:20px 0 0;position:relative}
+.haathi:before,.haathi:after{content:'';position:absolute;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#ff633c 0 12px,#ffb020 12px 24px,#0b7a75 24px 36px)}.haathi:before{top:0}.haathi:after{bottom:0}
+.run,.half{display:flex;width:max-content}.half{flex:none}svg{display:block;width:auto;height:clamp(84px,10vw,132px);overflow:visible}.haathi svg{height:clamp(110px,13vw,178px)}
+.sun{transform-origin:46px 38px}.dancer,.beast,.ear,.flag,.tail,.lotus{transform-box:fill-box}.dancer{transform-origin:50% 100%}.ear{transform-origin:20% 10%}.flag{transform-origin:left}.tail{transform-origin:top}.lotus{transform-origin:bottom}.legA,.legB{transform-box:fill-box;transform-origin:top}
+@media(prefers-reduced-motion:no-preference){.run{animation:walk 60s linear infinite}.warli .run{animation-direction:reverse}.sun{animation:turn 18s linear infinite}.dancer{animation:dance 1.3s var(--d) ease-in-out infinite alternate}.beast{animation:step 1.8s var(--d) ease-in-out infinite}.ear{animation:flap 2.2s ease-in-out infinite alternate}.flag{animation:wave .8s ease-in-out infinite alternate}.tail,.lotus{animation:wag 2.4s ease-in-out infinite alternate}.legA{animation:leg 1.8s var(--d) ease-in-out infinite alternate}.legB{animation:leg 1.8s var(--d) ease-in-out infinite alternate-reverse}}
+@keyframes walk{from{transform:translateX(-50%)}}@keyframes turn{to{transform:rotate(360deg)}}@keyframes dance{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-7px) rotate(5deg)}}@keyframes step{50%{transform:translateY(-4px)}}@keyframes flap{to{transform:rotate(10deg) scaleX(.86)}}@keyframes wave{to{transform:skewY(12deg) scaleX(.85)}}@keyframes wag{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}@keyframes leg{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.run{transform:none}}
+</style>

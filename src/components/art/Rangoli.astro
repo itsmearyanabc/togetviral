@@ -1,0 +1,22 @@
+---
+// A rangoli drawn from a number, so every page gets its own pattern.
+const {seed=1,label='',class:cls=''}=Astro.props
+const sets=[['#ff633c','#171715','#ffb020','#fffbee','#c2185b'],['#d4fb51','#171715','#ff633c','#fffbee','#0b7a75'],['#ffb020','#7a1f3d','#fffbee','#ff633c','#26307a'],['#26307a','#ffb020','#ff794e','#fffbee','#d4fb51'],['#0b7a75','#fffbee','#ffb020','#ff794e','#d4fb51'],['#f7b7c8','#c2185b','#ffb020','#fffbee','#26307a']]
+const [bg,a,b,c,d]=sets[seed%sets.length]
+const n=[8,10,12,14,16][seed%5],m=[12,16,20,24][seed%4]
+const petal=(r1:number,r2:number,w:number)=>`M0 ${-r1}C${w} ${-(r1+(r2-r1)*.35)} ${w} ${-(r1+(r2-r1)*.72)} 0 ${-r2}C${-w} ${-(r1+(r2-r1)*.72)} ${-w} ${-(r1+(r2-r1)*.35)} 0 ${-r1}Z`
+const ring=(count:number)=>Array.from({length:count},(_,i)=>`rotate(${+(i*360/count).toFixed(2)})`)
+const wide=(r:number,count:number)=>+(r*Math.PI/count*1.15).toFixed(1)
+---
+<svg class:list={['rangoli',cls]} viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" rx="24" fill={bg}/>
+<g transform="translate(200 200)" stroke-linejoin="round">
+<g class="cw">{ring(m*2).map((t,i)=><circle transform={t} cy="-183" r={i%2?4:7} fill={i%2?c:b}/>)}</g>
+<g class="ccw">{ring(m).map(t=><g transform={t}><path d={petal(112,170,wide(128,m))} fill={b} stroke={a} stroke-width="3"/><path d={petal(124,156,wide(128,m)*.42)} fill={a}/></g>)}</g>
+<g class="cw slow"><circle r="112" fill={a}/>{ring(n).map(t=><g transform={t}><path d={petal(44,106,wide(70,n))} fill={c} stroke={a} stroke-width="3"/><path d={petal(58,92,wide(70,n)*.45)} fill={d}/><circle cy="-101" r="3.5" fill={b}/></g>)}</g>
+<g class="ccw"><circle r="46" fill={d} stroke={a} stroke-width="3"/>{ring(8).map(t=><path transform={t} d={petal(8,40,11)} fill={b} stroke={a} stroke-width="2"/>)}<circle r="11" fill={c} stroke={a} stroke-width="3"/></g>
+</g>{label&&<text x="200" y="391" text-anchor="middle" font-size="11" font-family="monospace" fill={a}>{label}</text>}</svg>
+<style>
+.rangoli{display:block;width:100%}
+@media(prefers-reduced-motion:no-preference){.cw{animation:rangoli 48s linear infinite}.ccw{animation:rangoli 36s linear infinite reverse}.slow{animation-duration:64s}}
+@keyframes rangoli{to{transform:rotate(360deg)}}
+</style>

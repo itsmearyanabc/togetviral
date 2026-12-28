@@ -2,13 +2,13 @@
 import {pillars} from '../data/pillars'
 import PillarArt from './PillarArt.astro'
 ---
-<section class="intro" id="core"><small>WHAT WE’RE HIRED FOR MOST</small><h2>Three ways to<br/><em>get customers.</em></h2>
-<p>Build a name people trust, reach people who don’t know you yet, or answer the ones already searching. Choose one or combine them.</p></section>
+<section class="intro" id="core"><small>WHAT WE’RE HIRED FOR MOST</small><h2>Six ways to<br/><em>get customers.</em></h2>
+<p>Build a name people trust, make videos they finish, run ads that reach them, book the calls and give them a website worth visiting. Choose one or combine them.</p></section>
 {pillars.map((p,i)=><section class:list={['pillar',{flip:i%2}]} id={p.id}>
 <PillarArt id={p.id}/>
 <div class="copy"><small>{p.label}</small><h2>{p.claim}</h2><p>{p.intro}</p>
 <ul>{p.included.map(([title,text])=><li><strong>{title}</strong>{text}</li>)}</ul>
-<div class="go"><a class="btn" href={'/services/'+p.slug+'/'}>Explore {p.name.replace('Personal','personal')} ↗</a><a class="btn ghost" href="#brief" data-brief={p.slug}>Get a quote ↗</a></div></div>
+<div class="go"><a class="btn" href={'/services/'+p.slug+'/'}>Explore {p.name.replace(/^(Personal|Video|Web|Lead)/,w=>w.toLowerCase())} ↗</a><a class="btn ghost" href="#brief" data-brief={p.slug}>Get a quote ↗</a></div></div>
 </section>)}
 <style>
 em{font:italic 1.03em Georgia,serif;color:#ce3715;letter-spacing:-.07em}.intro{padding-bottom:2vw}h2{margin-top:22px}

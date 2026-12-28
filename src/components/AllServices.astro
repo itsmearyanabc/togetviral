@@ -7,7 +7,7 @@ const icons:Record<string,string>={
  Creative:'M8 13h32v22H8zM20 18l10 6-10 6z',
  Brand:'M24 8l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z'
 }
-const core=['personal-branding','paid-social','google-ads']
+const core=['personal-branding','video-editing','paid-social','google-ads','lead-generation','web-development']
 const items=[...core.map(slug=>catalogue.find((c:any)=>c.slug===slug)),...catalogue.filter((c:any)=>!core.includes(c.slug)),{slug:'workflow-automation',group:'Automation',name:'Workflow automation',question:'What does your team copy by hand every day?',url:'/services/workflow-automation/'}]
 ---
 <section id="services"><small>EVERYTHING WE DO</small><h2>One team for the ad,<br/>the page and the reply.</h2>

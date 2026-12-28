@@ -1,9 +1,29 @@
 ---
 import Nav from "../components/Nav.astro"
-const {title,description}=Astro.props
+import Toran from "../components/art/Toran.astro"
+import Frieze from "../components/art/Frieze.astro"
+import {organisation,breadcrumbs} from '../data/entity'
+const {title,description,crumbs:trail,schema}=Astro.props
+const canonical=new URL(Astro.url.pathname,Astro.site).href
+const site=new URL('/',Astro.site).href
+const crumbs=breadcrumbs(Astro.url.pathname,title,site,trail)
 ---
-<html lang="en-IN"><head><link rel="icon" href="/brand.svg"/><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{title} · To Get Viral</title><meta name="description" content={description}><link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={new URL(Astro.url.pathname,Astro.site)}/><meta property="og:image" content={new URL('/to-get-viral.png',Astro.site)}/><script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'To Get Viral',url:Astro.site?.href,logo:new URL('/to-get-viral.png',Astro.site).href,foundingDate:'2024-01-10',areaServed:{'@type':'Country',name:'India'},knowsAbout:['Personal branding','Meta Ads','Google Ads','Marketing automation']})}/><meta property="og:locale" content="en_IN"/>{Astro.url.pathname.startsWith('/services/')&&<script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Service',name:title,description,url:new URL(Astro.url.pathname,Astro.site).href,provider:{'@type':'Organization',name:'To Get Viral',url:Astro.site?.href},areaServed:{'@type':'Country',name:'India'}})}/>}</head>
-<body><Nav/><main id="main" tabindex="-1"><slot/></main><footer><div><strong>To Get Viral<span>✳</span></strong><small>© 2026 To Get Viral</small></div><div><b>Agency</b><a href="/services/">All services</a><a href="/work/">Our work</a><a href="/founders/">Founders</a><a href="/services/personal-branding/">Personal branding</a><a href="/services/paid-social/">Meta Ads</a><a href="/services/google-ads/">Google Ads</a><a href="/services/workflow-automation/">Automation</a><a href="/about/">About us</a><a href="/#brief">Start a project</a></div><div><b>Resources</b><a href="/guides/">Campaign library</a><a href="/#calculator">Ad budget calculator</a><a href="/#compare">Meta vs Google Ads</a><a href="/#roadmap">First 90 days</a><a href="/#markets">India examples</a><a href="/#faq">FAQs</a></div><div><b>Information</b><a href="/privacy/">Privacy policy</a><a href="/sitemap/">Sitemap</a><a href="/sitemap-index.xml">XML sitemap</a></div></footer><script>
+<html lang="en-IN"><head><link rel="icon" href="/brand.svg"/><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{title} · To Get Viral</title><meta name="description" content={description}><link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={new URL(Astro.url.pathname,Astro.site)}/><meta property="og:image" content={new URL('/to-get-viral.png',Astro.site)}/><script type="application/ld+json" set:html={JSON.stringify(organisation(site))}/><meta property="og:locale" content="en_IN"/>{Astro.url.pathname.startsWith('/services/')&&<script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Service',name:title,description,url:new URL(Astro.url.pathname,Astro.site).href,provider:{'@id':site+'#organization'},areaServed:{'@type':'Country',name:'India'}})}/>}{crumbs&&<script type="application/ld+json" set:html={JSON.stringify(crumbs)}/>}{schema&&<script type="application/ld+json" set:html={JSON.stringify(schema)}/>}<meta name="twitter:card" content="summary_large_image"/></head>
+<body><Nav/><Toran/><main id="main" tabindex="-1"><slot/></main><Frieze/><button type="button" id="motion" aria-label="Pause motion" title="Pause motion">Ⅱ</button><footer><div><strong>To Get Viral<span>✳</span></strong><small>© 2026 To Get Viral</small></div><div><b>Agency</b><a href="/services/">All services</a><a href="/work/">Our work</a><a href="/founders/">Founders</a><a href="/services/personal-branding/">Personal branding</a><a href="/services/video-editing/">Video editing</a><a href="/services/youtube-video-editing/">YouTube editing</a><a href="/services/paid-social/">Meta Ads</a><a href="/services/google-ads/">Google Ads</a><a href="/services/lead-generation/">Lead generation</a><a href="/services/appointment-setting/">Booked calls</a><a href="/services/web-development/">Web design</a><a href="/services/workflow-automation/">Automation</a><a href="/about/">About us</a><a href="/#brief">Start a project</a></div><div><b>Resources</b><a href="/cost/">Budget guides</a><a href="/leads/">Leads by industry</a><a href="/answers/">Answers</a><a href="/worldwide/">Worldwide</a><a href="/guides/">Campaign library</a><a href="/#calculator">Ad budget calculator</a><a href="/#compare">Meta vs Google Ads</a><a href="/#roadmap">First 90 days</a><a href="/#markets">India examples</a><a href="/#faq">FAQs</a></div><div><b>Information</b><a href="/privacy/">Privacy policy</a><a href="/sitemap/">Sitemap</a><a href="/sitemap-index.xml">XML sitemap</a></div></footer><script>
+const toggle=document.querySelector<HTMLButtonElement>('#motion')!
+const motion=matchMedia('(prefers-reduced-motion: no-preference)')
+const still=(on:boolean)=>{document.body.classList.toggle('paused',on);toggle.textContent=on?'▶':'Ⅱ';toggle.title=on?'Resume motion':'Pause motion';toggle.setAttribute('aria-label',toggle.title)}
+try{if(localStorage.getItem('tgv-motion')==='off')still(true)}catch{}
+toggle.onclick=()=>{const on=!document.body.classList.contains('paused');still(on);try{localStorage.setItem('tgv-motion',on?'off':'on')}catch{}}
+if(motion.matches&&'IntersectionObserver' in window){
+ const seen=new IntersectionObserver(entries=>{let n=0;entries.forEach(e=>{
+  if(!e.isIntersecting)return
+  seen.unobserve(e.target)
+  if(document.body.classList.contains('paused'))return
+  e.target.animate([{opacity:.15,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:560,delay:Math.min(n++,8)*55,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'})
+ })},{rootMargin:'0px 0px -6% 0px'})
+ document.querySelectorAll('main section:not(:first-of-type)>:not(article,table,script,style),main :is(.cards,.list,.grid4,.inc,.block ul,.next div)>*,main article').forEach(el=>{if(!el.closest('[hidden]'))seen.observe(el)})
+}
 try {
  const path=location.pathname
  const key='tgv-entry'
@@ -26,7 +46,10 @@ header a:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #9
 footer{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;align-items:start;padding:48px 0;gap:32px;font:16px Arial}footer div{display:grid;gap:14px}footer strong{font-size:clamp(25px,3vw,42px);letter-spacing:-.07em}footer a:hover{text-decoration:underline}
 @media(max-width:740px){footer{grid-template-columns:1fr 1fr;font-size:14px;gap:26px 12px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+body{--print:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16'%3E%3Crect width='32' height='16' fill='%237a1f3d'/%3E%3Cpath d='M0 16L8 3l8 13zM16 16l8-13 8 13z' fill='%23ffb020'/%3E%3Cpath d='M4.500 16L8 10l3.500 6zM20.500 16l3.500-6 3.500 6z' fill='%23ff633c'/%3E%3Cg fill='%23fff1cf'%3E%3Ccircle cy='5' r='2'/%3E%3Ccircle cx='16' cy='5' r='2'/%3E%3Ccircle cx='32' cy='5' r='2'/%3E%3C/g%3E%3C/svg%3E")}@keyframes print{to{background-position:32px 0}}
+#motion{position:fixed;left:10px;width:44px;height:44px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:19;margin:0;font:bold 14px Arial;padding:0;border:2px solid #fff;opacity:.92}@media(max-width:740px){body:has(input:focus,textarea:focus) #motion{display:none}}
+body.paused *,body.paused *:before,body.paused *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){#motion{display:none}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 <style is:global>
 .tgv-chat{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:9px;background:#104836;color:white;border:2px solid white;padding:14px 19px;font:700 15px Arial;border-radius:40px;box-shadow:0 5px 24px #112c2533;text-decoration:none;transition:transform .2s}

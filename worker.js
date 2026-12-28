@@ -60,7 +60,7 @@ export default {async fetch(req,env,ctx){
  if(f.get('website')||!name||name.length>100||!/^\S+@\S+\.\S+$/.test(email)||email.length>254||!brief||brief.length>1500)return error(400,'Check your name, email and brief. Go back to edit.')
  const market=String(f.get('market')||'').trim().slice(0,80)
  const entry=String(f.get('landing')||'')
- const landing=entry.length<180&&/^\/(?:(?:guides|services|about|work|founders|privacy)\/(?:[a-z0-9-]+\/){0,2})?$/.test(entry)?entry:null
+ const landing=entry.length<180&&/^\/(?:(?:guides|services|cost|leads|answers|worldwide|about|work|founders|privacy)\/(?:[a-z0-9-]+\/){0,2})?$/.test(entry)?entry:null
  const interest=String(f.get('interest')||'').slice(0,60)
  const request=String(f.get('request_id')||'')
  const requestId=/^[a-f0-9-]{36}$/.test(request)?request:null
