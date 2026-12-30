@@ -45,6 +45,10 @@
 28. https://togetviral.com/services/local-seo/
 29. https://togetviral.com/services/whatsapp-automation/
 30. https://togetviral.com/services/ecommerce-marketing/
+31. https://togetviral.com/leads/builders/
+32. https://togetviral.com/leads/channel-partners/
+33. https://togetviral.com/leads/manufacturers/
+34. https://togetviral.com/leads/b2b/
 
 Submitting helps search engines find pages. It does not guarantee indexing or a position.
 
@@ -59,12 +63,12 @@ What Search Console and the export show:
 - No sitemap had been submitted, and Google had never seen /services/personal-branding/.
 
 What we changed:
-- The 300 worksheets under /guides/ share about half their wording with each other. They now carry `noindex` and are out of the sitemap. Visitors can still use them. Indexed pages in Search Console will fall towards 98. That is expected.
+- The 300 worksheets under /guides/ share about half their wording with each other. They now carry `noindex` and are out of the sitemap. Visitors can still use them. Indexed pages in Search Console will fall towards 101. That is expected.
 - 19 short service pages now have full content and their own questions.
 - Structured data names the site "To Get Viral", with TGV and togetviral.com as other names.
 
 What to watch, once a week:
-- Pages report: the 98 sitemap pages moving to Indexed.
+- Pages report: the 101 sitemap pages moving to Indexed.
 - Performance report: the brand name, and searches containing agency, services, cost or leads. Ignore the old "viral link" searches.
 - Never block /guides/ in robots.txt. Google has to open a page to see its noindex tag.
 

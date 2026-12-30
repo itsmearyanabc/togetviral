@@ -8,9 +8,9 @@ export const facts:[string,string,string?][]=[
  ['What it is','A digital marketing agency'],
  ['Founded','2024'],
  ['Serves','Clients in India and worldwide, working remotely'],
- ['Core services','Personal branding, video editing, Meta Ads, Google Ads, lead generation, website design and development'],
+ ['Core services','Lead generation, lead funnels and booked meetings, personal branding, video editing, Meta Ads, Google Ads, website design and development'],
  ['Also offers','SEO, content production, CRM setup, WhatsApp and workflow automation'],
- ['Best suited to','Founders, creators, clinics, coaches, ecommerce brands and local businesses'],
+ ['Best suited to','B2B companies, real estate firms, builders and developers, channel partners and manufacturers. Also founders, clinics, coaches and online stores'],
  ['Projects delivered','More than 250'],
  ['Pricing','Private quote after a short brief','/#brief'],
  ['Instagram','@togetviral',profiles[0]]
@@ -21,9 +21,9 @@ export const website=(site:string)=>({'@context':'https://schema.org','@type':'W
 export const organisation=(site:string)=>({
  '@context':'https://schema.org','@type':'Organization','@id':site+'#organization',
  name:'To Get Viral',alternateName:names,url:site,logo:new URL('/to-get-viral.png',site).href,
- description:'To Get Viral is a digital marketing agency based in India that works with clients worldwide on personal branding, video editing, Meta Ads, Google Ads, lead generation, and website design and development.',
+ description:'To Get Viral is a digital marketing agency based in India that works with clients worldwide. It builds lead funnels, qualified leads and booked meetings for B2B companies, real estate firms, builders, channel partners and manufacturers, supported by personal branding, video editing, Meta Ads, Google Ads and websites.',
  foundingDate:'2024',...(founders.length?{founder:founders.map(f=>({'@type':'Person',name:f.name,url:site+'founders/',sameAs:f.links.map(l=>l[1])}))}:{}),areaServed:['India','United States','United Kingdom','United Arab Emirates','Saudi Arabia','Qatar','Kuwait','Canada','Australia','New Zealand','Singapore'].map(name=>({'@type':'Country',name})),sameAs:profiles,
- knowsAbout:['Personal branding','Video editing','Meta Ads','Google Ads','Lead generation','Web design','Marketing automation'],
+ knowsAbout:['B2B lead generation','Real estate lead generation','Lead funnels','Appointment setting','Personal branding','Video editing','Meta Ads','Google Ads','Lead generation','Web design','Marketing automation'],
  hasOfferCatalog:{'@type':'OfferCatalog',name:'Core services',itemListElement:pillars.map(p=>({'@type':'Offer',itemOffered:{'@type':'Service',name:p.heading,description:p.intro,url:new URL('/services/'+p.slug+'/',site).href}}))}
 })
 export function breadcrumbs(path:string,title:string,site:string,trail?:[string,string][]){

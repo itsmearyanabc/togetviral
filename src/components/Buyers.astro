@@ -1,0 +1,28 @@
+---
+// Who we build lead funnels for, and what each side does every month.
+const buyers:[string,string,string[],string,string?][]=[
+['Real estate companies','Site visits with people who already know the price and the area.',['Ad','Price sheet','WhatsApp','Site visit'],'/leads/real-estate/'],
+['Builders and developers','Fill the launch list, then keep enquiries coming while you build.',['Project page','Budget check','Site visit'],'/leads/builders/'],
+['Channel partners','Sign up active partners for your project, or win buyers for your own firm.',['Partner page','Area and RERA check','Onboarding call'],'/leads/channel-partners/'],
+['Manufacturers','Reach bulk buyers, dealers and distributors, not one-piece enquiries.',['Product page','Quantity and city','Sales call'],'/leads/manufacturers/'],
+['B2B services and software','Talk to the person who feels the problem and the one who signs.',['Search or LinkedIn','Audit or demo','Meeting'],'/leads/b2b/'],
+['Any other B2B business','Exporters, logistics, finance, consulting. Tell us who you sell to.',['Your offer','Right questions','Meeting'],'#brief','We are a B2B business. We sell: ']
+]
+const ours=['Plan the offer and the funnel','Make the ads, videos and pages','Reply to new enquiries straight away','Ask the qualifying questions','Book the meeting and send reminders','Show you the numbers every week']
+const yours=['Tell us who a good customer is','Approve the ads and pages','Turn up to the meetings','Tell us how each one went']
+---
+<section class="buyers" id="who-we-help"><small>LEAD FUNNELS FOR B2B AND REAL ESTATE</small>
+<div class="head"><h2>Qualified leads in.<br/>Meetings booked.</h2><p>We build the funnel and run it for you every month. Your team stops chasing cold numbers and spends its time with people who fit.</p></div>
+<div class="cards">{buyers.map(([name,text,path,href,brief])=><a href={href} data-brief={brief&&'lead-generation'} data-text={brief}><h3>{name}</h3><p>{text}</p><ol aria-label="Funnel steps">{path.map(x=><li>{x}</li>)}</ol><b>{brief?'Tell us about yours':'See the plan'} ↗</b></a>)}</div>
+<div class="split"><div><h3>What we handle</h3><ul>{ours.map(x=><li>{x}</li>)}</ul></div><div><h3>What you do</h3><ul>{yours.map(x=><li>{x}</li>)}</ul><div class="go"><a class="btn" href="#brief" data-brief="lead-generation" data-text="I want a lead funnel. We sell: ">Plan my lead funnel ↗</a><a class="btn ghost" href="#planner">How many leads do I need? ↓</a></div></div></div>
+<p class="fine">Nobody can honestly promise a fixed number of leads. We agree a monthly target with you, report against it and fix what is not working.</p></section>
+<style>
+.buyers{scroll-margin-top:20px}.head{display:grid;grid-template-columns:1.5fr 1fr;gap:4vw;align-items:end;margin:22px 0 34px}h2{margin:0}.head p{font-size:clamp(18px,1.5vw,23px);line-height:1.45;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.cards a{position:relative;display:flex;flex-direction:column;border-radius:20px;padding:44px 24px 24px;background:#fff1cf;overflow:hidden}.cards a:before{content:'';position:absolute;inset:0 0 auto;height:18px;background:var(--print) 0 0/36px 18px}.cards a:nth-child(4n+2){background:#fbd3de}.cards a:nth-child(4n+3){background:#cfe9e2}.cards a:nth-child(4n){background:#dcdff6}
+.cards h3{font-size:clamp(25px,2.2vw,35px);letter-spacing:-.04em;line-height:1.04;margin:0 0 12px}.cards p{font-size:17px;line-height:1.45;margin:0 0 20px}.cards b{margin-top:auto}
+ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px 0;margin:0 0 24px;padding:0;font-size:14px;font-weight:bold}ol li{display:flex;align-items:center}ol li:not(:last-child):after{content:'→';margin:0 7px;font-weight:normal}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.split>div{border-radius:20px;padding:clamp(24px,3vw,44px);background:#171715;color:#fffbee}.split>div:last-child{background:#d4fb51;color:#171715;display:flex;flex-direction:column}.split h3{font-size:clamp(26px,2.4vw,38px);letter-spacing:-.04em;margin:0 0 18px}.split ul{list-style:none;margin:0;padding:0}.split li{border-top:1px solid #6d6d66;padding:14px 0;font-size:18px;line-height:1.35}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px}.fine{font-size:16px;line-height:1.5;margin:18px 0 0;max-width:75ch}
+@media(prefers-reduced-motion:no-preference){.cards a{transition:transform .25s}.cards a:hover{transform:translateY(-6px)}.cards a:before{animation:print 5s linear infinite}}
+@media(max-width:980px){.cards{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}@media(max-width:740px){.head{grid-template-columns:1fr;gap:18px}}@media(max-width:600px){.cards{grid-template-columns:1fr}}
+</style>

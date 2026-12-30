@@ -1,7 +1,7 @@
 ---
 import {industries} from '../data/library'
 ---
-<section class="ind" id="industries"><small>BY INDUSTRY</small><h2>Find a plan for your business.</h2><p>Each industry has a sample buyer question, a shot to film and a number to watch.</p>
+<section class="ind" id="industries"><small>CAMPAIGN LIBRARY</small><h2>Content ideas for consumer brands.</h2><p>Selling to shoppers as well? Each industry has a sample buyer question, a shot to film and a number to watch.</p>
 <div>{industries.slice(0,8).map((g:any)=><a href={'/guides/'+g.slug+'/'}><strong>{g.industry}</strong>{g.buyer}<b aria-hidden="true">↗</b></a>)}</div>
 <details class="fold"><summary><h3>{industries.length-8} more industries</h3></summary><div>{industries.slice(8).map((g:any)=><a href={'/guides/'+g.slug+'/'}><strong>{g.industry}</strong>{g.buyer}<b aria-hidden="true">↗</b></a>)}</div></details></section>
 <style>

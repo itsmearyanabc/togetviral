@@ -2,7 +2,7 @@ export type Pillar={
  slug:string,id:string,label:string,name:string,title:string,heading:string,claim:string,intro:string,
  included:[string,string][],fit:string[],steps:[string,string][],watch:string,faq:[string,string][]
 }
-export const pillars:Pillar[]=[
+const main:Pillar[]=[
 {
  slug:'personal-branding',id:'personal-branding',label:'PERSONAL BRANDING',name:'Personal branding',
  title:'Personal branding agency in India',
@@ -133,7 +133,7 @@ export const pillars:Pillar[]=[
   ['Booked calls','Good-fit people choose a slot, get a confirmation and receive reminders before the call.'],
   ['Weekly lead review','Your sales notes come back to us, so the next week targets more of the right people.']
  ],
- fit:['Real estate and interiors','Coaches and consultants','Clinics and wellness','Education and training','B2B and software','Finance and insurance'],
+ fit:['Real estate companies','Builders and developers','Channel partners','Manufacturers','B2B services and software','Coaches, clinics and education'],
  steps:[
   ['Define','We agree what a good lead looks like, what one is worth and how quickly your team can reply.'],
   ['Build','Offer, page, form, WhatsApp flow, calendar and tracking, tested with sample leads.'],
@@ -182,6 +182,8 @@ export const pillars:Pillar[]=[
  ]
 }
 ]
+// Lead generation leads the site. The rest keep their order.
+export const pillars:Pillar[]=[...main].sort((a,b)=>Number(b.slug==='lead-generation')-Number(a.slug==='lead-generation'))
 // Service pages that use the same layout but do not get their own home page panel.
 export const extras:Pillar[]=[
 {
@@ -249,7 +251,7 @@ export const extras:Pillar[]=[
   ['Follow-up messages','Email and WhatsApp replies for people who asked but did not book.'],
   ['Tracking','A count at each step, so you can see the leak instead of guessing.']
  ],
- fit:['Service businesses','Course creators','Consultants','Real estate projects','Software companies','Clinics'],
+ fit:['Builders and real estate projects','Channel partner sign-ups','Manufacturers','B2B services','Software companies','Consultants and clinics'],
  steps:[
   ['Map','We follow your current path as a customer would and note every place we hesitate.'],
   ['Write','Offer, page and messages, using words your customers already use.'],
@@ -278,7 +280,7 @@ export const extras:Pillar[]=[
   ['Call notes','You see what they asked for, their budget range and where they came from.'],
   ['No-show follow-up','A polite second chance for people who missed the slot.']
  ],
- fit:['Consultants and coaches','B2B sales teams','Clinics','Real estate site visits','Agencies','Education counsellors'],
+ fit:['B2B sales teams','Real estate site visits','Builders and developers','Manufacturers','Consultants and coaches','Clinics'],
  steps:[
   ['Set the rules','Agree what qualifies, who takes the calls and when they are free.'],
   ['Connect','Link ads, forms, WhatsApp, CRM and calendar, then test with dummy leads.'],
@@ -301,6 +303,8 @@ const pick=(id:string,n:number)=>pillars.find(p=>p.id===id)!.faq.slice(0,n)
 export const faqs:{name:string,items:[string,string][]}[]=[
 {name:'Working with us',items:[
  ['What does To Get Viral do?','To Get Viral is a digital marketing agency based in India, working with clients worldwide. It was founded in 2024. Our core services are personal branding, video editing for Reels and YouTube, Meta Ads, Google Ads, lead generation, and website design and development. We also set up CRM and WhatsApp automation, so the enquiry you paid for gets a reply.'],
+ ['Which businesses do you work with?','All kinds of B2B businesses, plus real estate companies, builders and developers, channel partners and manufacturers. We also work with founders, clinics, coaches and online stores.'],
+ ['Can you bring us qualified leads and meetings every month?','That is what our lead funnels are built for. We agree what a qualified lead is, run the ads and follow-up, and book meetings with people who fit. We set a monthly target with you, but nobody can honestly guarantee an exact number.'],
  ['How do I choose the best marketing agency in India for my business?','Ask who will work on your account, what they will measure, who owns the ad accounts and what happens in the first 30 days. Then ask to see how they report a campaign that did not work. The right agency answers all of that plainly.'],
  ['How much does a marketing agency charge in India?','Fees depend on the channels, amount of content, ad budget and how much your team already does. We quote privately after reading your brief, with our fee, production and ad spend listed separately. Our budget guides show what other companies in the market publish.'],
  ['How do I get a proposal?','Send the short brief on this page. Tell us what you sell, which regions you serve and what happens after an enquiry. We review it, reply by email and agree a scope with you.'],

@@ -10,10 +10,11 @@ const {page:p,seed}=Astro.props as {page:Page,seed:number}
 const hub=hubs[p.hub]
 const service=catalogue.find((c:any)=>c.slug===p.service)
 const ask='/?'+new URLSearchParams({interest:p.service||'',...(p.market?{market:p.market}:{})})+'#brief'
-const date=new Date(updated).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
+const checked=p.date??updated
+const date=new Date(checked).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
 const url=new URL(pathOf(p),Astro.site).href
 const org={'@id':new URL('/',Astro.site).href+'#organization'}
-const schema=p.hub==='worldwide'?{'@context':'https://schema.org','@type':'Service',name:p.title,description:p.answer,url,provider:org,areaServed:{'@type':'Country',name:p.name.replace(' and Dubai','')}}:{'@context':'https://schema.org','@type':'Article',headline:p.heading,description:p.description,url,dateModified:updated,datePublished:updated,author:org,publisher:org}
+const schema=p.hub==='worldwide'?{'@context':'https://schema.org','@type':'Service',name:p.title,description:p.answer,url,provider:org,areaServed:{'@type':'Country',name:p.name.replace(' and Dubai','')}}:{'@context':'https://schema.org','@type':'Article',headline:p.heading,description:p.description,url,dateModified:checked,datePublished:checked,author:org,publisher:org}
 ---
 <Shell title={p.title} description={p.description} crumbs={[[hub.name,`/${p.hub}/`],[p.name,pathOf(p)]]} schema={schema}>
 <section class="top"><div><small><a href={`/${p.hub}/`}>{hub.tag}</a>　/　{p.name}</small><h1>{p.heading}</h1>
