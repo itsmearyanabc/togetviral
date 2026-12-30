@@ -15,9 +15,12 @@ export const facts:[string,string,string?][]=[
  ['Pricing','Private quote after a short brief','/#brief'],
  ['Instagram','@togetviral',profiles[0]]
 ]
+const names=['TGV','ToGetViral','togetviral.com']
+// Tells Google which name to show above our results.
+export const website=(site:string)=>({'@context':'https://schema.org','@type':'WebSite','@id':site+'#website',name:'To Get Viral',alternateName:names,url:site,publisher:{'@id':site+'#organization'}})
 export const organisation=(site:string)=>({
  '@context':'https://schema.org','@type':'Organization','@id':site+'#organization',
- name:'To Get Viral',alternateName:'TGV',url:site,logo:new URL('/to-get-viral.png',site).href,
+ name:'To Get Viral',alternateName:names,url:site,logo:new URL('/to-get-viral.png',site).href,
  description:'To Get Viral is a digital marketing agency based in India that works with clients worldwide on personal branding, video editing, Meta Ads, Google Ads, lead generation, and website design and development.',
  foundingDate:'2024',...(founders.length?{founder:founders.map(f=>({'@type':'Person',name:f.name,url:site+'founders/',sameAs:f.links.map(l=>l[1])}))}:{}),areaServed:['India','United States','United Kingdom','United Arab Emirates','Saudi Arabia','Qatar','Kuwait','Canada','Australia','New Zealand','Singapore'].map(name=>({'@type':'Country',name})),sameAs:profiles,
  knowsAbout:['Personal branding','Video editing','Meta Ads','Google Ads','Lead generation','Web design','Marketing automation'],

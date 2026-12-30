@@ -12,7 +12,7 @@ const note=fieldNote(Astro.props)
 const starter=[buyer,idea,note,'Evidence to capture: '+demo,'Outcome: '+goal,'Watch for: '+risk,'Owner and review date: '].join('\n\n')
 const related=items.filter(g=>g.topic!==topic)
 ---
-<Shell title={industry+' • '+method[0]} description={idea}>
+<Shell noindex title={industry+' • '+method[0]} description={idea}>
 <Inner label={industry+' / '+method[0]} title={idea} sub={'A practical exercise for '+industry.toLowerCase()+' teams helping buyers with '+problem+'.'} id={topic*20+index+1}/>
 <section class="duo"><div><a href={'/guides/'+slug+'/'}>← {industry} plan</a><h2>“{buyer}”</h2></div><div><small>01 / EXAMPLE DEMONSTRATION</small><p>{demo}</p><p><strong>{note}</strong></p></div></section>
 <section class="panel ink"><small>02 / FIELD GUIDE</small><h2>{prompt}</h2><div class="duo"><div><h3>Set up</h3><p>{method[1]}</p></div><div><h3>Run the exercise</h3><p>{method[2]}</p></div></div></section>

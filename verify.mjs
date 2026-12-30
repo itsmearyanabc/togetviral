@@ -23,12 +23,17 @@ if(!inbox.includes('demo@example.invalid')){
 }
 console.log('Inbox OK')
 const paths=[...(await check('/sitemap-0.xml')).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
-assert(paths.length>=306)
+assert(paths.length>=98)
+// Worksheets are kept out of the sitemap, so find them on the sitemap page. They must still load, and must say noindex.
+const worksheets=[...new Set([...(await check('/sitemap/')).matchAll(/href="(\/guides\/[^/"]+\/[^/"]+\/)"/g)].map(m=>m[1]))]
+assert.equal(worksheets.length,300)
 const titles=new Set()
 for(let i=0;i<paths.length;i+=10)await Promise.all(paths.slice(i,i+10).map(async p=>titles.add((await check(p)).match(/<title>(.*?)<\/title>/)[1])))
 assert.equal(titles.size,paths.length)
-console.log(titles.size,'unique page titles')
-assert.equal(paths.filter(p=>p.startsWith('/guides/')).length,321)
+for(let i=0;i<worksheets.length;i+=10)await Promise.all(worksheets.slice(i,i+10).map(async p=>{const html=await check(p);assert(html.includes('content="noindex,follow"'),p);titles.add(html.match(/<title>(.*?)<\/title>/)[1])}))
+assert.equal(titles.size,paths.length+300)
+console.log(titles.size,'unique page titles,',worksheets.length,'worksheets kept out of search')
+assert.equal(paths.filter(p=>p.startsWith('/guides/')).length,21)
 const lookup='/admin/?q=DemoMarket'
 if(!(await check(lookup,200,null,true)).includes('campaign@example.invalid')){
  await check('/api/contact/',303,{name:'Demo • Campaign',email:'campaign@example.invalid',brief:'Local attribution test',market:'DemoMarket',landing:'/guides/coffee-roasters/'})

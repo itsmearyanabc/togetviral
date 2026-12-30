@@ -1,4 +1,4 @@
-# Indexing kit · togetviral.com · 28 December 2026
+# Indexing kit · togetviral.com · 31 December 2026
 
 ## The files
 - Sitemap to submit: https://togetviral.com/sitemap-index.xml
@@ -40,8 +40,33 @@
 23. https://togetviral.com/answers/
 24. https://togetviral.com/answers/get-found-by-ai/
 25. https://togetviral.com/about/
+26. https://togetviral.com/founders/
+27. https://togetviral.com/services/seo/
+28. https://togetviral.com/services/local-seo/
+29. https://togetviral.com/services/whatsapp-automation/
+30. https://togetviral.com/services/ecommerce-marketing/
 
 Submitting helps search engines find pages. It does not guarantee indexing or a position.
+
+## Why impressions fell (checked 31 December 2026)
+What Search Console and the export show:
+- The domain was registered on 13 December 2026, so this is a very new site with no history.
+- 18 to 22 December: about 200 impressions a day. 23 December: 56. From 26 December: 0 to 2 a day (the newest days can still change).
+- Nearly all of those impressions came from searches for leaked clips, Telegram links and lottery sites, mostly in Malaysia, Indonesia and Bangladesh. Of the 564 impressions with a listed search, about 30 were loosely about business and none were for a marketing agency.
+- Likely reason: Google was still guessing what "togetviral" means and matched it to "viral" searches. Google does not publish its reasons, so this is our reading.
+- No manual action, no security issue, no removal request, and Googlebot reaches every page. 282 pages were indexed.
+- The fall began five days before the 28 December redesign.
+- No sitemap had been submitted, and Google had never seen /services/personal-branding/.
+
+What we changed:
+- The 300 worksheets under /guides/ share about half their wording with each other. They now carry `noindex` and are out of the sitemap. Visitors can still use them. Indexed pages in Search Console will fall towards 98. That is expected.
+- 19 short service pages now have full content and their own questions.
+- Structured data names the site "To Get Viral", with TGV and togetviral.com as other names.
+
+What to watch, once a week:
+- Pages report: the 98 sitemap pages moving to Indexed.
+- Performance report: the brand name, and searches containing agency, services, cost or leads. Ignore the old "viral link" searches.
+- Never block /guides/ in robots.txt. Google has to open a page to see its noindex tag.
 
 ## What competitors do
 We read 16 agency websites on 28 December 2026. Two blocked us, so this covers 14.

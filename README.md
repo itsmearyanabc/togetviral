@@ -30,7 +30,7 @@ Selected Indian agency benchmarks reviewed 17 December 2026. This is a qualitati
 
 ## Preview and production
 
-The library publishes 300 short campaign exercises. Each has an individual creative direction in src/data/ideas.txt. The fifteen reusable workshop methods in src/data/library.js supply the steps and measurement prompts. editorial.csv is the original planning inventory. Its proposed production assets are future deliverables. No sample is a client result. Validate the offers and add first-party evidence before seeking search traffic.
+The library publishes 300 short campaign exercises. Each has an individual creative direction in src/data/ideas.txt. The fifteen reusable workshop methods in src/data/library.js supply the steps and measurement prompts. editorial.csv is the original planning inventory. Its proposed production assets are future deliverables. No sample is a client result. These exercise pages carry noindex and stay out of the sitemap because they share much of their wording. seo/check.mjs enforces this. The 20 industry pages above them stay in search. Validate the offers and add first-party evidence before seeking search traffic.
 
 Use Node 24 and npm ci. Store ADMIN_PASSWORD as a quoted random hex string of at least 20 characters in the ignored .dev.vars file. Run npm run setup once and npm run dev to build and serve on http://127.0.0.1:8787. Use admin at /admin/. Run node verify.mjs against that local server to test the sitemap and insert a demonstration lead. Rebuild after content changes.
 

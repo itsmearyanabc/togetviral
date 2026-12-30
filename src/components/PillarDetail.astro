@@ -2,7 +2,7 @@
 import type {Pillar} from '../data/pillars'
 import LeadFunnel from './LeadFunnel.astro'
 import {costFor} from '../data/pages'
-const {pillar:p}=Astro.props as {pillar:Pillar}
+const {pillar:p}=Astro.props as {pillar:Omit<Pillar,'id'|'label'>&{id?:string}}
 const cost=costFor(p.slug)
 ---
 <section class="lead"><h2>{p.claim}</h2><div><p>{p.intro}</p><div class="go"><a class="btn" href={'/?interest='+p.slug+'#brief'}>Get a quote ↗</a><a class="btn ghost" href={cost?.path??'/cost/'}>See market prices ↗</a></div></div></section>
