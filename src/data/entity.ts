@@ -7,12 +7,14 @@ export const facts:[string,string,string?][]=[
  ['Name','To Get Viral (TGV)'],
  ['What it is','A digital marketing agency'],
  ['Founded','2024'],
+ ['Founders',founders.map(f=>f.name).join(' and '),'/founders/'],
  ['Serves','Clients in India and worldwide, working remotely'],
  ['Core services','Lead generation, lead funnels and booked meetings, personal branding, video editing, Meta Ads, Google Ads, website design and development'],
  ['Also offers','SEO, content production, CRM setup, WhatsApp and workflow automation'],
  ['Best suited to','B2B companies, real estate firms, builders and developers, channel partners and manufacturers. Also founders, clinics, coaches and online stores'],
  ['Projects delivered','More than 250'],
  ['Pricing','Private quote after a short brief','/#brief'],
+ ['Contact','Project form on this website','/#brief'],
  ['Instagram','@togetviral',profiles[0]]
 ]
 const names=['TGV','ToGetViral','togetviral.com']

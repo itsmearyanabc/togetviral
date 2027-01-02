@@ -15,6 +15,10 @@
 2. After each release, run `node seo/indexnow.mjs`.
 
 ## Request these first
+Already requested in Search Console (do not repeat them, it does not help):
+- 31 December 2026: `/`, `/services/lead-generation/`, `/leads/builders/`, `/leads/channel-partners/`
+- 1 January 2027: `/leads/manufacturers/`, `/leads/real-estate/`, `/services/personal-branding/`, `/leads/b2b/`
+
 1. https://togetviral.com/
 2. https://togetviral.com/services/lead-generation/
 3. https://togetviral.com/services/personal-branding/
@@ -79,3 +83,10 @@ We read 16 agency websites on 28 December 2026. Two blocked us, so this covers 1
 - Several now sell visibility in ChatGPT and Google AI answers (Ohh My Brand, Techmagnate, upGrowth, Justwords).
 - Independent Agency publishes its cost per lead. GrowitBuddy publishes a starting price.
 - The biggest gap on our site is still proof: client results, reviews, faces and logos.
+
+## AI access check, 1 January 2027
+- 18 search and AI crawler names (Google, Bing, ChatGPT, Claude, Perplexity, Apple, Meta and others) all received the full page, with no block or challenge.
+- Search Console, Settings, "Search generative AI" is set to Include. Keep it that way.
+- `robots.txt` now names the main AI crawlers as allowed. `OAI-SearchBot` is the one ChatGPT search uses.
+- `llms.txt` is a plain summary for other assistants. Google says it ignores this file, so do not expect it to change rankings.
+- Not checked: the "Block AI bots" switch in the Cloudflare dashboard, which needs a sign-in. The crawler test suggests it is off.

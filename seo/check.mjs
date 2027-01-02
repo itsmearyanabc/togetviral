@@ -23,4 +23,9 @@ while(queue.length){
 }
 assert.deepEqual(new Set([...seen].filter(u=>!hidden.has(u))),urls)
 assert([...hidden].every(u=>/\/guides\/[^/]+\/[^/]+\/$/.test(u)),'Only worksheets may be hidden from search')
+// AI and search crawlers must stay welcome, and llms.txt may only link to pages that exist.
+const robots=readFileSync(root+'/robots.txt','utf8')
+assert(!/^Disallow: \/\s*$/m.test(robots),'robots.txt blocks the whole site')
+for(const bot of ['Googlebot','Bingbot','OAI-SearchBot','GPTBot','ClaudeBot','PerplexityBot','Google-Extended'])assert(robots.includes('User-agent: '+bot+'\n'),bot)
+for(const [,link] of readFileSync(root+'/llms.txt','utf8').matchAll(/\]\((.*?)\)/g))assert(urls.has(link.split('#')[0]),link)
 console.log(urls.size,'pages for search,',hidden.size,'worksheets kept out;',seen.size,'reachable pages with matching canonicals, unique titles and one H1')
